@@ -3060,7 +3060,28 @@
        chapters before this one, so a stop that is not next holds still,
        goes pale and takes no press: its dashed outline is the same
        not-reached drawing the stations on the voyage scroll use. */
-    .edh.locked { cursor: default; opacity: .42; }
+    /* Hidden rather than paled. See tools/edring.py: 登陸 hides an
+       unreached station outright and 仁醫 draws nothing for one, so the
+       bronze dashed ring this used to leave on folds two and three was
+       the only mark of its kind in the piece, and it sat on the part of
+       the paper that is meant to be empty.
+
+       The fade is one way only. Going out it is instant, because the
+       stop is hidden before the sheet is ever seen and there is nothing
+       to fade from; coming back it takes the .5s the hotspot already
+       uses, so a stop that has just been unlocked arrives rather than
+       appears. visibility is what takes it out of the tab order, which
+       opacity alone would not do. */
+    .edh.locked {
+      cursor: default;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0s, visibility 0s;
+    }
+    .edh:not(.locked) {
+      visibility: visible;
+      transition: transform .5s cubic-bezier(.2, .9, .25, 1.06),
+                  opacity .5s ease, visibility 0s;
+    }
     .edh.locked .stn-mark { animation: none; filter: none; }
     .edh.locked .stn-band, .edh.locked .stn-star { fill: none; }
     .edh.locked .stn-dash {
@@ -5352,6 +5373,176 @@
       .stn.live, .stn.done { transition: none; }
     }
   </style>
+  <style>
+    /* ================= 操作提示微膠囊 · .journal-hint =================
+       The one component the five chapters' guidance lines are made of:
+       a card of warm cream paper hanging under the nav, in the middle of
+       the band, in every chapter. Nothing in it but the words: no bead,
+       no mark, no prefix of any kind at the head of the line, and the
+       room that leaves goes back into the margins. What lifts it off the
+       painting is a hairline, a soft shadow and nothing else.
+
+       Read the module docstring of tools/hint.py for why every selector
+       here carries both the id and the class, and for the measurements
+       the insets come from. */
+
+    #s1-hint.journal-hint,
+    #s2-hint.journal-hint,
+    #s3-hint.journal-hint,
+    #s4-hint.journal-hint,
+    #s5-hint.journal-hint {
+      position: fixed;
+      left: 50%;
+      /* Her 76px, with the nav's own height as the floor so the capsule
+         still clears it where the nav wraps to two rows. */
+      top: max(76px, calc(var(--nav-h) + env(safe-area-inset-top) + 14px));
+      bottom: auto;
+      transform: translate(-50%, -8px);
+      margin: 0;
+      box-sizing: border-box;
+      /* As wide as its line and no wider, with the right end of the band
+         left to the recall pill. */
+      width: max-content;
+      max-width: min(560px, calc(100vw - 112px));
+      /* Generous on all four sides: with nothing standing in front of
+         the words, the margin is what holds them. */
+      padding: 11px 26px 12px;
+      border-radius: 999px;
+      text-align: center;
+      white-space: normal;
+
+      font-family: var(--pb-body);
+      font-size: 13.5px; line-height: 1.6;
+      letter-spacing: .06em;
+
+      /* One paper for all five, the two dark chapters included. */
+      background: rgba(250, 242, 224, .90);
+      border: 1px solid rgba(139, 90, 43, .25);
+      color: #3E200E;
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(15, 10, 5, .24);
+
+      opacity: 0; pointer-events: none;
+      /* Its own compositing layer, which over a WebGL canvas is what
+         keeps the capsule from being swallowed by the canvas layer on a
+         HiDPI screen. */
+      will-change: opacity, transform;
+      transition: opacity .7s ease, transform .7s var(--ease-out);
+    }
+
+    /* Nothing before the words. The rule is written out rather than left
+       implicit, so that a prefix cannot come back by inheritance from
+       somewhere else in the page. */
+    #s1-hint.journal-hint::before,
+    #s2-hint.journal-hint::before,
+    #s3-hint.journal-hint::before,
+    #s4-hint.journal-hint::before,
+    #s5-hint.journal-hint::before { content: none; display: none; }
+
+    /* The breath is in the card itself now that the bead has gone: one
+       slow dip of a few per cent, held off until the card has finished
+       arriving so the animation does not cut the fade-in short. Over the
+       5.5s the line is up this reads as one soft swell, not a blink. */
+    #s1-hint.journal-hint.is-in,
+    #s2-hint.journal-hint.is-in,
+    #s3-hint.journal-hint.is-in,
+    #s4-hint.journal-hint.is-in,
+    #s5-hint.journal-hint.is-in {
+      opacity: 1; transform: translate(-50%, 0);
+      animation: jhBreath 5.6s ease-in-out .7s infinite;
+    }
+    @keyframes jhBreath {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: .94; }
+    }
+
+    /* Under 900px the recall pill leaves the right end of the band and
+       swaps with the capsule in the middle of it, so there is nothing
+       beside the capsule and it can have the width back. */
+    @media (max-width: 899px) {
+      #s1-hint.journal-hint,
+    #s2-hint.journal-hint,
+    #s3-hint.journal-hint,
+    #s4-hint.journal-hint,
+    #s5-hint.journal-hint {
+        top: max(72px, calc(var(--nav-h) + env(safe-area-inset-top) + 12px));
+        max-width: min(560px, calc(100vw - 32px));
+        font-size: 12.5px; letter-spacing: .05em;
+        padding: 10px 20px 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #s1-hint.journal-hint,
+    #s2-hint.journal-hint,
+    #s3-hint.journal-hint,
+    #s4-hint.journal-hint,
+    #s5-hint.journal-hint {
+        transition-duration: .01ms !important;
+        transform: translate(-50%, 0) !important;
+      }
+      #s1-hint.journal-hint.is-in,
+    #s2-hint.journal-hint.is-in,
+    #s3-hint.journal-hint.is-in,
+    #s4-hint.journal-hint.is-in,
+    #s5-hint.journal-hint.is-in { animation: none !important; }
+    }
+  </style>
+  <style>
+    /* ---------------- 提示 · the way back ----------------
+       Left where the line was once the line has gone. On a wide screen it
+       takes the right end of the band under the nav, which is what the
+       capsule's max-width leaves for it; under 900px it moves to the
+       middle of the band and the two swap places, because beside a
+       centred capsule it would cost twice its own width and push a line
+       in 尋蹤 onto a third row.
+
+       The same cream paper as the card, a size smaller, and like the
+       card it carries nothing but its word, so the two read as one thing
+       in two states rather than a button and a label. */
+    #hint-recall {
+      position: fixed; z-index: 16;
+      top: max(76px, calc(var(--nav-h) + env(safe-area-inset-top) + 14px));
+      right: 16px;
+      margin: 0; padding: 8px 18px;
+      border-radius: 999px;
+      box-sizing: border-box;
+      background: rgba(250, 242, 224, .90);
+      border: 1px solid rgba(139, 90, 43, .25);
+      color: #3E200E;
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(15, 10, 5, .24);
+      font-family: var(--pb-body);
+      font-size: 12px; line-height: 1.5; letter-spacing: .06em;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity .5s ease, visibility 0s linear .5s,
+                  background-color .3s ease, border-color .3s ease;
+    }
+    #hint-recall.is-in {
+      opacity: .82; visibility: visible; pointer-events: auto;
+      transition: opacity .5s ease, visibility 0s,
+                  background-color .3s ease, border-color .3s ease;
+    }
+    #hint-recall.is-in:hover, #hint-recall.is-in:focus-visible {
+      opacity: 1;
+      background: rgba(253, 248, 236, .96);
+      border-color: rgba(139, 90, 43, .42);
+    }
+    #hint-recall:focus-visible { outline: 2px solid rgba(217, 155, 56, .7); outline-offset: 2px; }
+    /* Nothing before the word here either. */
+    #hint-recall::before { content: none; display: none; }
+    @media (max-width: 899px) {
+      #hint-recall {
+        right: auto; left: 50%; transform: translateX(-50%);
+        top: max(72px, calc(var(--nav-h) + env(safe-area-inset-top) + 12px));
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #hint-recall { transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
 
@@ -5432,7 +5623,7 @@
 
   <div id="s1" aria-label="1872 淡水河口"></div>
 
-  <div id="s1-hint" role="status"></div>
+  <div id="s1-hint" class="journal-hint" role="status"></div>
 
   <button id="scroll-btn" type="button">
     <span class="paper">
@@ -5516,7 +5707,7 @@
 
   <div id="s2" aria-label="1873 滬尾偕醫館"></div>
 
-  <div id="s2-hint" role="status"></div>
+  <div id="s2-hint" class="journal-hint" role="status"></div>
 
   <!-- ---------------- the journal tag, bottom left ---------------- -->
   <button id="jr-btn" type="button">
@@ -5656,7 +5847,7 @@
        its own alpha. Out here it sits directly over the painting. -->
   <canvas id="enlightenment-fx-canvas" aria-hidden="true"></canvas>
 
-  <p id="s3-hint" role="status"></p>
+  <p id="s3-hint" class="journal-hint" role="status"></p>
 
 
   <!-- ================= Scene 3 · 啟蒙, the furniture =================
@@ -5777,7 +5968,7 @@
 
   <canvas id="eternity-fx-canvas" aria-hidden="true"></canvas>
 
-  <p id="s4-hint" role="status"></p>
+  <p id="s4-hint" class="journal-hint" role="status"></p>
 
   <div id="s4-card" role="dialog" aria-labelledby="s4-card-t" aria-hidden="true">
     <button id="s4-card-x" type="button" aria-label="關閉卡片"><svg class="x-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 4.8 19.2 19.2M19.2 4.8 4.8 19.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></button>
@@ -5825,7 +6016,11 @@
          anyway to say where each one sits on the sheet. -->
   </div>
 
-  <p id="s5-hint" role="status"></p>
+  <p id="s5-hint" class="journal-hint" role="status"></p>
+
+  <!-- The line has gone; this is how it comes back. Labelled from the
+       script, because the two words follow the language switch. -->
+  <button id="hint-recall" type="button"></button>
 
   <!-- A torn scrap with one line on it, pinned over whichever small
        illustration was just pressed and gone again in two and a half
@@ -7096,7 +7291,7 @@
       hint.textContent = msg;
       hint.classList.add('is-in');
       clearTimeout(hintTimer);
-      hintTimer = setTimeout(() => hint.classList.remove('is-in'), 4200);
+      hintTimer = setTimeout(() => hint.classList.remove('is-in'), 5500);
     }
     function hideHint() { clearTimeout(hintTimer); hint.classList.remove('is-in'); }
 
@@ -7243,6 +7438,7 @@
         s1.classList.add('is-in');
         btn.classList.add('is-in');
         showHint(T[lang].hint);
+        (window.__hintAgain = window.__hintAgain || {})[1] = () => showHint(T[lang].hint);
         requestAnimationFrame(layout);
       } else {
         if (fwrap.classList.contains('is-in')) closeCard();
@@ -7997,7 +8193,7 @@
       hint.textContent = msg;
       hint.classList.add('is-in');
       clearTimeout(hintTimer);
-      hintTimer = setTimeout(() => hint.classList.remove('is-in'), 5600);
+      hintTimer = setTimeout(() => hint.classList.remove('is-in'), 5500);
     }
     function hideHint() { clearTimeout(hintTimer); hint.classList.remove('is-in'); }
 
@@ -9181,6 +9377,7 @@
         jrBtn.classList.add('is-in');
         paint();
         showHint(T[lang].hint);
+        (window.__hintAgain = window.__hintAgain || {})[2] = () => showHint(T[lang].hint);
         sizeDust(); seedMotes(); syncFX();
         requestAnimationFrame(layout);
         spendLink();
@@ -10021,7 +10218,7 @@ function renderWatercolorStamp(text, tone, opts) {
       hintEl.textContent = T3[lang3].hint;
       hintEl.classList.add('is-in');
       clearTimeout(hintTimer);
-      hintTimer = setTimeout(hideHint, 7000);
+      hintTimer = setTimeout(hideHint, 5500);
     }
     function hideHint() {
       clearTimeout(hintTimer);
@@ -10051,6 +10248,7 @@ function renderWatercolorStamp(text, tone, opts) {
         sizeCanvas();
         s3.classList.add('is-in');
         showHint();
+        (window.__hintAgain = window.__hintAgain || {})[3] = () => showHint();
         /* A gust already going when the chapter opens, settling over the
            next few seconds. Waiting for someone to touch the grass before
            anything moves meant most people never saw it move at all. */
@@ -11820,7 +12018,7 @@ function renderWatercolorStamp(text, tone, opts) {
       hintEl.textContent = T4[lang4].hint;
       hintEl.classList.add('is-in');
       clearTimeout(hintTimer);
-      hintTimer = setTimeout(hideHint, 7000);
+      hintTimer = setTimeout(hideHint, 5500);
     }
     function hideHint() {
       clearTimeout(hintTimer);
@@ -11866,6 +12064,7 @@ function renderWatercolorStamp(text, tone, opts) {
         labelChrome();
         s4.classList.add('is-in');
         showHint();
+        (window.__hintAgain = window.__hintAgain || {})[4] = () => showHint();
         if (reduce) drawStill(); else runFX(true);
       } else {
         s4.classList.remove('is-in');
@@ -13304,7 +13503,10 @@ function renderWatercolorStamp(text, tone, opts) {
       hintEl.textContent = msg;
       hintEl.classList.add('is-in');
       clearTimeout(hintTimer);
-      if (!hold) hintTimer = setTimeout(() => hintEl.classList.remove('is-in'), 7000);
+      /* hold is kept in the signature, and ignored: the line leaves on
+         the same clock as the other four now, and the 提示 pill is how
+         it comes back. */
+      hintTimer = setTimeout(() => hintEl.classList.remove('is-in'), 5500);
     }
     function firstTouch() {
       if (touched) return;
@@ -14560,6 +14762,7 @@ function renderWatercolorStamp(text, tone, opts) {
         progEl.classList.add('is-in');
         progEl.setAttribute('aria-hidden', 'false');
         showHint(whole ? T5[lang5].hint : T5[lang5].hintDrag, !touched);
+      (window.__hintAgain = window.__hintAgain || {})[5] = () => showHint(whole ? T5[lang5].hint : T5[lang5].hintDrag, false);
         beckonFirst();
         paint(0, 0);
         wake();
@@ -14594,6 +14797,90 @@ function renderWatercolorStamp(text, tone, opts) {
            means something else entirely. */
       }
     });
+  })();
+  </script>
+
+  <script>
+  /* ================= 提示 · the way back =================
+     The capsule leaves after 5.5s in every chapter. This leaves a pill
+     where it was and shows the line again when the pill is pressed.
+
+     It holds no strings and no timers of its own: the words on the pill
+     follow document.documentElement.lang, which the page's own language
+     switch sets, and the line itself is shown by the chapter, through the
+     closure that chapter registered in window.__hintAgain. See
+     tools/hintfade.py for why the closure is needed rather than simply
+     putting the class back. */
+  (function () {
+    const btn = document.getElementById('hint-recall');
+    if (!btn) return;
+
+    const pairs = [1, 2, 3, 4, 5].map(n => ({
+      n: n,
+      scene: document.getElementById('s' + n),
+      hint:  document.getElementById('s' + n + '-hint')
+    })).filter(p => p.scene && p.hint);
+    if (!pairs.length) return;
+
+    function label() {
+      return (document.documentElement.lang || 'zh').indexOf('en') === 0 ? 'Hint' : '提示';
+    }
+    function relabel() {
+      btn.textContent = label();
+      btn.setAttribute('aria-label', label());
+    }
+    document.addEventListener('langchange', relabel);
+    relabel();
+
+    /* Whichever chapter is on screen, if any. */
+    function live() {
+      for (let i = 0; i < pairs.length; i++)
+        if (pairs[i].scene.classList.contains('is-in')) return pairs[i];
+      return null;
+    }
+
+    /* While a sheet, a card or the gallery is open the chapter has put
+       its own line away, and the pill has no business sitting over the
+       paper either. */
+    const dialogs = [].slice.call(document.querySelectorAll('[role="dialog"]'));
+    function overlaid() {
+      if (/\b(scroll|jr|ed)-open\b/.test(document.body.className)) return true;
+      for (let i = 0; i < dialogs.length; i++) {
+        const d = dialogs[i];
+        if (d.getAttribute('aria-hidden') === 'false') return true;
+        if (d.classList.contains('is-in')) return true;
+      }
+      return false;
+    }
+
+    function sync() {
+      const p = live();
+      const show = !!p
+                && !p.hint.classList.contains('is-in')
+                && !!(window.__hintAgain || {})[p.n]
+                && !overlaid();
+      btn.classList.toggle('is-in', show);
+    }
+
+    const watch = { attributes: true, attributeFilter: ['class', 'aria-hidden'] };
+    for (let i = 0; i < pairs.length; i++) {
+      new MutationObserver(sync).observe(pairs[i].scene, watch);
+      new MutationObserver(sync).observe(pairs[i].hint, watch);
+    }
+    for (let i = 0; i < dialogs.length; i++)
+      new MutationObserver(sync).observe(dialogs[i], watch);
+    new MutationObserver(sync).observe(document.body, watch);
+
+    btn.addEventListener('click', function () {
+      const p = live();
+      if (!p) return;
+      const again = (window.__hintAgain || {})[p.n];
+      if (again) again();
+      /* The chapter's own showHint puts the class back, which the
+         observer sees, so the pill steps aside by itself. */
+    });
+
+    sync();
   })();
   </script>
 </body>
