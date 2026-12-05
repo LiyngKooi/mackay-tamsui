@@ -6435,6 +6435,66 @@
     @media (prefers-reduced-motion: reduce) {
       #scroll-back svg, #scroll-more svg { animation: none; opacity: .92; }
     }
+
+    /* ========== the four sheets, and the hand on them ================
+       See tools/etpan.py. */
+
+    /* Room to pan on, either side of the 永恆 spread.
+
+       Measured, at five windows, with the pane's own scrollWidth
+       against its clientWidth: this chapter had 185 px of travel at
+       1440 by 900 and none at all at 1512 by 738 or at 1200 by 700,
+       because the sheet is sized by the height it is given and a short
+       window gives it a width that fits inside. A sheet with nothing
+       hanging over the edge cannot be dragged.
+
+       The room is taken on the PANE and not on the track. The stops,
+       the dashed trail and the sheet itself are laid out against the
+       track, and a padding there would move all three; on the pane it
+       is scroll room and nothing else, because the sheet's size comes
+       from the pane's HEIGHT, which this does not touch. The sheet
+       comes out the same size to the pixel and has 473 px of travel at
+       1440 by 900 and 248 at 1512 by 738. */
+    #et-pane { padding-inline: 10vw; }
+
+    /* Nothing the browser does with a press gets in the way of a drag.
+
+       A press that lands on a picture starts the browser's own image
+       drag, and a press that lands beside one starts a text selection.
+       Either takes the pointer away from the pane in the middle of the
+       gesture, which is what a drag that stops following the hand feels
+       like. Every <img> in the four panes already carries
+       draggable="false"; this is the rest of it, and the horizontal
+       gesture is claimed outright so a trackpad swipe is not held back
+       while the browser works out whether the page meant to scroll
+       down instead. */
+    #scroll-pane, #jr-pane, #ed-pane, #et-pane {
+      -webkit-user-select: none; user-select: none;
+      -webkit-user-drag: none;
+      touch-action: pan-x pinch-zoom;
+      /* A drag writes scrollLeft once a frame, and a smooth scroll
+         behaviour would animate towards each of those rather than land
+         on it, which is the one setting that would make a drag lag by
+         design. Nothing in this page sets it; this says so where it
+         matters rather than trusting that nothing ever will. */
+      scroll-behavior: auto !important;
+    }
+    #scroll-pane img, #jr-pane img, #ed-pane img, #et-pane img,
+    #ed-stuck img, #et-stuck img {
+      -webkit-user-select: none; user-select: none; -webkit-user-drag: none;
+    }
+
+    /* The sheet on a compositor layer of its own while it is up, so
+       panning it moves a layer rather than running a 40 px drop shadow
+       over a 1500 px picture again every frame. Scoped to the open
+       chapter: one sheet is up at a time, and a layer for each of the
+       four would be forty megabytes of texture for nothing. */
+    body.scroll-open #scroll-map,
+    body.jr-open #jr-bg,
+    body.ed-open #ed-bg,
+    body.et-open #et-bg {
+      will-change: transform; transform: translateZ(0);
+    }
   </style>
   <script>
   /* ============ nothing from outside reports as an error ==============
@@ -13244,7 +13304,14 @@ function renderWatercolorStamp(text, tone, opts) {
     const STUCK = {
       /* 仁醫's bag as a share of the sheet's height, capped at her 195
          and at a third of a narrow window. */
-      hFrac: 0.32, wMax: 195, wCap: 0.33,
+      /* Five per cent off both, so the quill's right edge stands
+         further back from 拔牙逾兩萬一千顆！ in the left column. The
+         sticker is already hard against the left edge of the window on
+         every ordinary size, so her 10 px to the left has nowhere to
+         go and narrowing it is the only thing that moves that edge. */
+      hFrac: 0.304, wMax: 185, wCap: 0.33,
+      /* And 10 px to the left wherever there IS room for it. */
+      dx: 10,
       /* That share of the sticker's own width hangs off the left edge
          of the paper, so 69 per cent of it rests on the corner. 仁醫's
          own proportion, which is 4.2 per cent of its sheet against a
@@ -13570,8 +13637,29 @@ function renderWatercolorStamp(text, tone, opts) {
         s.el.style.top  = (r.y + s.y * r.h) + 'px';
       });
       layTrail();
-      layStuck();
+      layStuck(true);
+      if (!panned) homeScroll();
     }
+
+    /* The sheet sits in the middle of its travel when it opens, so
+       there is paper to pull in both directions rather than a wall on
+       one side. A sheet WIDER than the window is left at its left edge
+       instead: the walk starts on the first fold, and centring a 280vw
+       sheet on a phone would open the chapter half way through it.
+
+       Only until the reader takes hold of it. After that the paper
+       stays where it was put, through the rest of the opening and
+       through a resize. */
+    let panned = false;
+    function homeScroll() {
+      const max = pane.scrollWidth - pane.clientWidth;
+      if (max <= 0) return;
+      const edge = track.offsetLeft + bg.offsetLeft;   /* the paper's left edge */
+      const slack = Math.max(0, pane.clientWidth - bg.offsetWidth) / 2;
+      pane.scrollLeft = Math.max(0, Math.min(max, Math.round(edge - slack)));
+    }
+    pane.addEventListener('pointerdown', () => { panned = true; }, { passive: true });
+    pane.addEventListener('wheel', () => { panned = true; }, { passive: true });
 
     /* A sheet sized by the height it is given comes out narrow on a
        short, wide window: at 1512 by 738 it is 72 per cent of the width
@@ -13584,7 +13672,7 @@ function renderWatercolorStamp(text, tone, opts) {
        sheet still simply fills whatever pane it is given. Below 900 the
        window is narrower than the sheet already and there is nothing to
        gain. */
-    const PAD_FULL = 150, PAD_MIN = 64, WANT_W = 0.87;
+    const PAD_FULL = 150, PAD_MIN = 110, WANT_W = 0.87;
     function fitWide() {
       if (innerWidth < 900) { wrap.style.removeProperty('--et-pad-b'); return; }
       const nat = (bg.naturalWidth || 1) / (bg.naturalHeight || 1);
@@ -13640,7 +13728,8 @@ function renderWatercolorStamp(text, tone, opts) {
        read off where the sheet is drawn right now: the pane is panned by
        scrolling and lifted by a transform while it opens, and a rectangle
        carries both. */
-    function layStuck() {
+    let stuckFix = 0, capFix = 0;
+    function layStuck(home) {
       if (!stuck) return;
       const b = bg.getBoundingClientRect();
       if (!b.width) return;
@@ -13656,7 +13745,10 @@ function renderWatercolorStamp(text, tone, opts) {
       const capBottom = (b.top - o.top) + STUCK.capB * b.height;
       /* And what is left between that line and the foot of the window,
          which is the room the sticker has to sit in. */
-      const under = innerHeight - o.top - capBottom - 10 - capH;
+      /* Her margin at the foot of the window. It was 10, and the
+         label came out 3.5 to 11.8 px off the bottom of the window
+         across five sizes, which is what she saw. */
+      const under = innerHeight - o.top - capBottom - 20 - capH;
 
       /* 仁醫's bag is 32 per cent of its sheet's HEIGHT. Height rather
          than width, because both sheets fill the height of their pane
@@ -13672,7 +13764,7 @@ function renderWatercolorStamp(text, tone, opts) {
       /* 仁醫's own offset: the left edge four per cent of the sheet
          outside the paper, so most of the picture rests on the corner
          and the rest hangs into the dark. */
-      let left = (b.left - o.left) - STUCK.over * w;
+      let left = (b.left - o.left) - STUCK.over * w - STUCK.dx;
       /* Its top just under the line where the caption ends, so what
          rests on the paper is the paper's own empty foot and nothing
          else. Four pixels rather than one: a hairline is not a
@@ -13690,7 +13782,15 @@ function renderWatercolorStamp(text, tone, opts) {
                        innerHeight - o.top - 10 - tall - capH);
       }
 
-      left = Math.max(10, Math.min(left, innerWidth - 10 - w));
+      /* The sticker is stuck to the paper, so once the reader starts
+         panning it travels with the corner, off the side of the window
+         if that is where the corner goes. The clamp that keeps it in
+         view is worked out once, as the sheet is laid out, and carried
+         as a fixed offset after that: applied every frame it would hold
+         the sticker at the window's edge while the paper slid out from
+         under it, which with 473 px of travel is most of the way. */
+      if (home) stuckFix = Math.max(10, Math.min(left, innerWidth - 10 - w)) - left;
+      left += stuckFix;
       stuck.style.width = w + 'px';
       stuck.style.left = left + 'px';
       stuck.style.top = top + 'px';
@@ -13702,10 +13802,16 @@ function renderWatercolorStamp(text, tone, opts) {
       if (cap) {
         const cw = cap.offsetWidth;
         const capL = left + w / 2 - cw / 2;
-        let dx = 0;
-        if (capL < 8) dx = 8 - capL;
-        else if (capL + cw > innerWidth - 8) dx = innerWidth - 8 - cw - capL;
-        stuck.style.setProperty('--cap-dx', dx.toFixed(1) + 'px');
+        if (home) {
+          capFix = 0;
+          if (capL < 8) capFix = 8 - capL;
+          else if (capL + cw > innerWidth - 8) capFix = innerWidth - 8 - cw - capL;
+        }
+        /* Worked out once, with the sticker's own clamp, and carried
+           after that: the label belongs to the picture, and a label
+           that stays behind at the edge of the window while the picture
+           is panned away is a caption with nothing under it. */
+        stuck.style.setProperty('--cap-dx', capFix.toFixed(1) + 'px');
       }
 
     }
@@ -13720,15 +13826,20 @@ function renderWatercolorStamp(text, tone, opts) {
     function trackOpen() {
       const until = performance.now() + 2100;
       (function step() {
-        layStuck();
+        layStuck(true);
         hangClose();
         fitWide();
+        if (!panned) homeScroll();
         if (performance.now() < until && wrap.classList.contains('is-in')) {
           requestAnimationFrame(step);
         }
       })();
     }
-    pane.addEventListener('scroll', layStuck, { passive: true });
+    let stuckRaf = 0;
+    pane.addEventListener('scroll', () => {
+      if (stuckRaf) return;
+      stuckRaf = requestAnimationFrame(() => { stuckRaf = 0; layStuck(false); });
+    }, { passive: true });
 
     function paint() {
       const t = T[lang];
@@ -13773,8 +13884,10 @@ function renderWatercolorStamp(text, tone, opts) {
       trackOpen();
       wrap.setAttribute('aria-hidden', 'false');
       sync();
+      panned = false;
       requestAnimationFrame(() => {
         layStops();
+        homeScroll();
         const live = STOPS[Math.min(read.size, STOPS.length - 1)];
         ((live && live.el) || closeBtn).focus({ preventScroll: true });
       });
@@ -17528,6 +17641,92 @@ function renderWatercolorStamp(text, tone, opts) {
     });
 
     sync();
+  })();
+  </script>
+  <script>
+  /* ============ the hand leaves and the paper keeps going ============
+     See tools/etpan.py.
+
+     Every sheet in the piece is panned by the same three lines:
+     pointerdown remembers scrollLeft, pointermove sets it, pointerup
+     drops it. So the paper stops dead in the same millisecond the
+     button comes up, which is the one thing about the gesture that does
+     not behave like paper. This adds the follow through and nothing
+     else.
+
+     It never writes scrollLeft while a pointer is down, so it cannot
+     argue with the handler that does; it reads each pane's own
+     scrollLeft to work out how fast the paper was going, so it does not
+     need to know how any of the four chapters maps a pointer to a
+     scroll; and it is added after all four of them, so the number it
+     reads on each move is the one that chapter just wrote.
+
+     Not on touch. There the browser has a momentum of its own and two
+     would fight. Not under prefers-reduced-motion either. */
+  (function () {
+    'use strict';
+    var SLOW = matchMedia('(prefers-reduced-motion: reduce)');
+    ['#scroll-pane', '#jr-pane', '#ed-pane', '#et-pane'].forEach(function (sel) {
+      var pane = document.querySelector(sel);
+      if (!pane) return;
+      var pid = null, touch = false, seen = [], raf = 0;
+
+      function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+      pane.addEventListener('pointerdown', function (e) {
+        stop();
+        pid = e.pointerId;
+        touch = e.pointerType === 'touch';
+        seen = [{ t: performance.now(), x: pane.scrollLeft }];
+      }, { passive: true });
+
+      pane.addEventListener('pointermove', function (e) {
+        if (e.pointerId !== pid) return;
+        /* The last 90 ms of it, because the speed that matters is the
+           speed the hand was going when it let go, not the average over
+           a drag that may have stopped half way and started again. */
+        var now = performance.now();
+        seen.push({ t: now, x: pane.scrollLeft });
+        while (seen.length > 2 && now - seen[0].t > 90) seen.shift();
+      }, { passive: true });
+
+      function release(e) {
+        if (e.pointerId !== pid) return;
+        pid = null;
+        if (touch || SLOW.matches || seen.length < 2) return;
+        var a = seen[0], b = seen[seen.length - 1], dt = b.t - a.t;
+        if (dt < 8) return;
+        var v = (b.x - a.x) / dt;                  /* px per ms */
+        if (Math.abs(v) < 0.12) return;            /* a press, not a throw */
+        v = Math.max(-4.5, Math.min(4.5, v));      /* and not a flick across the sheet */
+        var last = performance.now();
+        raf = requestAnimationFrame(function step(t) {
+          var d = Math.min(34, t - last);
+          last = t;
+          var max = pane.scrollWidth - pane.clientWidth;
+          var at = pane.scrollLeft + v * d;
+          if (at <= 0 || at >= max) { pane.scrollLeft = at <= 0 ? 0 : max; raf = 0; return; }
+          pane.scrollLeft = at;
+          /* 0.94 a frame at sixty, written as a rate so it runs down in
+             the same time on a screen at ninety or at forty. */
+          v *= Math.pow(0.94, d / 16.67);
+          if (Math.abs(v) < 0.015) { raf = 0; return; }
+          raf = requestAnimationFrame(step);
+        });
+      }
+      pane.addEventListener('pointerup', release, { passive: true });
+      pane.addEventListener('pointercancel', release, { passive: true });
+      pane.addEventListener('wheel', stop, { passive: true });
+      pane.addEventListener('keydown', stop);
+
+      /* And the browser's own drag refused for the whole pane rather
+         than picture by picture. draggable="false" is on each sheet,
+         and -webkit-user-drag: none now covers every picture in the
+         pane, but that property is WebKit's and Blink's: a stop mark or
+         a seal is still a draggable image in Firefox. One listener
+         here answers for all of them, in every engine. */
+      pane.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    });
   })();
   </script>
 </body>
