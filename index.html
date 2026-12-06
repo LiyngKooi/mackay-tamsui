@@ -2369,9 +2369,9 @@
            Dividing the height it may have by that shape gives the width
            that fits. */
         width: min(calc(100vw * 3.73),
-                   calc((100vh - var(--gap-top) - 120px) * 2.357));
+                   calc((100vh - var(--gap-top) - 200px) * 2.357));
         width: min(calc(100vw * 3.73),
-                   calc((100dvh - var(--gap-top) - 120px) * 2.357));
+                   calc((100dvh - var(--gap-top) - 200px) * 2.357));
       }
       #jr-track { display: flex; align-items: center; height: auto; min-height: 100%; }
       #jr-close { width: 42px; height: 42px; }
@@ -6494,6 +6494,90 @@
     body.ed-open #ed-bg,
     body.et-open #et-bg {
       will-change: transform; transform: translateZ(0);
+    }
+
+    /* ========== the three spreads, whole ============================
+       See tools/etfit.py. */
+
+    /* The room the shadow needs, inside the clip.
+
+       Each sheet is height: 100% of a track that is height: 100% of a
+       pane with overflow-y: hidden, so the picture ends exactly where
+       the clip does and the drop-shadow beneath it is cut off whole.
+       Sampled down the middle of 仁醫's foot at 1440 by 900: the cream
+       rim reads 250,248,240 and the very next row is 34,27,22, which is
+       the scrim. A 40 px shadow that ends in one pixel is a drawn line,
+       and that line is the 水平切線.
+
+       The room is taken inside the track's own height rather than
+       added to it, so the pane is not overflowed: border-box, 24 above
+       and 40 below, which is most of the reach of the longest of the
+       three shadows (永恆's, 18 down and 40 of blur). The picture is
+       then centred in what is left, which also gives the foot of a
+       width-bound sheet its shadow on a narrow window, where it used to
+       sit at the top of the track with the room all below it. */
+    #jr-track, #ed-track, #et-track {
+      box-sizing: border-box;
+      padding-top: 24px; padding-bottom: 40px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+
+    /* On a desk, the whole spread at once.
+
+       At 1440 by 900 the three sheets are 1528, 1546 and 1486 px wide
+       in a 1440 px window: all three overflow, all three are read by
+       panning, and a column can be pushed off the screen and lost. From
+       1060 up the picture is bounded by whichever of its width and its
+       height runs out first, centred both ways, and the pane's
+       horizontal overflow is turned off with it, so there is nothing
+       left to push.
+
+       1180 is her cap and it is smaller than what was there: 82 per
+       cent of the window at 1440 by 900 and 61 at 1920 by 1080. It is
+       the one number to change if a big screen should carry more. */
+    @media (min-width: 1060px) {
+      #jr-bg, #ed-bg, #et-bg {
+        height: auto; width: auto;
+        /* --spread-max is the cap, and the only number to change if a
+           big screen should carry more of the paper: at 1180 the spread
+           is 82 per cent of a 1440 window and 61 of a 1920 one. */
+        max-width: min(88vw, var(--spread-max, 1180px));
+        max-height: 100%;
+      }
+      #jr-pane, #ed-pane, #et-pane { overflow-x: hidden; }
+      /* The travel either side of the paper, and the room the tracks
+         carry for the sticker's overhang, are both for panning. Neither
+         has anything to do here. */
+      #et-pane { padding-inline: 0; }
+      #jr-track, #ed-track, #et-track { padding-left: 0; padding-right: 0; }
+    }
+
+    /* Below it the sheet is wider than the window on purpose and is
+       read by dragging. The room at both ends is what lets the corner,
+       the sticker that hangs off it and the label beneath it all be
+       inside the window when the paper is pulled as far as it goes:
+       仁醫's and 永恆's hang off the left corner, 啟蒙's off the right,
+       so both ends carry it. */
+    @media (max-width: 1059.98px) {
+      #jr-pane, #ed-pane, #et-pane { padding-inline: max(8vw, 76px); }
+    }
+
+    :root { --spread-max: 1180px; }
+
+    /* The scene behind an open journal, pushed further back.
+
+       What she read as a minimap in the bottom right of 永恆 is not a
+       control and is not in the document: elementFromPoint at that spot
+       returns #s4 with the journal shut. It is the carved stone parapet
+       in her own cemetery painting, and it only shows when the sheet is
+       panned off it. There is nothing to remove, and a centred spread
+       leaves MORE of the painting showing, not less, so the painting
+       goes further back instead: 0.74 of black and 5 px of blur to 0.87
+       and 10. */
+    #jr-wrap, #ed-wrap, #et-wrap {
+      background: rgba(10, 7, 4, .87);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     }
   </style>
   <script>
@@ -13672,16 +13756,14 @@ function renderWatercolorStamp(text, tone, opts) {
        sheet still simply fills whatever pane it is given. Below 900 the
        window is narrower than the sheet already and there is nothing to
        gain. */
-    const PAD_FULL = 150, PAD_MIN = 110, WANT_W = 0.87;
-    function fitWide() {
-      if (innerWidth < 900) { wrap.style.removeProperty('--et-pad-b'); return; }
-      const nat = (bg.naturalWidth || 1) / (bg.naturalHeight || 1);
-      const paneTop = pane.getBoundingClientRect().top;
-      const need = (WANT_W * innerWidth) / nat;
-      const pad = Math.max(PAD_MIN,
-                  Math.min(PAD_FULL, Math.round(innerHeight - paneTop - need)));
-      wrap.style.setProperty('--et-pad-b', pad + 'px');
-    }
+    /* Retired, and left here as a name the two call sites still have.
+
+       It trimmed the room beneath the paper, as far as 110 px, to force
+       the sheet to 87 per cent of a short wide window's width. A spread
+       that is bounded and shown whole does not need that, and the trim
+       was what squeezed the sticker to 67 px at 1512 by 738. The room
+       under the paper goes back to 啟蒙's 150 at every size. */
+    function fitWide() { wrap.style.removeProperty('--et-pad-b'); }
 
     /* The ✕ hangs on a thread from the top of the window and should
        come to rest ON the paper's top edge, which is what 啟蒙 and 仁醫
