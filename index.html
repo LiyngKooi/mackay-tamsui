@@ -9316,6 +9316,171 @@ html[lang^="en"] #et-card #et-verse .by {
 /* storybook14-pass: a rolled-up scroll takes no pointer events */
 #scroll-wrap:not(.is-in),
 #scroll-wrap:not(.is-in) * { pointer-events:none !important; }
+
+/* storybook15-pass: 登陸 · AR in the palm, entered from the 1872.3.9 plate */
+
+/* the way in, on the plate's own paper, the same pill the other chapters' AR buttons wear */
+#flap-ar-row { margin: 22px 0 4px; }
+#flap-ar-row[hidden] { display: none; }
+#flap-ar {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 18px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(154, 68, 46, .50);
+  background: #FBF6EE; color: #8C3B27; box-shadow: none;
+  font-family: 'Noto Serif TC Sub', 'Cormorant Garamond', serif;
+  font-size: 13px; font-weight: 500; letter-spacing: .05em; line-height: 1.45;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+html[lang^="en"] #flap-ar { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 15px; }
+#flap-ar:hover, #flap-ar:focus-visible { background: #8C3B27; border-color: #8C3B27; color: #FFFDF9; }
+#flap-ar:hover { transform: translateY(-1.5px) !important; box-shadow: 0 3px 9px rgba(90, 60, 30, .18) !important; }
+#flap-ar:active { transform: translateY(0) !important; }
+#flap-ar:focus-visible { outline: 2px solid rgba(154, 88, 59, .45); outline-offset: 3px; }
+
+/* the cabin */
+#land-ar {
+  position: fixed; inset: 0; z-index: 600; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 72%, #3A2414 0%, #140D08 62%, #0A0604 100%);
+  opacity: 0; visibility: hidden;
+  transition: opacity .32s ease, visibility 0s linear .32s;
+}
+#land-ar.is-in { opacity: 1; visibility: visible; transition: opacity .32s ease, visibility 0s; }
+#land-cam, #land-gl {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover;
+}
+#land-cam { transform: scaleX(-1); display: none; }
+#land-ar.is-palm #land-cam { display: block; }
+#land-gl { pointer-events: none; opacity: 0; touch-action: none; }
+#land-ar.is-palm #land-gl, #land-ar.is-mouse #land-gl { opacity: 1; }
+#land-ar.is-mouse #land-gl { pointer-events: auto; cursor: grab; }
+#land-ar.is-mouse #land-gl:active { cursor: grabbing; }
+
+/* guidance, in frosted glass */
+#land-say {
+  position: absolute; z-index: 3; margin: 0 auto; left: 0; right: 0;
+  top: calc(env(safe-area-inset-top) + 18px);
+  width: fit-content; max-width: calc(100% - 148px);
+  padding: 10px 22px; border-radius: 999px; text-align: center;
+  background: rgba(255, 246, 226, .14);
+  border: 1px solid rgba(255, 236, 200, .28);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  color: #FFF3D8; font-family: var(--pb-body); font-size: 14px; letter-spacing: .08em; line-height: 1.5;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
+  transition: opacity .4s ease;
+}
+html[lang^="en"] #land-say { font-family: 'Lato', 'Helvetica Neue', sans-serif; letter-spacing: .03em; }
+#land-say.hide { opacity: 0; }
+#land-say:empty { display: none; }
+
+/* the way out */
+#land-x {
+  position: absolute; z-index: 4; right: 16px; top: calc(env(safe-area-inset-top) + 14px);
+  width: 44px; height: 44px; padding: 0; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center;
+  background: rgba(255, 246, 226, .14); color: #FFF3D8;
+  border: 1px solid rgba(255, 236, 200, .3);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  transition: background-color .25s ease, transform .2s ease, box-shadow .2s ease;
+}
+#land-x svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+#land-x:hover, #land-x:focus-visible { background: rgba(255, 246, 226, .28); }
+#land-x:hover { transform: translateY(-1.5px); box-shadow: 0 3px 9px rgba(0, 0, 0, .3); }
+#land-x:focus-visible { outline: 2px solid rgba(240, 215, 155, .8); outline-offset: 3px; }
+
+/* the dock: two models above, the mode and the shutter below */
+#land-dock {
+  position: absolute; z-index: 3; left: 0; right: 0; bottom: 0;
+  padding: 0 16px calc(20px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.land-cap {
+  display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px;
+  background: rgba(28, 19, 12, .5);
+  border: 1px solid rgba(255, 226, 170, .22);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.land-cap button {
+  border: 0; background: transparent; cursor: pointer; border-radius: 999px;
+  padding: 9px 18px; color: rgba(255, 240, 208, .82);
+  font-family: var(--pb-body); font-size: 13px; letter-spacing: .06em; white-space: nowrap;
+  transition: background-color .25s ease, color .25s ease;
+}
+html[lang^="en"] .land-cap button { font-family: 'Lato', 'Helvetica Neue', sans-serif; letter-spacing: .02em; font-size: 12.5px; }
+.land-cap button:hover { color: #FFF6E2; }
+.land-cap button[aria-pressed="true"] { background: #F0D79B; color: #2B1A0C; }
+.land-cap button:focus-visible { outline: 2px solid rgba(240, 215, 155, .8); outline-offset: 2px; }
+
+#land-row {
+  width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 16px;
+}
+#land-mode { justify-self: end; }
+#land-snap {
+  justify-self: center; width: 66px; height: 66px; padding: 0; border-radius: 50%; cursor: pointer;
+  background: transparent; border: 3px solid #FFF3D6;
+  display: grid; place-items: center;
+  transition: transform .2s ease, opacity .25s ease;
+}
+#land-snap span { width: 50px; height: 50px; border-radius: 50%; background: #F7E7C0; transition: background-color .2s ease, transform .15s ease; }
+#land-snap:hover span { background: #FFF6E0; }
+#land-snap:active span { transform: scale(.9); }
+#land-snap[disabled] { opacity: .35; cursor: default; }
+#land-snap:focus-visible { outline: 2px solid rgba(240, 215, 155, .8); outline-offset: 4px; }
+
+/* on a phone: the models, and the one button that puts them in the room */
+#land-go {
+  grid-column: 1 / -1; justify-self: center;
+  padding: 11px 26px; border-radius: 999px; cursor: pointer;
+  background: #F0D79B; color: #2B1A0C; border: 0;
+  font-family: var(--pb-body); font-weight: 600; font-size: 14px; letter-spacing: .08em;
+  transition: transform .2s ease, box-shadow .2s ease, opacity .25s ease;
+}
+html[lang^="en"] #land-go { font-family: 'Lato', 'Helvetica Neue', sans-serif; letter-spacing: .03em; }
+#land-go[hidden] { display: none; }
+#land-go:hover { transform: translateY(-1.5px); box-shadow: 0 3px 9px rgba(0, 0, 0, .3); }
+#land-go[disabled] { opacity: .45; cursor: default; transform: none; box-shadow: none; }
+#land-ar.is-room #land-mode, #land-ar.is-room #land-snap { display: none; }
+#land-ar.is-room #land-row { grid-template-columns: 1fr; }
+#land-ar:not(.is-room) #land-go { display: none; }
+
+@media (max-width: 640px) {
+  #land-row { grid-template-columns: 1fr; row-gap: 12px; justify-items: center; }
+  #land-mode { justify-self: center; }
+  #land-say { font-size: 13px; padding: 9px 16px; max-width: calc(100% - 124px); }
+}
+
+/* the phone's viewer, with the sunset water under it */
+#land-mv-box { position: absolute; inset: 0; display: none; }
+#land-ar.is-room #land-mv-box { display: block; }
+#land-mv-box model-viewer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  --poster-color: transparent; background: transparent; outline: none;
+}
+.land-hs { width: 1px; height: 1px; pointer-events: none; }
+#land-halo { position: absolute; left: 50%; top: 70%; width: 0; height: 0; pointer-events: none; --hw: min(78vw, 380px); }
+#land-halo i, #land-halo b {
+  position: absolute; left: 0; top: 0; border-radius: 50%;
+  width: var(--hw); height: var(--hw);
+}
+#land-halo b {
+  transform: translate(-50%, -50%) scaleY(.3);
+  background: radial-gradient(closest-side, rgba(255, 190, 96, .42), rgba(255, 140, 52, .16) 58%, rgba(255, 120, 40, 0) 100%);
+}
+#land-halo i {
+  transform: translate(-50%, -50%) scale(.5, .15);
+  border: 1px solid rgba(255, 214, 140, .6);
+  box-shadow: 0 0 14px rgba(255, 170, 70, .35), inset 0 0 14px rgba(255, 170, 70, .2);
+  opacity: 0; animation: landRipple 4.2s ease-out infinite;
+}
+#land-halo i:nth-child(2) { animation-delay: 1.4s; }
+#land-halo i:nth-child(3) { animation-delay: 2.8s; }
+@keyframes landRipple {
+  0%   { transform: translate(-50%, -50%) scale(.5, .15); opacity: 0; }
+  18%  { opacity: .75; }
+  100% { transform: translate(-50%, -50%) scale(1.06, .32); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #land-halo i { animation: none; opacity: .4; transform: translate(-50%, -50%) scale(.8, .24); }
+}
 </style>
   <script>
   /* =================== the hint line's separator =====================
@@ -9611,6 +9776,9 @@ html[lang^="en"] #et-card #et-verse .by {
           </svg>
           <span id="flap-audio-label"></span>
         </button>
+        <div id="flap-ar-row" hidden>
+          <button id="flap-ar" type="button"><span id="flap-ar-label"></span></button>
+        </div>
       </div>
     </article>
   </div>
@@ -9987,6 +10155,31 @@ html[lang^="en"] #et-card #et-verse .by {
       <div class="lar-bar">
         <button id="lar-snap" type="button" disabled></button>
         <div class="lar-pick" id="lar-pick" role="group"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= 登陸 · the boat in the palm =================
+       Full screen, over everything. The camera, the library and the two
+       models are fetched only when somebody presses the button on the
+       1872.3.9 plate. -->
+  <div id="land-ar" role="dialog" aria-modal="true" aria-hidden="true">
+    <video id="land-cam" playsinline muted></video>
+    <canvas id="land-gl"></canvas>
+    <div id="land-mv-box">
+      <div id="land-halo" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    </div>
+    <p id="land-say" role="status"></p>
+    <button id="land-x" type="button" aria-label="關閉">
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 2 18 18M18 2 2 18"/></svg>
+    </button>
+    <div id="land-dock">
+      <div id="land-pick" class="land-cap" role="group"></div>
+      <div id="land-row">
+        <div id="land-mode" class="land-cap" role="group"></div>
+        <button id="land-snap" type="button" disabled><span></span></button>
+        <button id="land-go" type="button" hidden></button>
       </div>
     </div>
   </div>
@@ -11419,6 +11612,7 @@ html[lang^="en"] #et-card #et-verse .by {
       faudio.style.display = s.tones ? '' : 'none';
       falabel.textContent = t.tones;
       q('#flap-scroll').scrollTop = 0;
+      if (window.__landingAR) window.__landingAR.offer(s.id);   /* storybook15 */
       fwrap.classList.add('is-in');
       fwrap.setAttribute('aria-hidden', 'false');
       q('#flap').focus({ preventScroll: true });
@@ -21340,6 +21534,611 @@ document.addEventListener('langchange', function (e) {
     var n = document.querySelector(s);
     if (n) mo.observe(n, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'class'] });
   });
+})();
+</script>
+<script>
+/* =============== 登陸 · the boat in the palm ===========================
+   Opened by the one button at the foot of the 1872.3.9 plate.
+
+   A computer gets the camera and the hand: MediaPipe finds the wrist and
+   the knuckle of the middle finger, and the model stands on the palm. A
+   reader who says no to the camera, or has none, gets the same model on a
+   dark stage that a mouse can turn. A phone gets <model-viewer>, which can
+   set the model down on a real table.
+
+   Nothing here is fetched until the button is pressed. */
+(function () {
+  'use strict';
+
+  const CDN = {
+    three: 'https://esm.sh/three@0.160.1',
+    gltf: 'https://esm.sh/three@0.160.1/examples/jsm/loaders/GLTFLoader.js',
+    dracoL: 'https://esm.sh/three@0.160.1/examples/jsm/loaders/DRACOLoader.js',
+    orbit: 'https://esm.sh/three@0.160.1/examples/jsm/controls/OrbitControls.js',
+    vision: 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',
+    wasm: 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm',
+    hand: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker'
+        + '/hand_landmarker/float16/1/hand_landmarker.task',
+    draco: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/',
+    mv: 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js',
+  };
+  /* Beside index.html, in the same folder. */
+  const GLB = { boat: './boat_ar.glb', landing: './mackay_landing_ar.glb' };
+  const KEYS = ['boat', 'landing'];
+  /* The boat is long in z; seen from the front it is a stern. From the
+     side (+x) it is a boat. */
+  const ORBIT = { boat: '90deg 76deg auto', landing: '0deg 76deg auto' };
+
+  const row = document.getElementById('flap-ar-row');
+  const btn = document.getElementById('flap-ar');
+  const btnLabel = document.getElementById('flap-ar-label');
+  const wrap = document.getElementById('land-ar');
+  if (!row || !btn || !wrap) return;
+
+  const vid = document.getElementById('land-cam');
+  const cv = document.getElementById('land-gl');
+  const mvBox = document.getElementById('land-mv-box');
+  const halo = document.getElementById('land-halo');
+  const say = document.getElementById('land-say');
+  const shut = document.getElementById('land-x');
+  const pickBox = document.getElementById('land-pick');
+  const modeBox = document.getElementById('land-mode');
+  const snap = document.getElementById('land-snap');
+  const goAR = document.getElementById('land-go');
+
+  const TX = {
+    zh: {
+      btn: '開啟 AR 實境 · 掌心載舟',
+      close: '關閉', snap: '拍照',
+      mode: { palm: '掌心追蹤', mouse: '滑鼠旋轉' },
+      pick: { boat: '淡水木船', landing: '登陸祈禱像' },
+      go: '在現實中檢視 (AR)',
+      say: {
+        palm: { boat: '請張開手掌，承載 1872 年的淡水木船', landing: '請張開手掌，迎接 1872 年登陸滬尾的馬偕' },
+        mouse: { boat: '拖曳旋轉，滾輪縮放，細看 1872 年的淡水木船', landing: '拖曳旋轉，滾輪縮放，細看馬偕的登陸祈禱像' },
+        room: { boat: '把 1872 年的淡水木船放到你的桌面或地板上', landing: '把登陸滬尾的馬偕放到你的桌面或地板上' },
+        loadLib: '正在載入 AR 元件', loadCam: '正在開啟鏡頭', loadModel: '正在載入模型',
+        nocam: '這台電腦沒有可用的鏡頭，已切換為滑鼠旋轉',
+        denied: '鏡頭權限沒有開啟，已切換為滑鼠旋轉',
+        handFail: '手掌辨識無法啟動，已切換為滑鼠旋轉',
+        gone: '找不到模型檔。請把 boat_ar.glb 與 mackay_landing_ar.glb 放在 index.html 旁邊，並用網站伺服器開啟',
+        lib: 'AR 元件載入失敗，請檢查網路連線',
+        noAR: '這支手機不支援空間 AR，仍可拖曳旋轉模型',
+      },
+    },
+    en: {
+      btn: 'Open AR · Hold the Boat in Your Palm',
+      close: 'Close', snap: 'Take a photo',
+      mode: { palm: 'Palm tracking', mouse: 'Mouse rotate' },
+      pick: { boat: 'Tamsui boat', landing: 'Landing prayer' },
+      go: 'View in your room (AR)',
+      say: {
+        palm: { boat: 'Open your palm to carry the 1872 Tamsui boat', landing: 'Open your palm to welcome MacKay, landing at Hobe in 1872' },
+        mouse: { boat: 'Drag to turn, scroll to zoom, and look closely at the 1872 Tamsui boat', landing: 'Drag to turn, scroll to zoom, and look closely at MacKay in prayer' },
+        room: { boat: 'Set the 1872 Tamsui boat down on your table or floor', landing: 'Set MacKay, landing at Hobe, down on your table or floor' },
+        loadLib: 'Loading the AR parts', loadCam: 'Opening the camera', loadModel: 'Loading the model',
+        nocam: 'No camera on this computer, so the mouse view is open',
+        denied: 'The camera is not allowed, so the mouse view is open',
+        handFail: 'Hand tracking would not start, so the mouse view is open',
+        gone: 'The model file is missing. Put boat_ar.glb and mackay_landing_ar.glb beside index.html and open the page from a web server',
+        lib: 'The AR parts did not load. Check the connection',
+        noAR: 'This phone has no spatial AR. You can still drag the model around',
+      },
+    },
+  };
+  let lang = cur();
+  function cur() { return (document.documentElement.lang || 'zh').slice(0, 2) === 'en' ? 'en' : 'zh'; }
+  const L = () => TX[lang];
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PHONE = /iPad|iPhone|iPod|Android/i.test(navigator.userAgent) ||
+                matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+  let open = false, mode = 'palm', which = 'boat', seq = 0;
+  let stream = null, frame = 0, haloFrame = 0, sayNow = () => '';
+  let lib = null, ren = null, scene = null, cam = null, holder = null, sway = null, controls = null;
+  let marker = null, mv = null, hs = null, resumeSpin = 0;
+  const models = {};
+  const at = { x: 0, y: 0, s: 0.001, roll: 0, pitch: 0, seen: 0 };
+  let lastVT = -1, lastRes = null, modelOK = true;
+
+  /* ---------------- the words ---------------- */
+  function setSay(fn, hide) {
+    sayNow = fn;
+    say.textContent = fn();
+    say.classList.toggle('hide', !!hide);
+  }
+  function paint() {
+    const t = L();
+    btnLabel.textContent = t.btn;
+    shut.setAttribute('aria-label', t.close);
+    snap.setAttribute('aria-label', t.snap);
+    goAR.textContent = t.go;
+    pickBox.textContent = '';
+    KEYS.forEach(k => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.m = k; b.textContent = t.pick[k];
+      b.setAttribute('aria-pressed', String(k === which));
+      b.addEventListener('click', () => choose(k));
+      pickBox.appendChild(b);
+    });
+    modeBox.textContent = '';
+    ['palm', 'mouse'].forEach(m => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.m = m; b.textContent = t.mode[m];
+      b.setAttribute('aria-pressed', String(m === mode));
+      b.addEventListener('click', () => { if (open && m !== mode) setMode(m); });
+      modeBox.appendChild(b);
+    });
+    if (open) say.textContent = sayNow();
+  }
+  function pressed() {
+    [...pickBox.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === which)));
+    [...modeBox.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === mode)));
+  }
+  document.addEventListener('langchange', e => {
+    lang = e.detail && e.detail.lang ? (e.detail.lang === 'en' ? 'en' : 'zh') : cur();
+    paint();
+    if (row.hidden === false) btnLabel.textContent = L().btn;
+  });
+  paint();
+
+  /* ---------------- the button on the plate ---------------- */
+  window.__landingAR = {
+    offer: function (id) {
+      row.hidden = id !== 'guanyin';
+      lang = cur();
+      btnLabel.textContent = L().btn;
+    },
+  };
+  btn.addEventListener('click', start);
+
+  /* ---------------- open and shut ---------------- */
+  function start() {
+    if (open) return;
+    open = true; lang = cur(); paint();
+    wrap.classList.remove('is-palm', 'is-mouse', 'is-room');
+    wrap.classList.add('is-in');
+    wrap.setAttribute('aria-hidden', 'false');
+    window.__stagePaused = true;
+    snap.disabled = true;
+    shut.focus({ preventScroll: true });
+    if (PHONE) startRoom(); else startDesk();
+  }
+
+  function stop() {
+    if (!open) return;
+    open = false; seq++;
+    wrap.classList.remove('is-in', 'is-palm', 'is-mouse', 'is-room');
+    wrap.setAttribute('aria-hidden', 'true');
+    if (frame) { cancelAnimationFrame(frame); frame = 0; }
+    if (haloFrame) { cancelAnimationFrame(haloFrame); haloFrame = 0; }
+    clearTimeout(resumeSpin);
+    stopCam();
+    if (controls) controls.enabled = false;
+    removeEventListener('resize', fit);
+    if (mv) { try { mv.remove(); } catch (_) {} mv = null; hs = null; }
+    lastRes = null; lastVT = -1;
+    window.__stagePaused = document.body.classList.contains('scroll-open');
+    try { btn.focus({ preventScroll: true }); } catch (_) {}
+  }
+  shut.addEventListener('click', stop);
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && open) { e.stopImmediatePropagation(); e.preventDefault(); stop(); }
+  }, true);
+
+  function stopCam() {
+    if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+    try { vid.pause(); } catch (_) {}
+    try { vid.srcObject = null; } catch (_) {}
+  }
+
+  function fail(key) {
+    setSay(() => L().say[key]);
+    snap.disabled = true;
+  }
+
+  /* ---------------- a computer ---------------- */
+  async function startDesk() {
+    const my = seq;
+    setSay(() => L().say.loadLib);
+    try {
+      const [THREE, G, D, O, V] = await Promise.all([
+        import(CDN.three), import(CDN.gltf), import(CDN.dracoL), import(CDN.orbit), import(CDN.vision),
+      ]);
+      lib = { THREE, GLTFLoader: G.GLTFLoader, DRACOLoader: D.DRACOLoader, OrbitControls: O.OrbitControls, vision: V };
+    } catch (_) { if (open && my === seq) fail('lib'); return; }
+    if (!open || my !== seq) return;
+    build();
+    fit();
+    addEventListener('resize', fit);
+    setSay(() => L().say.loadModel);
+    try { await show(which); modelOK = true; } catch (_) { modelOK = false; if (open) fail('gone'); }
+    if (!open || my !== seq) return;
+    if (!frame) loop();
+    setMode('palm');
+  }
+
+  function build() {
+    if (ren) return;
+    const { THREE, OrbitControls } = lib;
+    ren = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
+    ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    ren.setClearColor(0x000000, 0);
+    ren.outputColorSpace = THREE.SRGBColorSpace;
+    ren.toneMapping = THREE.ACESFilmicToneMapping;
+    ren.toneMappingExposure = 1.05;
+    scene = new THREE.Scene();
+    cam = new THREE.PerspectiveCamera(45, 1, 0.01, 60);
+    /* Tamsui at the end of the day: a low gold sun in front and to the
+       side, a red rim from behind, and a warm sky to fill the shade. */
+    scene.add(new THREE.HemisphereLight(0xffe2b4, 0x45291a, 1.0));
+    const key = new THREE.DirectionalLight(0xffb872, 2.4);
+    key.position.set(0.9, 1.0, 1.1);
+    scene.add(key);
+    const rim = new THREE.DirectionalLight(0xff6f3c, 1.3);
+    rim.position.set(-1.1, 0.5, -1.2);
+    scene.add(rim);
+    scene.add(new THREE.AmbientLight(0xfff0d8, 0.22));
+    holder = new THREE.Group();
+    sway = new THREE.Group();
+    holder.add(sway);
+    scene.add(holder);
+    controls = new OrbitControls(cam, cv);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.enablePan = false;
+    controls.minDistance = 1.0;
+    controls.maxDistance = 5;
+    controls.autoRotate = !reduce;
+    controls.autoRotateSpeed = 0.8;
+    controls.enabled = false;
+    controls.addEventListener('start', () => { controls.autoRotate = false; clearTimeout(resumeSpin); });
+    controls.addEventListener('end', () => {
+      clearTimeout(resumeSpin);
+      resumeSpin = setTimeout(() => { if (!reduce) controls.autoRotate = true; }, 3500);
+    });
+  }
+
+  function fit() {
+    if (!ren) return;
+    const r = cv.getBoundingClientRect();
+    const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+    ren.setSize(w, h, false);
+    cam.aspect = w / h;
+    cam.updateProjectionMatrix();
+  }
+
+  async function reach(src) {
+    try {
+      const r = await fetch(src, { method: 'HEAD', cache: 'no-store' });
+      if (r.ok) return true;
+      if (r.status !== 405 && r.status !== 501) return false;
+      const g = await fetch(src, { headers: { Range: 'bytes=0-0' } });
+      return g.ok;
+    } catch (_) { return false; }
+  }
+
+  async function load(key) {
+    if (models[key]) return models[key];
+    if (!(await reach(GLB[key]))) throw new Error('gone');
+    const { THREE, GLTFLoader, DRACOLoader } = lib;
+    const dl = new DRACOLoader();
+    dl.setDecoderPath(CDN.draco);
+    const gl = new GLTFLoader();
+    gl.setDRACOLoader(dl);
+    const gltf = await gl.loadAsync(GLB[key]);
+    const o = gltf.scene;
+    /* The boat lies along z. Turned a quarter, it lies along x, which is
+       how a hand and a screen want to see it. */
+    const probe = new THREE.Box3().setFromObject(o);
+    const ps = new THREE.Vector3(); probe.getSize(ps);
+    const turn = new THREE.Group();
+    turn.add(o);
+    if (ps.z > ps.x * 1.3) turn.rotation.y = Math.PI / 2;
+    const box = new THREE.Box3().setFromObject(turn);
+    const sz = new THREE.Vector3(), mid = new THREE.Vector3();
+    box.getSize(sz); box.getCenter(mid);
+    const big = Math.max(sz.x, sz.y, sz.z, 1e-6);
+    turn.position.set(-mid.x, -box.min.y, -mid.z);
+    const hold = new THREE.Group();
+    hold.add(turn);
+    hold.scale.setScalar(1 / big);
+    hold.userData.h = sz.y / big;
+    models[key] = hold;
+    dl.dispose();
+    return hold;
+  }
+
+  async function show(key) {
+    const m = await load(key);
+    if (!sway) return;
+    while (sway.children.length) sway.remove(sway.children[0]);
+    sway.add(m);
+    if (mode === 'mouse') pose('mouse');
+    snap.disabled = false;
+  }
+
+  function pose(m) {
+    if (!cam) return;
+    if (m === 'mouse') {
+      const h = (models[which] && models[which].userData.h) || 0.5;
+      holder.position.set(0, 0, 0);
+      holder.scale.setScalar(1);
+      holder.rotation.set(0, 0, 0);
+      holder.visible = true;
+      cam.up.set(0, 1, 0);
+      cam.position.set(1.2, h / 2 + 0.45, 2.0);
+      controls.target.set(0, h / 2, 0);
+      controls.update();
+    } else {
+      cam.up.set(0, 1, 0);
+      cam.position.set(0, 0, 0);
+      cam.lookAt(0, 0, -1);
+      at.x = 0; at.y = 0; at.s = 0.001; at.roll = 0; at.pitch = 0; at.seen = 0;
+      holder.visible = false;
+    }
+  }
+
+  const idle = () => (!modelOK ? L().say.gone : mode === 'palm' ? L().say.palm[which] : L().say.mouse[which]);
+
+  async function choose(k) {
+    if (k === which) return;
+    which = k;
+    pressed();
+    if (!open) return;
+    if (PHONE) { roomModel(); return; }
+    if (!lib || !sway) return;
+    setSay(idle);
+    try { await show(k); modelOK = true; } catch (_) { modelOK = false; if (open) fail('gone'); }
+    if (open && modelOK) setSay(idle);
+  }
+
+  /* ---------------- mouse or hand ---------------- */
+  async function setMode(m, why) {
+    const my = ++seq;
+    if (!open || !ren) return;
+    if (m === 'mouse') {
+      stopCam();
+      mode = 'mouse'; pressed();
+      wrap.classList.remove('is-palm'); wrap.classList.add('is-mouse');
+      controls.enabled = true;
+      controls.autoRotate = !reduce;
+      pose('mouse');
+      setSay(() => (why ? L().say[why] : idle()));
+      return;
+    }
+    mode = 'palm'; pressed();
+    setSay(() => L().say.loadCam);
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { setMode('mouse', 'nocam'); return; }
+    let s;
+    try {
+      s = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false,
+      });
+    } catch (_) { if (open && my === seq) setMode('mouse', 'denied'); return; }
+    if (!open || my !== seq) { s.getTracks().forEach(t => t.stop()); return; }
+    stream = s;
+    vid.srcObject = s;
+    try { await vid.play(); } catch (_) {}
+    if (!marker) {
+      try {
+        const fs = await lib.vision.FilesetResolver.forVisionTasks(CDN.wasm);
+        marker = await lib.vision.HandLandmarker.createFromOptions(fs, {
+          baseOptions: { modelAssetPath: CDN.hand, delegate: 'GPU' },
+          numHands: 1, runningMode: 'VIDEO',
+        });
+      } catch (_) { if (open && my === seq) setMode('mouse', 'handFail'); return; }
+    }
+    if (!open || my !== seq) return;
+    controls.enabled = false;
+    controls.autoRotate = false;
+    wrap.classList.remove('is-mouse'); wrap.classList.add('is-palm');
+    pose('palm');
+    lastVT = -1;
+    setSay(idle);
+  }
+
+  /* ---------------- the loop ---------------- */
+  function loop() {
+    if (!open) { frame = 0; return; }
+    frame = requestAnimationFrame(loop);
+    if (!ren) return;
+    const t = performance.now() / 1000;
+    const k = reduce ? 0 : 1;
+    /* The Tamsui River under it: a slow rise and fall, a slow lean. */
+    sway.position.y = Math.sin(t * 0.9) * 0.025 * k;
+    sway.rotation.z = Math.sin(t * 0.7) * 0.045 * k;
+    sway.rotation.x = Math.sin(t * 0.55 + 1.3) * 0.03 * k;
+    sway.rotation.y = mode === 'palm' ? Math.sin(t * 0.35) * 0.35 * k : 0;
+    if (mode === 'palm') hand(); else controls.update();
+    ren.render(scene, cam);
+  }
+
+  function hand() {
+    if (!marker || !stream || vid.readyState < 2) return;
+    if (vid.currentTime !== lastVT) {
+      lastVT = vid.currentTime;
+      try { lastRes = marker.detectForVideo(vid, performance.now()); } catch (_) { lastRes = null; }
+    }
+    const lm = lastRes && lastRes.landmarks && lastRes.landmarks[0];
+    if (lm) {
+      const w0 = lm[0], m9 = lm[9], a = lm[5], b = lm[17];
+      const vw = vid.videoWidth || 16, vh = vid.videoHeight || 9;
+      const r = cv.getBoundingClientRect();
+      const kk = Math.max(r.width / vw, r.height / vh);
+      const dw = vw * kk, dh = vh * kk;
+      const D = 1.6;
+      const visH = 2 * D * Math.tan((cam.fov * Math.PI / 180) / 2);
+      const visW = visH * cam.aspect;
+      /* the middle of the palm, between the wrist and the middle knuckle */
+      const nx = (w0.x + m9.x) / 2, ny = (w0.y + m9.y) / 2;
+      const cx = ((1 - nx) * dw + (r.width - dw) / 2) / r.width;
+      const cy = (ny * dh + (r.height - dh) / 2) / r.height;
+      const px = (cx - 0.5) * visW, py = (0.5 - cy) * visH;
+      /* how wide the palm is on the screen, as a share of its height */
+      const span = Math.hypot((a.x - b.x) * vw, (a.y - b.y) * vh) * kk / r.height;
+      const want = Math.min(0.8, Math.max(0.06, span * 2.3)) * visH;
+      /* the lean of the hand: wrist to knuckle, mirrored like the picture */
+      const dxs = -(m9.x - w0.x) * vw, dys = -(m9.y - w0.y) * vh;
+      const roll = Math.max(-1, Math.min(1, -Math.atan2(dxs, dys)));
+      const len = Math.max(1e-4, Math.hypot(m9.x - w0.x, m9.y - w0.y));
+      const pitch = Math.max(-0.8, Math.min(0.8, -((m9.z - w0.z) / len) * 0.9));
+      at.x += (px - at.x) * 0.25;
+      at.y += (py - at.y) * 0.25;
+      at.s += (want - at.s) * 0.18;
+      at.roll += (roll - at.roll) * 0.2;
+      at.pitch += (pitch - at.pitch) * 0.2;
+      at.seen = Math.min(1, at.seen + 0.08);
+    } else {
+      at.seen = Math.max(0, at.seen - 0.05);
+      at.s += (0.001 - at.s) * 0.12;
+    }
+    holder.visible = at.s > 0.004;
+    holder.position.set(at.x, at.y + at.s * 0.07, -1.6);
+    holder.scale.setScalar(Math.max(0.0001, at.s));
+    holder.rotation.set(at.pitch, 0, at.roll);
+    const found = at.seen > 0.3;
+    if (found !== say.classList.contains('hide')) say.classList.toggle('hide', found);
+  }
+
+  /* ---------------- the keepsake ---------------- */
+  snap.addEventListener('click', () => {
+    if (!ren || !open || snap.disabled) return;
+    ren.render(scene, cam);
+    const W = cv.width, H = cv.height;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    if (mode === 'palm' && vid.videoWidth) {
+      /* mirrored, because the screen showed it mirrored */
+      const k = Math.max(W / vid.videoWidth, H / vid.videoHeight);
+      const dw = vid.videoWidth * k, dh = vid.videoHeight * k;
+      x.save();
+      x.translate(W, 0);
+      x.scale(-1, 1);
+      x.drawImage(vid, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      x.restore();
+    } else {
+      const g = x.createRadialGradient(W / 2, H * 0.72, 0, W / 2, H * 0.72, Math.max(W, H) * 0.8);
+      g.addColorStop(0, '#3A2414'); g.addColorStop(0.62, '#140D08'); g.addColorStop(1, '#0A0604');
+      x.fillStyle = g;
+      x.fillRect(0, 0, W, H);
+    }
+    x.drawImage(cv, 0, 0);
+    c.toBlob(b => {
+      if (!b) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(b);
+      a.download = which === 'boat' ? 'mackay-tamsui-boat.png' : 'mackay-landing-prayer.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }, 'image/png');
+  });
+
+  /* ---------------- a phone ---------------- */
+  function loadMV() {
+    if (window.customElements && customElements.get('model-viewer')) return Promise.resolve(true);
+    if (window.__mvOnce) return window.__mvOnce;
+    window.__mvOnce = new Promise(res => {
+      const s = document.createElement('script');
+      s.type = 'module';
+      s.src = CDN.mv;
+      s.onload = () => customElements.whenDefined('model-viewer').then(() => res(true), () => res(false));
+      s.onerror = () => res(false);
+      document.head.appendChild(s);
+    });
+    return window.__mvOnce;
+  }
+
+  async function startRoom() {
+    const my = seq;
+    wrap.classList.add('is-room');
+    goAR.hidden = false;
+    goAR.disabled = true;
+    setSay(() => L().say.loadLib);
+    const ok = await loadMV();
+    if (!open || my !== seq) return;
+    if (!ok) { fail('lib'); return; }
+    const El = customElements.get('model-viewer');
+    try { El.dracoDecoderLocation = CDN.draco; } catch (_) {}
+    mv = document.createElement('model-viewer');
+    mv.setAttribute('ar', '');
+    mv.setAttribute('ar-modes', 'webxr scene-viewer quick-look');
+    mv.setAttribute('ar-scale', 'auto');
+    mv.setAttribute('camera-controls', '');
+    mv.setAttribute('touch-action', 'pan-y');
+    mv.setAttribute('auto-rotate', '');
+    mv.setAttribute('rotation-per-second', '12deg');
+    mv.setAttribute('shadow-intensity', '1');
+    mv.setAttribute('shadow-softness', '1');
+    mv.setAttribute('exposure', '1.05');
+    mv.setAttribute('interaction-prompt', 'none');
+    mv.setAttribute('min-camera-orbit', 'auto 40deg auto');
+    mv.setAttribute('max-camera-orbit', 'auto 92deg auto');
+    mv.setAttribute('loading', 'eager');
+    mv.setAttribute('reveal', 'auto');
+    hs = document.createElement('div');
+    hs.className = 'land-hs';
+    hs.slot = 'hotspot-base';
+    hs.setAttribute('data-position', '0m 0m 0m');
+    mv.appendChild(hs);
+    mv.addEventListener('load', onRoomLoad);
+    mv.addEventListener('error', () => { if (open) fail('gone'); });
+    mv.addEventListener('ar-status', syncGo);
+    mvBox.appendChild(mv);
+    roomModel();
+    followHalo();
+  }
+
+  async function roomModel() {
+    if (!mv) return;
+    const my = seq;
+    const key = which;
+    setSay(() => L().say.loadModel);
+    if (!(await reach(GLB[key]))) { if (open && my === seq) fail('gone'); return; }
+    if (!open || my !== seq || !mv) return;
+    mv.setAttribute('camera-orbit', ORBIT[key]);
+    mv.setAttribute('alt', L().pick[key]);
+    mv.src = GLB[key];
+  }
+
+  function onRoomLoad() {
+    if (!mv) return;
+    try {
+      /* the halo is tracked to the foot of the model, wherever its origin is */
+      const c = mv.getBoundingBoxCenter(), d = mv.getDimensions();
+      mv.updateHotspot({ name: 'hotspot-base', position: c.x + 'm ' + (c.y - d.y / 2) + 'm ' + c.z + 'm' });
+    } catch (_) {}
+    setSay(() => L().say.room[which]);
+    syncGo();
+  }
+
+  function syncGo() {
+    if (!mv) return;
+    goAR.disabled = false;
+    goAR.setAttribute('aria-disabled', String(!mv.canActivateAR));
+  }
+  goAR.addEventListener('click', () => {
+    if (!mv) return;
+    if (mv.canActivateAR) {
+      try { const p = mv.activateAR(); if (p && p.catch) p.catch(() => {}); } catch (_) {}
+    } else {
+      setSay(() => L().say.noAR);
+    }
+  });
+
+  function followHalo() {
+    if (!open || !mv || !hs) { haloFrame = 0; return; }
+    haloFrame = requestAnimationFrame(followHalo);
+    const r = hs.getBoundingClientRect(), b = mvBox.getBoundingClientRect();
+    if (r.left || r.top) {
+      halo.style.left = (r.left - b.left) + 'px';
+      halo.style.top = (r.top - b.top) + 'px';
+    }
+  }
 })();
 </script>
 </body>
