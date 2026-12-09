@@ -8,6 +8,12 @@
   <title>淡水河邊的神奇馬偕 AR | Magical MacKay</title>
   <meta name="description" content="1872 滬尾歷史沈浸體驗 · Magical MacKay on the Tamsui River">
 
+  <!-- storybook18: asked for by name. The embedded faces below stay as the fall-back
+       for a page opened off the disk. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap">
+
   <!-- Five lines used to stand here: two preconnects and three
        stylesheets from fonts.googleapis.com, for Lato, Noto Serif TC
        and Courier Prime. A page opened by a double click cannot reach
@@ -9481,6 +9487,362 @@ html[lang^="en"] #land-go { font-family: 'Lato', 'Helvetica Neue', sans-serif; l
 @media (prefers-reduced-motion: reduce) {
   #land-halo i { animation: none; opacity: .4; transform: translate(-50%, -50%) scale(.8, .24); }
 }
+
+/* storybook16-pass: 繪本 polish of the 登陸 AR */
+
+/* ---- 1. the button on the plate ---- */
+#flap-ar-row { margin: 24px 0 6px; }
+#flap-ar {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; gap: 11px;
+  padding: 11px 24px 11px 20px; border-radius: 999px;
+  border: 1px solid rgba(168, 122, 52, .72);
+  background: linear-gradient(180deg, #FFFAEE 0%, #F7EAD0 100%);
+  color: #7A4824;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .85) inset, 0 4px 12px rgba(120, 80, 30, .16), 0 1px 2px rgba(120, 80, 30, .12);
+  font-family: 'Noto Serif TC Sub', 'Cormorant Garamond', serif;
+  font-size: 14px; font-weight: 600; letter-spacing: .08em; line-height: 1;
+  transition: background .3s ease, color .3s ease, border-color .3s ease, transform .2s ease, box-shadow .25s ease;
+}
+html[lang^="en"] #flap-ar { font-family: 'Cormorant Garamond', 'Noto Serif TC Sub', serif; font-size: 16.5px; font-weight: 600; letter-spacing: .08em; }
+#flap-ar-label { display: inline-flex; align-items: center; gap: 0; white-space: nowrap; }
+#flap-ar-label > span { display: inline-block; line-height: 1; }
+#flap-ar .ar-dot {
+  flex: none; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .55;
+  margin: 0 .75em; vertical-align: middle; align-self: center;
+}
+#flap-ar:hover, #flap-ar:focus-visible {
+  background: linear-gradient(180deg, #FFF4D8 0%, #F2DDAE 100%);
+  border-color: rgba(168, 122, 52, .95); color: #6A3D1C;
+}
+#flap-ar:hover {
+  transform: translateY(-1.5px) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .85) inset, 0 8px 18px rgba(120, 80, 30, .22), 0 2px 4px rgba(120, 80, 30, .14) !important;
+}
+#flap-ar:active { transform: translateY(0) !important; }
+#flap-ar:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(168, 122, 52, .55) inset, 0 4px 12px rgba(120, 80, 30, .16); }
+
+/* ---- 2. the warm glass of every HUD part ---- */
+#land-say, .land-cap, #land-x {
+  background: rgba(34, 25, 19, .72);
+  border: 1px solid rgba(226, 194, 144, .45);
+  color: #F6EBD6;
+}
+#land-say { border-radius: 26px; text-shadow: none; min-height: 46px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+#land-say:empty { display: none; }
+.land-cap button { color: rgba(246, 235, 214, .86); height: 36px; padding: 0 18px; display: inline-flex; align-items: center; }
+.land-cap button:hover { color: #FFF8E8; }
+.land-cap button[aria-pressed="true"] { background: #E5B87B; color: #3A2514; }
+#land-x:hover, #land-x:focus-visible { background: rgba(52, 38, 28, .82); }
+#land-go { background: #E5B87B; color: #3A2514; }
+
+/* the picture frame: four corners, thin, champagne */
+
+/* ---- 3. the layout: mode top left, hint top centre, close top right, models and shutter on one axis ---- */
+#land-x { top: calc(env(safe-area-inset-top) + 24px); right: 26px; width: 46px; height: 46px; }
+#land-mode { position: absolute; z-index: 4; left: 26px; top: calc(env(safe-area-inset-top) + 24px); }
+#land-say { top: calc(env(safe-area-inset-top) + 24px); max-width: calc(100% - 560px); }
+#land-dock { padding-bottom: calc(34px + env(safe-area-inset-bottom)); gap: 18px; }
+#land-row { display: flex; justify-content: center; width: auto; }
+#land-ar.is-room #land-row { display: flex; }
+#land-snap {
+  width: 74px; height: 74px; padding: 5px; box-sizing: border-box;
+  border: 2px solid rgba(232, 201, 150, .92); background: rgba(34, 25, 19, .35);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+#land-snap span { width: 100%; height: 100%; background: #FFF4DE; }
+#land-snap:hover span { background: #FFFBEF; }
+#land-snap.go { animation: landRing .42s ease-out; }
+#land-snap.go span { animation: landPress .32s ease-out; }
+@keyframes landRing { 0% { box-shadow: 0 0 0 0 rgba(255, 236, 190, .7); } 100% { box-shadow: 0 0 0 16px rgba(255, 236, 190, 0); } }
+@keyframes landPress { 0% { transform: scale(1); } 35% { transform: scale(.8); } 100% { transform: scale(1); } }
+#land-flash { position: absolute; inset: 0; z-index: 7; background: #FFF6E2; opacity: 0; pointer-events: none; }
+#land-flash.go { animation: landFlash .4s ease-out; }
+@keyframes landFlash { 0% { opacity: 0; } 14% { opacity: .82; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #land-snap.go, #land-snap.go span { animation: none; }
+  #land-flash.go { animation: landFlashSoft .3s ease-out; }
+  @keyframes landFlashSoft { 0% { opacity: 0; } 30% { opacity: .3; } 100% { opacity: 0; } }
+}
+@media (max-width: 1000px) {
+  #land-say { top: calc(env(safe-area-inset-top) + 82px); max-width: calc(100% - 52px); }
+}
+#land-ar.is-room #land-say { top: calc(env(safe-area-inset-top) + 24px); max-width: calc(100% - 140px); }
+
+/* ---- 4. the palm guide ---- */
+#land-guide {
+  position: absolute; z-index: 2; inset: 0; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  opacity: 0; transition: opacity .6s ease;
+}
+#land-ar.is-palm.seek #land-guide { opacity: 1; }
+#land-guide p {
+  margin: 0; padding: 0 20px; text-align: center; max-width: 90vw;
+  color: #F6EBD6; font-family: var(--pb-body); font-size: 13.5px; letter-spacing: .1em; line-height: 1.6;
+  text-shadow: 0 1px 10px rgba(20, 12, 6, .7);
+  animation: landBreatheT 4.2s ease-in-out infinite;
+}
+
+/* storybook17-pass: type only. No icon, no drawing, anywhere in the 登陸 AR. */
+
+/* ---- 1. the plate button: flat, one hairline, plain words ---- */
+#flap-ar-row { margin: 22px 0 4px; }
+#flap-ar {
+  gap: 0; padding: 8px 18px; border-radius: 999px;
+  border: 1px solid #9E7B56; background: transparent; color: #5A4128;
+  box-shadow: none; overflow: visible; isolation: auto;
+  font-size: 13.5px; font-weight: 600; letter-spacing: .08em; line-height: 1.4;
+  transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+html[lang^="en"] #flap-ar { font-size: 15.5px; letter-spacing: .08em; }
+#flap-ar-label { align-items: center; }
+#flap-ar .ar-dot { width: 3px; height: 3px; opacity: .7; margin: 0 .8em; }
+#flap-ar:hover, #flap-ar:focus-visible { background: #3E2C1E; border-color: #3E2C1E; color: #FAF6F0; }
+#flap-ar:hover, #flap-ar:active { transform: none !important; box-shadow: none !important; }
+#flap-ar:focus-visible { box-shadow: 0 0 0 2px rgba(158, 123, 86, .45) inset; }
+
+/* ---- 2. one face for everything inside the cabin ---- */
+#land-ar, #land-ar * {
+  font-family: "Noto Serif TC Sub", "Noto Serif TC", "Georgia", serif !important;
+  letter-spacing: .1em !important;
+  font-variant-numeric: lining-nums;
+}
+#land-x { width: auto; height: 46px; padding: 0 20px; border-radius: 999px; font-size: 13px; line-height: 1; cursor: pointer; }
+.land-cap button { font-size: 13px; }
+
+/* ---- 3. the guide is one line that breathes ---- */
+#land-guide { gap: 0; }
+#land-guide p {
+  padding: 40px 72px; max-width: 94vw; box-sizing: border-box;
+  background: radial-gradient(closest-side, rgba(20, 12, 6, .5), rgba(20, 12, 6, .22) 60%, rgba(20, 12, 6, 0) 100%);
+  font-size: clamp(15px, 1.7vw, 19px); line-height: 1.7; color: #FAF3E4; text-shadow: none;
+  animation: landBreatheT 4.6s ease-in-out infinite;
+}
+@keyframes landBreatheT { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #land-guide p { animation: none; opacity: .9; } }
+
+/* ---- 4. the shutter, and the frame without its dots ---- */
+#land-snap { border: 2px solid rgba(226, 194, 144, .85); background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; opacity: 1; }
+#land-snap span { background: #FAF5EC; }
+#land-snap:hover span { background: #FFFCF5; }
+#land-snap[disabled] { opacity: .6; }
+
+/* storybook18-pass: one face, true centring, a bare HUD, no corners */
+
+/* ---- 1. one face ---- */
+#land-ar, #land-ar *,
+#flap-ar, #arc-ar, #ed-ar, #et-ar, #et-palm, #flap-audio {
+  font-family: "Cormorant Garamond", "Noto Serif TC", "Noto Serif TC Sub", serif !important;
+  font-variant-numeric: lining-nums; font-synthesis: none;
+}
+#land-ar, #land-ar * { font-weight: 500; }
+.land-cap button, #land-go, #land-x { font-size: 14px; line-height: 1; }
+html[lang^="en"] .land-cap button, html[lang^="en"] #land-go, html[lang^="en"] #land-x { font-size: 15.5px; }
+
+/* The last glyph of a tracked word carries a space after it, which pulls
+   the word left inside a pill. The same amount goes back in as an indent. */
+.land-cap button, #land-go { text-indent: .1em; padding-inline: 18px; }
+#land-x { text-indent: .1em; }
+#land-say { padding-left: .1em; }
+#land-guide p { padding-left: calc(72px + .1em); }
+
+/* the plate button: both halves and the dot on one centre line */
+#flap-ar { display: inline-flex; align-items: center; line-height: 1; padding: 9px 18px; font-size: 14.5px; letter-spacing: .08em; }
+html[lang^="en"] #flap-ar { font-size: 17px; }
+#flap-ar-label { display: inline-flex; align-items: center; line-height: 1; }
+#flap-ar-label > span { display: inline-flex; align-items: center; line-height: 1; }
+#flap-ar-label > span:last-child { margin-right: -.08em; }
+#flap-ar .ar-dot { width: 2.5px; height: 2.5px; margin: 0 .8em 0 .72em; opacity: .75; }
+
+/* ---- 2. no corners: a soft dark edge instead ---- */
+#land-ar::after {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, .45);
+}
+
+/* ---- 3. the top bar: three columns that cannot meet ---- */
+#land-top {
+  position: absolute; z-index: 4; left: 26px; right: 26px; top: calc(env(safe-area-inset-top) + 24px);
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+}
+#land-top .col { flex: 1 1 0; display: flex; align-items: center; }
+#land-top .col.l { justify-content: flex-start; }
+#land-top .col.r { justify-content: flex-end; }
+#land-top > #land-say { position: static; flex: 0 1 auto; margin: 0; width: auto; max-width: 56%; }
+#land-top #land-mode, #land-top #land-x { position: static; }
+@media (max-width: 1000px) {
+  #land-top { flex-wrap: wrap; row-gap: 10px; }
+  #land-top .col { flex: 1 1 0; }
+  #land-top > #land-say { order: 3; flex: 1 0 100%; max-width: 100%; }
+}
+
+/* bare words on the picture: no pill, no box */
+#land-top #land-say, #land-top #land-x {
+  background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  color: #FAF3E4; text-shadow: 0 1px 8px rgba(0, 0, 0, .65);
+  min-height: 0; padding-top: 0; padding-bottom: 0;
+}
+#land-top #land-say { padding-left: .1em; padding-right: 0; display: block; text-align: center; font-size: 15px; line-height: 1.6; }
+html[lang^="en"] #land-top #land-say { font-size: 17px; }
+#land-top #land-say:empty { display: none; }
+#land-top #land-x { height: 46px; padding-inline: 8px; cursor: pointer; display: flex; align-items: center; }
+#land-top #land-x:hover, #land-top #land-x:focus-visible { background: none; color: #FFFFFF; transform: none; box-shadow: none; }
+#land-top #land-x:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+#land-top #land-x:focus-visible { outline: none; text-decoration: underline; text-underline-offset: 6px; }
+
+/* ---- 4. the shutter: ivory inside, a warm white ring outside ---- */
+#land-snap { border: 1.5px solid rgba(255, 250, 240, .72); background: transparent; opacity: 1; }
+#land-snap span { background: #FFFDF9; opacity: 1; }
+#land-snap:hover span { background: #FFFFFF; }
+#land-snap[disabled] { opacity: 1; cursor: default; }
+#land-snap.go { animation: landRingSoft .5s ease-out; }
+#land-snap.go span { animation: landPressSoft .34s ease-out; }
+@keyframes landRingSoft { 0% { box-shadow: 0 0 0 0 rgba(255, 250, 240, .55); } 100% { box-shadow: 0 0 0 14px rgba(255, 250, 240, 0); } }
+@keyframes landPressSoft { 0% { transform: scale(1); } 40% { transform: scale(.9); } 100% { transform: scale(1); } }
+#land-flash { background: #FFFAF0; }
+#land-flash.go { animation: landFlashSoft2 .5s ease-out; }
+@keyframes landFlashSoft2 { 0% { opacity: 0; } 16% { opacity: .55; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #land-snap.go, #land-snap.go span { animation: none; }
+  #land-flash.go { animation: landFlashSoft .3s ease-out; }
+}
+
+/* storybook19-pass: the whole of Chinese from one family, a little play, a better close */
+
+/* ---- 1. one complete face: the embedded subset is out of the stack ---- */
+#land-ar, #land-ar *,
+#flap-ar, #arc-ar, #ed-ar, #et-ar, #et-palm, #flap-audio {
+  font-family: "Cormorant Garamond", "Noto Serif TC", serif !important;
+}
+/* the plates set their own face on every span and button inside them with an
+   ID and an element; these carry two IDs, so the complete family wins there too */
+#flap #flap-ar, #flap #flap-ar *, #flap #flap-audio, #flap #flap-audio *,
+#arc #arc-ar, #arc #arc-ar *, #ed-card #ed-ar, #ed-card #ed-ar *,
+#et-card #et-ar, #et-card #et-ar *, #et-card #et-palm, #et-card #et-palm * {
+  font-family: "Cormorant Garamond", "Noto Serif TC", serif !important;
+}
+#flap-ar { display: inline-flex; align-items: baseline; line-height: 1.35; }
+#flap-ar-label { display: inline-flex; align-items: baseline; line-height: 1.35; }
+#flap-ar-label > span { display: inline; line-height: 1.35; }
+#flap-ar-label > span.ar-dot { display: inline-block; align-self: center; }
+#flap-ar .ar-ar { font-size: .95em; }
+
+/* ---- 2a. the guide rocks like a boat on small water ---- */
+#land-guide p { animation: landRock 3.6s ease-in-out infinite; }
+@keyframes landRock {
+  0%, 100% { opacity: .55; transform: translateY(-3px); }
+  50%      { opacity: 1;   transform: translateY(3px); }
+}
+
+/* ---- 2b. the capsules answer a press with a soft spring ---- */
+.land-cap button {
+  transition: all .35s cubic-bezier(.34, 1.56, .64, 1);
+}
+.land-cap button:active { transform: scale(.93); }
+.land-cap button[aria-pressed="true"] { transform: scale(1.05); }
+.land-cap button[aria-pressed="true"]:active { transform: scale(.96); }
+
+/* ---- 2c. the line that rises over the shutter ---- */
+#land-saved {
+  position: absolute; left: 0; right: 0; bottom: 100%; margin: 0 auto 16px; width: max-content; max-width: calc(100vw - 48px);
+  text-align: center; pointer-events: none;
+  color: #FAF3E4; font-size: 15px; line-height: 1.5; text-indent: .1em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .65);
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+html[lang^="en"] #land-saved { font-size: 17px; }
+#land-saved.show { opacity: 1; transform: translateY(0); transition: opacity .4s ease, transform .4s ease; }
+#land-dock { overflow: visible; }
+
+/* ---- 3. the way out: still bare, easier to hit ---- */
+#land-top #land-x {
+  height: auto; min-height: 44px; padding: 8px 14px;
+  font-size: 16.5px; letter-spacing: .1em;
+  background: linear-gradient(rgba(250, 243, 228, .3), rgba(250, 243, 228, .3)) no-repeat 14px calc(100% - 7px) / calc(100% - 28px) 1px;
+  transition: color .3s ease, background-size .3s ease, text-shadow .3s ease;
+}
+html[lang^="en"] #land-top #land-x { font-size: 18px; }
+#land-top #land-x:hover, #land-top #land-x:focus-visible {
+  color: #FFF8EA; text-decoration: none;
+  background: linear-gradient(rgba(255, 244, 220, .75), rgba(255, 244, 220, .75)) no-repeat 14px calc(100% - 7px) / calc(100% - 28px) 1px;
+  text-shadow: 0 0 14px rgba(255, 236, 200, .55), 0 1px 8px rgba(0, 0, 0, .65);
+}
+#land-top #land-x:focus-visible { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  #land-guide p { animation: none; opacity: .9; }
+  .land-cap button { transition: background-color .2s ease, color .2s ease; }
+  .land-cap button[aria-pressed="true"], .land-cap button:active { transform: none; }
+  #land-saved, #land-saved.show { transition: opacity .3s ease; transform: none; }
+}
+
+/* storybook20-pass: the AR in the plate button weighs what the Chinese beside it weighs */
+html:not([lang^="en"]) #flap #flap-ar,
+html:not([lang^="en"]) #flap #flap-ar-label { font-weight: 500; }
+html:not([lang^="en"]) #flap #flap-ar .ar-ar {
+  font-family: "Noto Serif TC", serif !important;
+  font-size: 1em; font-weight: 500; letter-spacing: .06em;
+}
+
+/* storybook21-pass: a warm lens, a bare mode switch, a talking guide, a postcard to keep */
+
+/* ---- 2a. the Tamsui sunset at the edges of the lens ---- */
+#land-ar::after {
+  box-shadow: none;
+  background:
+    radial-gradient(125% 95% at 50% 50%, rgba(0, 0, 0, 0) 54%, rgba(74, 44, 22, .30) 80%, rgba(52, 30, 16, .52) 100%),
+    radial-gradient(95% 42% at 50% 106%, rgba(255, 186, 96, .17), rgba(255, 186, 96, 0) 72%),
+    linear-gradient(rgba(255, 176, 90, .045), rgba(255, 176, 90, .045));
+}
+
+/* ---- 2b. the mode switch: two words, one rule under the chosen one ---- */
+#land-top #land-mode {
+  background: none; border: 0; padding: 0; gap: 14px;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+#land-top #land-mode button {
+  height: auto; min-height: 44px; padding: 8px 14px; border-radius: 0;
+  font-size: 16.5px; letter-spacing: .1em; text-indent: .1em;
+  color: rgba(222, 208, 188, .58); text-shadow: 0 1px 8px rgba(0, 0, 0, .65);
+  background: linear-gradient(rgba(226, 194, 144, .95), rgba(226, 194, 144, .95)) no-repeat 14px calc(100% - 7px) / 0 1px;
+  transform: none;
+  transition: color .35s ease, background-size .35s ease;
+}
+html[lang^="en"] #land-top #land-mode button { font-size: 18px; }
+#land-top #land-mode button:hover { color: rgba(250, 243, 228, .88); }
+#land-top #land-mode button:active { transform: none; }
+#land-top #land-mode button[aria-pressed="true"] {
+  background-color: transparent; color: #FAF3E4; transform: none;
+  background-size: calc(100% - 28px) 1px;
+}
+#land-top #land-mode button:focus-visible { outline: none; color: #FFF8EA; }
+
+/* ---- 3. the line that greets the hand fades slowly ---- */
+#land-say { transition: opacity .8s ease; }
+
+/* ---- 4. the postcard that slips into a pocket ---- */
+#land-card {
+  position: absolute; z-index: 5; right: 26px; bottom: calc(env(safe-area-inset-bottom) + 34px);
+  width: clamp(120px, 15vw, 190px); pointer-events: none;
+  opacity: 0; transform: translateY(0) rotate(-3deg);
+  box-shadow: 0 10px 26px rgba(20, 12, 6, .5), 0 2px 6px rgba(20, 12, 6, .35);
+  background: #F6EEDC;
+}
+#land-card img { display: block; width: 100%; height: auto; }
+#land-card.go { animation: landPostcard 3s ease-in-out forwards; }
+@keyframes landPostcard {
+  0%   { opacity: 0; transform: translateY(14px) rotate(-3deg) scale(.96); }
+  12%  { opacity: 1; transform: translateY(0) rotate(-3deg) scale(1); }
+  74%  { opacity: 1; transform: translateY(0) rotate(-3deg) scale(1); }
+  100% { opacity: 0; transform: translateY(58px) rotate(-3deg) scale(.88); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #land-card.go { animation: landPostcardSoft 3s ease-in-out forwards; }
+  @keyframes landPostcardSoft { 0% { opacity: 0; } 12% { opacity: 1; } 74% { opacity: 1; } 100% { opacity: 0; } }
+  #land-top #land-mode button { transition: color .2s ease; }
+}
+@media (max-width: 640px) { #land-card { right: 14px; width: 112px; } }
 </style>
   <script>
   /* =================== the hint line's separator =====================
@@ -10170,14 +10532,18 @@ html[lang^="en"] #land-go { font-family: 'Lato', 'Helvetica Neue', sans-serif; l
     <div id="land-mv-box">
       <div id="land-halo" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
     </div>
-    <p id="land-say" role="status"></p>
-    <button id="land-x" type="button" aria-label="關閉">
-      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 2 18 18M18 2 2 18"/></svg>
-    </button>
+    <div id="land-guide" aria-hidden="true"><p id="land-guide-t"></p></div>
+    <div id="land-flash" aria-hidden="true"></div>
+    <div id="land-card" aria-hidden="true"><img alt=""></div>
+    <div id="land-top">
+      <div class="col l"><div id="land-mode" class="land-cap" role="group"></div></div>
+      <p id="land-say" role="status"></p>
+      <div class="col r"><button id="land-x" type="button" aria-label="關閉"></button></div>
+    </div>
     <div id="land-dock">
+      <p id="land-saved" role="status" aria-live="polite"></p>
       <div id="land-pick" class="land-cap" role="group"></div>
       <div id="land-row">
-        <div id="land-mode" class="land-cap" role="group"></div>
         <button id="land-snap" type="button" disabled><span></span></button>
         <button id="land-go" type="button" hidden></button>
       </div>
@@ -21585,18 +21951,25 @@ document.addEventListener('langchange', function (e) {
   const modeBox = document.getElementById('land-mode');
   const snap = document.getElementById('land-snap');
   const goAR = document.getElementById('land-go');
+  const flash = document.getElementById('land-flash');
+  const guideT = document.getElementById('land-guide-t');
+  const saved = document.getElementById('land-saved');
+  let savedT = 0;
 
   const TX = {
     zh: {
-      btn: '開啟 AR 實境 · 掌心載舟',
+      btn: '開啟 AR 實境 · 掌心載舟', btnA: '開啟 AR 實境', btnB: '掌心載舟',
+      guide: '攤開手掌，等一艘 1872 年的小船靠岸',
+      saved: '已收藏 1872 淡水記憶',
       close: '關閉', snap: '拍照',
-      mode: { palm: '掌心追蹤', mouse: '滑鼠旋轉' },
+      mode: { palm: '掌心', mouse: '滑鼠' }, modeFull: { palm: '掌心追蹤', mouse: '滑鼠旋轉' },
       pick: { boat: '淡水木船', landing: '登陸祈禱像' },
       go: '在現實中檢視 (AR)',
       say: {
         palm: { boat: '請張開手掌，承載 1872 年的淡水木船', landing: '請張開手掌，迎接 1872 年登陸滬尾的馬偕' },
         mouse: { boat: '拖曳旋轉，滾輪縮放，細看 1872 年的淡水木船', landing: '拖曳旋轉，滾輪縮放，細看馬偕的登陸祈禱像' },
         room: { boat: '把 1872 年的淡水木船放到你的桌面或地板上', landing: '把登陸滬尾的馬偕放到你的桌面或地板上' },
+        found: '淡水河的夕陽，正落在你掌心',
         loadLib: '正在載入 AR 元件', loadCam: '正在開啟鏡頭', loadModel: '正在載入模型',
         nocam: '這台電腦沒有可用的鏡頭，已切換為滑鼠旋轉',
         denied: '鏡頭權限沒有開啟，已切換為滑鼠旋轉',
@@ -21607,19 +21980,22 @@ document.addEventListener('langchange', function (e) {
       },
     },
     en: {
-      btn: 'Open AR · Hold the Boat in Your Palm',
+      btn: 'Open AR · Hold the Boat', btnA: 'Open AR', btnB: 'Hold the Boat',
+      guide: 'Open your palm and wait for the 1872 boat',
+      saved: '1872 Tamsui memory saved',
       close: 'Close', snap: 'Take a photo',
-      mode: { palm: 'Palm tracking', mouse: 'Mouse rotate' },
+      mode: { palm: 'Palm', mouse: 'Mouse' }, modeFull: { palm: 'Palm tracking', mouse: 'Mouse rotate' },
       pick: { boat: 'Tamsui boat', landing: 'Landing prayer' },
       go: 'View in your room (AR)',
       say: {
         palm: { boat: 'Open your palm to carry the 1872 Tamsui boat', landing: 'Open your palm to welcome MacKay, landing at Hobe in 1872' },
         mouse: { boat: 'Drag to turn, scroll to zoom, and look closely at the 1872 Tamsui boat', landing: 'Drag to turn, scroll to zoom, and look closely at MacKay in prayer' },
         room: { boat: 'Set the 1872 Tamsui boat down on your table or floor', landing: 'Set MacKay, landing at Hobe, down on your table or floor' },
+        found: "Tamsui's sunset now rests in your palm",
         loadLib: 'Loading the AR parts', loadCam: 'Opening the camera', loadModel: 'Loading the model',
-        nocam: 'No camera on this computer, so the mouse view is open',
-        denied: 'The camera is not allowed, so the mouse view is open',
-        handFail: 'Hand tracking would not start, so the mouse view is open',
+        nocam: 'Camera unavailable · Drag to explore in 3D',
+        denied: 'Camera unavailable · Drag to explore in 3D',
+        handFail: 'Camera unavailable · Drag to explore in 3D',
         gone: 'The model file is missing. Put boat_ar.glb and mackay_landing_ar.glb beside index.html and open the page from a web server',
         lib: 'The AR parts did not load. Check the connection',
         noAR: 'This phone has no spatial AR. You can still drag the model around',
@@ -21643,6 +22019,20 @@ document.addEventListener('langchange', function (e) {
   let lastVT = -1, lastRes = null, modelOK = true;
 
   /* ---------------- the words ---------------- */
+  function setBtn() {
+    const t = L();
+    btnLabel.textContent = '';
+    const a = document.createElement('span'), d = document.createElement('span'), b = document.createElement('span');
+    t.btnA.split(/(AR)/).forEach(part => {
+      if (!part) return;
+      if (part === 'AR') { const r = document.createElement('span'); r.className = 'ar-ar'; r.textContent = part; a.appendChild(r); }
+      else a.appendChild(document.createTextNode(part));
+    });
+    b.textContent = t.btnB;
+    d.className = 'ar-dot'; d.setAttribute('aria-hidden', 'true');
+    btnLabel.append(a, d, b);
+    btn.setAttribute('aria-label', t.btn);
+  }
   function setSay(fn, hide) {
     sayNow = fn;
     say.textContent = fn();
@@ -21650,8 +22040,10 @@ document.addEventListener('langchange', function (e) {
   }
   function paint() {
     const t = L();
-    btnLabel.textContent = t.btn;
+    setBtn();
+    guideT.textContent = t.guide;
     shut.setAttribute('aria-label', t.close);
+    shut.textContent = t.close;
     snap.setAttribute('aria-label', t.snap);
     goAR.textContent = t.go;
     pickBox.textContent = '';
@@ -21665,7 +22057,7 @@ document.addEventListener('langchange', function (e) {
     modeBox.textContent = '';
     ['palm', 'mouse'].forEach(m => {
       const b = document.createElement('button');
-      b.type = 'button'; b.dataset.m = m; b.textContent = t.mode[m];
+      b.type = 'button'; b.dataset.m = m; b.textContent = t.mode[m]; b.setAttribute('aria-label', t.modeFull[m]);
       b.setAttribute('aria-pressed', String(m === mode));
       b.addEventListener('click', () => { if (open && m !== mode) setMode(m); });
       modeBox.appendChild(b);
@@ -21679,7 +22071,7 @@ document.addEventListener('langchange', function (e) {
   document.addEventListener('langchange', e => {
     lang = e.detail && e.detail.lang ? (e.detail.lang === 'en' ? 'en' : 'zh') : cur();
     paint();
-    if (row.hidden === false) btnLabel.textContent = L().btn;
+    if (row.hidden === false) setBtn();
   });
   paint();
 
@@ -21688,7 +22080,7 @@ document.addEventListener('langchange', function (e) {
     offer: function (id) {
       row.hidden = id !== 'guanyin';
       lang = cur();
-      btnLabel.textContent = L().btn;
+      setBtn();
     },
   };
   btn.addEventListener('click', start);
@@ -21709,11 +22101,14 @@ document.addEventListener('langchange', function (e) {
   function stop() {
     if (!open) return;
     open = false; seq++;
-    wrap.classList.remove('is-in', 'is-palm', 'is-mouse', 'is-room');
+    wrap.classList.remove('is-in', 'is-palm', 'is-mouse', 'is-room', 'seek');
     wrap.setAttribute('aria-hidden', 'true');
     if (frame) { cancelAnimationFrame(frame); frame = 0; }
     if (haloFrame) { cancelAnimationFrame(haloFrame); haloFrame = 0; }
     clearTimeout(resumeSpin);
+    clearTimeout(greetT); greetAt = 0;
+    clearTimeout(savedT);
+    saved.classList.remove('show');
     stopCam();
     if (controls) controls.enabled = false;
     removeEventListener('resize', fit);
@@ -21751,6 +22146,7 @@ document.addEventListener('langchange', function (e) {
     if (!open || my !== seq) return;
     build();
     fit();
+    snap.disabled = false;
     addEventListener('resize', fit);
     setSay(() => L().say.loadModel);
     try { await show(which); modelOK = true; } catch (_) { modelOK = false; if (open) fail('gone'); }
@@ -21880,7 +22276,21 @@ document.addEventListener('langchange', function (e) {
     }
   }
 
-  const idle = () => (!modelOK ? L().say.gone : mode === 'palm' ? L().say.palm[which] : L().say.mouse[which]);
+  const idle = () => (!modelOK ? L().say.gone : mode === 'palm' ? '' : L().say.mouse[which]);
+
+  /* The first sight of a hand is answered once, softly, at the top. */
+  let greetT = 0, greetAt = 0;
+  function greet() {
+    const now = performance.now();
+    if (now - greetAt < 15000) return;
+    greetAt = now;
+    clearTimeout(greetT);
+    setSay(() => L().say.found);
+    greetT = setTimeout(() => {
+      say.classList.add('hide');
+      greetT = setTimeout(() => { if (open && mode === 'palm') setSay(idle); }, 900);
+    }, 3000);
+  }
 
   async function choose(k) {
     if (k === which) return;
@@ -21897,11 +22307,12 @@ document.addEventListener('langchange', function (e) {
   /* ---------------- mouse or hand ---------------- */
   async function setMode(m, why) {
     const my = ++seq;
+    clearTimeout(greetT); greetAt = 0;
     if (!open || !ren) return;
     if (m === 'mouse') {
       stopCam();
       mode = 'mouse'; pressed();
-      wrap.classList.remove('is-palm'); wrap.classList.add('is-mouse');
+      wrap.classList.remove('is-palm', 'seek'); wrap.classList.add('is-mouse');
       controls.enabled = true;
       controls.autoRotate = !reduce;
       pose('mouse');
@@ -21933,7 +22344,7 @@ document.addEventListener('langchange', function (e) {
     if (!open || my !== seq) return;
     controls.enabled = false;
     controls.autoRotate = false;
-    wrap.classList.remove('is-mouse'); wrap.classList.add('is-palm');
+    wrap.classList.remove('is-mouse'); wrap.classList.add('is-palm', 'seek');
     pose('palm');
     lastVT = -1;
     setSay(idle);
@@ -21999,12 +22410,33 @@ document.addEventListener('langchange', function (e) {
     holder.scale.setScalar(Math.max(0.0001, at.s));
     holder.rotation.set(at.pitch, 0, at.roll);
     const found = at.seen > 0.3;
-    if (found !== say.classList.contains('hide')) say.classList.toggle('hide', found);
+    if (found === wrap.classList.contains('seek')) { wrap.classList.toggle('seek', !found); if (found) greet(); }
   }
 
-  /* ---------------- the keepsake ---------------- */
-  snap.addEventListener('click', () => {
+  /* ---------------- the keepsake: a 1872 postcard ---------------- */
+  const card = document.getElementById('land-card');
+  const cardImg = card.querySelector('img');
+  card.addEventListener('animationend', e => { if (e.target === card) card.classList.remove('go'); });
+  let fontsReady = null;
+  /* a canvas only uses a face that the page has already loaded */
+  function fonts() {
+    if (!fontsReady) {
+      const f = document.fonts;
+      fontsReady = f && f.load
+        ? Promise.all([
+            f.load('500 40px "Cormorant Garamond"', 'Magical MacKay 1872.03.09'),
+            f.load('500 40px "Noto Serif TC"', '淡水滬尾'),
+          ]).catch(() => {})
+        : Promise.resolve();
+    }
+    return fontsReady;
+  }
+  snap.addEventListener('click', async () => {
     if (!ren || !open || snap.disabled) return;
+    [flash, snap].forEach(n => { n.classList.remove('go'); void n.offsetWidth; n.classList.add('go'); });
+    await fonts();
+    if (!ren || !open) return;
+    /* render and read the picture in the same breath, or the buffer is gone */
     ren.render(scene, cam);
     const W = cv.width, H = cv.height;
     const c = document.createElement('canvas');
@@ -22026,15 +22458,47 @@ document.addEventListener('langchange', function (e) {
       x.fillRect(0, 0, W, H);
     }
     x.drawImage(cv, 0, 0);
-    c.toBlob(b => {
+
+    /* the paper: 4% on the top and both sides, 12% below */
+    const sc = Math.min(1, 1600 / W);
+    const pw = Math.round(W * sc), ph = Math.round(H * sc);
+    const Wf = Math.round(pw / 0.92), m = Math.round(Wf * 0.04);
+    const Hf = Math.round((ph + m) / 0.88), bm = Hf - ph - m;
+    const p = document.createElement('canvas');
+    p.width = Wf; p.height = Hf;
+    const y = p.getContext('2d');
+    const g2 = y.createLinearGradient(0, 0, 0, Hf);
+    g2.addColorStop(0, '#FBF5E8'); g2.addColorStop(1, '#F3E9D3');
+    y.fillStyle = g2;
+    y.fillRect(0, 0, Wf, Hf);
+    y.drawImage(c, m, m, pw, ph);
+    y.strokeStyle = 'rgba(90, 60, 30, .28)';
+    y.lineWidth = Math.max(1, Wf / 1600);
+    y.strokeRect(m + 0.5, m + 0.5, pw - 1, ph - 1);
+    const fs = Math.round(Math.min(bm * 0.3, Wf * 0.028));
+    y.fillStyle = '#3E2C1E';
+    y.textAlign = 'center';
+    y.textBaseline = 'middle';
+    y.font = '500 ' + fs + 'px "Cormorant Garamond", "Noto Serif TC", serif';
+    if ('letterSpacing' in y) y.letterSpacing = (fs * 0.1) + 'px';
+    y.fillText('1872.03.09 · 淡水滬尾 · Magical MacKay', Wf / 2 + fs * 0.05, Hf - bm / 2);
+
+    p.toBlob(b => {
       if (!b) return;
+      const url = URL.createObjectURL(b);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(b);
+      a.href = url;
       a.download = which === 'boat' ? 'mackay-tamsui-boat.png' : 'mackay-landing-prayer.png';
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      cardImg.src = url;
+      card.classList.remove('go'); void card.offsetWidth; card.classList.add('go');
+      setTimeout(() => URL.revokeObjectURL(url), 4500);
+      saved.textContent = L().saved;
+      saved.classList.add('show');
+      clearTimeout(savedT);
+      savedT = setTimeout(() => saved.classList.remove('show'), 2000);
     }, 'image/png');
   });
 
