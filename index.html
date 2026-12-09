@@ -8659,7 +8659,535 @@
     #et-stuck:hover .cap .chev,
     #et-stuck:focus-visible .cap .chev { translate: 0 0; }
     }
-  </style>
+  
+/* storybook-pass: see tools/storybook.py */
+#flap, #arc, #ed-card, #et-card, #s5-card,
+#s4-card, #qr-card {
+  background:#FAF5EC; border:1px solid rgba(166,130,86,.28); border-radius:14px;
+  box-shadow:0 24px 64px rgba(12,8,4,.55); max-height:86vh;
+}
+#flap-scroll,
+#arc .arc-scroll,
+#ed-card .ed-scroll,
+#et-card .et-scroll,
+#s5-card-in { scrollbar-width:thin; scrollbar-color:rgba(166,130,86,.35) transparent; }
+#flap-scroll::-webkit-scrollbar,
+#arc .arc-scroll::-webkit-scrollbar,
+#ed-card .ed-scroll::-webkit-scrollbar,
+#et-card .et-scroll::-webkit-scrollbar,
+#s5-card-in::-webkit-scrollbar { width:4px; height:4px; }
+#flap-scroll::-webkit-scrollbar-thumb,
+#arc .arc-scroll::-webkit-scrollbar-thumb,
+#ed-card .ed-scroll::-webkit-scrollbar-thumb,
+#et-card .et-scroll::-webkit-scrollbar-thumb,
+#s5-card-in::-webkit-scrollbar-thumb { background:rgba(166,130,86,.35); border-radius:4px; }
+#flap-scroll::-webkit-scrollbar-track,
+#arc .arc-scroll::-webkit-scrollbar-track,
+#ed-card .ed-scroll::-webkit-scrollbar-track,
+#et-card .et-scroll::-webkit-scrollbar-track,
+#s5-card-in::-webkit-scrollbar-track { background:transparent; }
+@media (min-width:701px){
+#flap-scroll,
+#arc .arc-scroll,
+#ed-card .ed-scroll,
+#et-card .et-scroll,
+#s5-card-in { padding:30px 34px; }
+}
+/* the hairline rings and every foot fade go */
+#flap::before, #flap::after, #arc::before, #arc::after, #ed-card::before, #ed-card::after,
+#et-card::before, #et-card::after, #s5-card::before, #s5-card::after, #s4-card::before, #s4-card::after,
+#arc .arc-foot::before, #ed-card .ed-foot::before, #et-verse::before, #et-verse::after,
+.arc-scroll::after, .ed-scroll::after, .et-scroll::after, #s5-card-in::after, #flap-scroll::after
+{ content:none !important; background:none !important; }
+#flap-scroll,
+#arc .arc-scroll,
+#ed-card .ed-scroll,
+#et-card .et-scroll,
+#s5-card-in, #et-verse, .et-text, #et-body
+{ -webkit-mask-image:none; mask-image:none; }
+
+/* close */
+#flap-close, #arc-close, #qr-close, #ed-card-x, #et-card-x, #s4-card-x, #s5-card-x {
+  width:32px; height:32px; border:0; border-radius:50%; background:transparent; color:#7D634B;
+  box-shadow:none; transition:background-color .2s ease;
+}
+#flap-close::before, #arc-close::before, #qr-close::before, #ed-card-x::before, #et-card-x::before,
+#s4-card-x::before, #s5-card-x::before { content:none !important; }
+#flap-close:hover, #arc-close:hover, #qr-close:hover, #ed-card-x:hover, #et-card-x:hover,
+#s4-card-x:hover, #s5-card-x:hover { background:#EFE6D8; }
+#flap-close svg, #arc-close svg, #qr-close svg, #ed-card-x svg, #et-card-x svg, #s4-card-x svg, #s5-card-x svg
+{ stroke:#7D634B; stroke-width:1.2; width:14px; height:14px; }
+
+/* type */
+#flap-kicker,
+#arc-kicker,
+#ed-kicker,
+#et-kicker,
+#s5-card-k,
+#s4-card-k,
+#qr-kicker {
+  font-family:'Cormorant Garamond','Noto Serif TC Sub',serif; font-size:12px; font-weight:600;
+  letter-spacing:.18em; text-transform:uppercase; color:#9E7348; font-variant-numeric:lining-nums proportional-nums;font-feature-settings:"lnum" 1;
+}
+#flap-title,
+#arc-title,
+#ed-title,
+#et-title,
+#s5-card-t,
+#s4-card-t {
+  font-family:'Noto Serif TC Sub',serif; font-weight:600; font-size:22px; letter-spacing:.06em;
+  line-height:1.35; color:#2D2118; font-variant-numeric:lining-nums proportional-nums;font-feature-settings:"lnum" 1;
+}
+html[lang^="en"] #flap-title,
+html[lang^="en"] #arc-title,
+html[lang^="en"] #ed-title,
+html[lang^="en"] #et-title,
+html[lang^="en"] #s5-card-t,
+html[lang^="en"] #s4-card-t {
+  font-family:'Cormorant Garamond',serif; font-weight:600; font-size:25px; letter-spacing:.015em;
+}
+#flap-sub,
+#arc-sub,
+#ed-sub,
+#et-sub,
+#s5-card-s2,
+#s4-card-s {
+  font-family:'Cormorant Garamond','Noto Serif TC Sub',serif; font-size:13px; font-weight:500;
+  letter-spacing:.05em; text-transform:none; color:#8A7663; font-variant-numeric:lining-nums proportional-nums;font-feature-settings:"lnum" 1;
+}
+#flap-body,
+#arc-body,
+#ed-body,
+#ed-tail,
+#et-body,
+#et-tail,
+#s5-card-b,
+#s4-card-b,
+#s5-card .s5-q,
+#s5-card .s5-v,
+#et-verse .vs {
+  font-family:'Noto Serif TC Sub',serif; font-weight:400; font-size:14.5px; line-height:1.82;
+  letter-spacing:.03em; color:#46362B; font-variant-numeric:lining-nums proportional-nums;font-feature-settings:"lnum" 1;
+}
+html[lang^="en"] #flap-body,
+html[lang^="en"] #arc-body,
+html[lang^="en"] #ed-body,
+html[lang^="en"] #ed-tail,
+html[lang^="en"] #et-body,
+html[lang^="en"] #et-tail,
+html[lang^="en"] #s5-card-b,
+html[lang^="en"] #s4-card-b,
+html[lang^="en"] #s5-card .s5-q,
+html[lang^="en"] #s5-card .s5-v,
+html[lang^="en"] #et-verse .vs {
+  font-family:'Cormorant Garamond',serif; font-weight:600; font-size:17px; line-height:1.65; letter-spacing:.005em;
+}
+#arc .plate figcaption,
+#arc-fig-cap,
+#ed-card figcaption,
+#et-polaroid figcaption,
+#et-photo-cap {
+  display:block; margin:8px 0 0; padding:0; background:none; border:0; box-shadow:none; text-align:center;
+  font-family:'Noto Serif TC Sub',serif; font-weight:400; font-size:12.5px; line-height:1.6;
+  letter-spacing:.03em; color:#7A6552; text-transform:none; font-variant-numeric:lining-nums proportional-nums;font-feature-settings:"lnum" 1;
+}
+html[lang^="en"] #arc .plate figcaption,
+html[lang^="en"] #arc-fig-cap,
+html[lang^="en"] #ed-card figcaption,
+html[lang^="en"] #et-polaroid figcaption,
+html[lang^="en"] #et-photo-cap { font-family:'Cormorant Garamond',serif; font-size:14px; font-style:italic; font-weight:600; }
+
+/* bookmark rule */
+#flap .rule, #arc .rule, #ed-card .rule, #et-card .rule {
+  width:44px; height:1.5px; border:0; border-radius:2px; margin:14px 0 16px;
+  background:linear-gradient(90deg,#B8905E,rgba(184,144,94,.15)); box-shadow:none;
+}
+#flap-rule2, #ed-rule2 { display:none; }
+
+/* photographs: no frame, no shadow */
+#flap-fig, #arc-fig, #arc-fig-a, #arc-fig-b, #ed-fig, #et-photo {
+  border-radius:8px; border:1px solid rgba(58,40,27,.10); box-shadow:none; filter:none; background:#F2E9DA;
+}
+#ed-figwrap, #arc-figwrap, #et-polaroid, #arc .plate { background:none; border:0; box-shadow:none; padding:0; }
+#et-polaroid::before, #et-polaroid::after { content:none !important; }
+
+/* Find MacKay: a paper pill that opens a note */
+#ed-guide {
+  display:flex; flex-direction:column; align-items:flex-start; gap:0; width:100%;
+  margin:10px 0 16px; padding:0; border:0; border-radius:0; background:none;
+}
+#ed-guide .ed-guide-go {
+  order:1; align-self:flex-start; display:inline-flex; align-items:center; gap:8px;
+  padding:4px 14px; border-radius:999px; border:1px solid rgba(166,130,86,.42);
+  background:#F1E4CF; color:#4A321F; font-family:'Noto Serif TC Sub','Cormorant Garamond',serif;
+  font-size:12.5px; font-weight:500; letter-spacing:.04em; cursor:pointer;
+  transition:background-color .2s ease, border-color .2s ease;
+}
+#ed-guide .ed-guide-go::after { content:'+'; font-family:'Cormorant Garamond',serif; font-size:16px; line-height:1; color:#9E7348; }
+#ed-guide.is-on .ed-guide-go::after { content:'\2212'; }
+#ed-guide .ed-guide-go:hover { background:#EBD9BD; border-color:rgba(166,130,86,.62); color:#4A321F; }
+#ed-guide .ed-guide-t {
+  order:2; display:block !important; width:100%; box-sizing:border-box; margin:0;
+  max-height:0; overflow:hidden; opacity:0; padding:0 14px;
+  border-left:2px solid #C49A6C; background:rgba(241,228,207,.45);
+  font-family:'Noto Serif TC Sub',serif; font-size:13px; line-height:1.75; letter-spacing:.03em; color:#46362B;
+  transition:max-height .34s cubic-bezier(.22,1,.36,1), opacity .26s ease, margin .34s ease, padding .34s ease;
+}
+#ed-guide.is-on .ed-guide-t { max-height:14em; opacity:1; margin-top:8px; padding:9px 14px; }
+html[lang^="en"] #ed-guide .ed-guide-t, html[lang^="en"] #ed-guide .ed-guide-go { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:15px; }
+
+/* tabs: editorial underline */
+#arc-shots, #ed-shots, .et-tabs { display:flex; gap:22px; background:none; border:0; padding:0; margin:12px 0 10px; box-shadow:none; }
+#arc-shots button,
+.arc-shot-tab,
+#ed-shots button,
+.ed-shot-tab,
+.et-tabs button {
+  background:none; border:0; border-bottom:2px solid transparent; border-radius:0; box-shadow:none;
+  padding:3px 0 5px; color:#8A7663; font-family:'Noto Serif TC Sub','Cormorant Garamond',serif;
+  font-size:13px; font-weight:500; letter-spacing:.05em; cursor:pointer; transition:color .2s ease, border-color .2s ease;
+}
+html[lang^="en"] #arc-shots button,
+html[lang^="en"] .arc-shot-tab,
+html[lang^="en"] #ed-shots button,
+html[lang^="en"] .ed-shot-tab,
+html[lang^="en"] .et-tabs button { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:15px; }
+#arc-shots button:hover,
+.arc-shot-tab:hover,
+#ed-shots button:hover,
+.ed-shot-tab:hover,
+.et-tabs button:hover { color:#2D2118; background:none; }
+#arc-shots button[aria-selected="true"],
+#arc-shots button.is-on,
+#arc-shots button.on,
+.arc-shot-tab[aria-selected="true"],
+.arc-shot-tab.is-on,
+.arc-shot-tab.on,
+#ed-shots button[aria-selected="true"],
+#ed-shots button.is-on,
+#ed-shots button.on,
+.ed-shot-tab[aria-selected="true"],
+.ed-shot-tab.is-on,
+.ed-shot-tab.on,
+.et-tabs button[aria-selected="true"],
+.et-tabs button.is-on,
+.et-tabs button.on {
+  background:none; color:#2D2118; font-weight:600; border-bottom-color:#9A442E; box-shadow:none;
+}
+
+/* terracotta line pills */
+#arc-ar,
+#ed-ar,
+#et-ar,
+#et-palm,
+#flap-audio {
+  display:inline-flex; align-items:center; gap:8px; border-radius:999px;
+  border:1px solid rgba(154,68,46,.50); background:#FBF6EE; color:#8C3B27; box-shadow:none;
+  padding:7px 18px; font-family:'Noto Serif TC Sub','Cormorant Garamond',serif; font-size:13px; font-weight:500;
+  letter-spacing:.05em; cursor:pointer; transition:background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+#flap-audio svg, #arc-ar::before, #arc-ar::after, #ed-ar::before, #ed-ar::after, #et-ar::before, #et-ar::after,
+#et-palm::before, #et-palm::after { display:none !important; content:none !important; }
+html[lang^="en"] #arc-ar,
+html[lang^="en"] #ed-ar,
+html[lang^="en"] #et-ar,
+html[lang^="en"] #et-palm,
+html[lang^="en"] #flap-audio { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:15px; }
+#arc-ar:hover,
+#ed-ar:hover,
+#et-ar:hover,
+#et-palm:hover,
+#flap-audio:hover { background:#8C3B27; border-color:#8C3B27; color:#FFFDF9; }
+
+/* Scene 5 */
+#s5-card-go {
+  background:#9A3B26; color:#FFFDF9; border:1px solid rgba(255,245,232,.25); border-radius:999px;
+  padding:9px 24px; box-shadow:0 4px 14px rgba(154,59,38,.28);
+  font-family:'Noto Serif TC Sub','Cormorant Garamond',serif; font-size:14px; font-weight:600; letter-spacing:.08em;
+  transition:transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+#s5-card-go svg, #s5-card-go::before, #s5-card-go::after { display:none !important; content:none !important; }
+#s5-card-go:hover { background:#AD432C; transform:translateY(-1px); box-shadow:0 6px 18px rgba(154,59,38,.34); }
+html[lang^="en"] #s5-card-go { font-family:'Cormorant Garamond',serif; font-size:16px; }
+#s5-card .s5-step { font-family:'Cormorant Garamond','Noto Serif TC Sub',serif; font-size:12px; font-weight:600; letter-spacing:.18em; color:#9E7348; text-transform:uppercase; }
+#s5-card .s5-opt {
+  display:flex; align-items:baseline; gap:8px; width:100%; text-align:left;
+  background:#F4ECE0; border:1px solid rgba(166,130,86,.30); border-radius:8px; padding:10px 14px; box-shadow:none;
+  font-family:'Noto Serif TC Sub',serif; font-size:14.5px; line-height:1.82; letter-spacing:.03em; color:#46362B;
+  transition:transform .2s ease, background-color .2s ease, border-color .2s ease;
+}
+html[lang^="en"] #s5-card .s5-opt { font-family:'Cormorant Garamond',serif; font-weight:600; font-size:17px; line-height:1.65; }
+#s5-card .s5-opt:hover:not(:disabled) { background:#FCF8F0; transform:translateY(-1px); }
+#s5-card .s5-opt .s5-l, #s5-card .s5-opt b, #s5-card .s5-opt .k { font-family:'Cormorant Garamond',serif; color:#9E7348; font-weight:600; }
+#s5-card .s5-opt.is-right { background:#E9F2E7; border-color:#5B7A59; color:#2B4229; }
+
+/* Scene 4 */
+@media (min-width:761px){
+  #et-card .et-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:34px; align-items:center; }
+}
+@media (max-width:760px){ #et-card .et-grid { display:block; } }
+#et-card .et-side { width:100%; min-width:0; }
+#et-badges { display:grid; grid-template-columns:1fr 1fr; gap:16px 22px; margin:18px 0 4px; }
+#et-badges li { display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:0; border:0; border-radius:0; background:none; box-shadow:none; }
+#et-badges svg { display:none; }
+#et-badges .bg-n { order:-1; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:34px; line-height:1; color:#9A442E; font-variant-numeric:lining-nums proportional-nums;font-feature-settings:"lnum" 1; }
+#et-badges .bg-t { font-family:'Noto Serif TC Sub',serif; font-size:12px; letter-spacing:.05em; color:#6E5A48; }
+html[lang^="en"] #et-badges .bg-t { font-family:'Cormorant Garamond',serif; font-size:14px; font-weight:600; }
+
+
+/* storybook2-pass: see tools/storybook2.py */
+#flap-scroll, #arc .arc-scroll, #ed-card .ed-scroll, #et-card .et-scroll, #s5-card-in,
+#s4-card, #qr-card, #et-verse, #et-verse .vs, #et-verse .by, #qr-note, #qr-url, #qr-more {
+  font-family:'Noto Serif TC Sub','Cormorant Garamond',Georgia,serif;
+  font-variant-numeric:lining-nums proportional-nums; font-feature-settings:"lnum" 1;
+}
+html[lang^="en"] #flap-scroll, html[lang^="en"] #arc .arc-scroll, html[lang^="en"] #ed-card .ed-scroll,
+html[lang^="en"] #et-card .et-scroll, html[lang^="en"] #s5-card-in, html[lang^="en"] #s4-card,
+html[lang^="en"] #qr-card, html[lang^="en"] #et-verse .vs, html[lang^="en"] #et-verse .by {
+  font-family:'Cormorant Garamond',Georgia,serif;
+}
+#et-verse .by { font-size:13px; letter-spacing:.05em; color:#8A7663; text-transform:none; }
+#et-verse, #et-verse[hidden]:not([hidden]) { max-height:none; overflow:visible; }
+#et-card .et-text, #et-card .et-grid, .et-scroll .et-grid { overflow:visible; }
+/* photographs: nothing wraps them */
+#ed-figwrap, #arc-figwrap, #et-polaroid, #arc #arc-plates .plate, #arc-plates figure {
+  background:none !important; border:0 !important; box-shadow:none !important; padding:0 !important;
+  outline:0 !important; border-radius:0;
+}
+#ed-figwrap::before, #ed-figwrap::after, #arc-figwrap::before, #arc-figwrap::after,
+#et-polaroid::before, #et-polaroid::after, #arc-plates figure::before, #arc-plates figure::after
+{ content:none !important; display:none !important; }
+#flap-fig, #arc-fig, #arc-fig-a, #arc-fig-b, #ed-fig, #et-photo {
+  display:block; margin-left:auto; margin-right:auto; border-radius:8px; border:1px solid rgba(58,40,27,.10);
+  box-shadow:none !important; filter:none !important; padding:0; background:none;
+}
+/* what shows through behind an open card is blacked out */
+#arc-wrap.is-in, #ed-card-wrap.is-in, #et-card-wrap.is-in { background:rgba(8,5,3,.95) !important; }
+#s5-card.is-in ~ #s5-thumbs, body:has(#s5-card.is-in) #s5-thumbs, body:has(#s5-gal.is-in) #s5-thumbs,
+body:has(#arc-wrap.is-in) #s5-thumbs, body:has(#ed-card-wrap.is-in) #s5-thumbs, body:has(#et-card-wrap.is-in) #s5-thumbs
+{ display:none !important; }
+
+/* storybook3-pass: see tools/storybook3.py */
+.ed-under, .et-under { display:none !important; }
+#flap, #arc, #ed-card, #et-card, #s5-card {
+  background:#FAF5EC !important; border:1px solid rgba(154,120,76,.22) !important; border-radius:14px !important;
+  box-shadow:0 24px 60px rgba(10,6,3,.45) !important; rotate:0deg; filter:none !important;
+}
+#ed-stack, #et-stack { filter:none; box-shadow:none; background:none; }
+#flap :is(p,h2,h3,span,li,button,figcaption,b,i,em,small,div,a),
+#arc :is(p,h2,h3,span,li,button,figcaption,b,i,em,small,div,a),
+#ed-card :is(p,h2,h3,span,li,button,figcaption,b,i,em,small,div,a),
+#et-card :is(p,h2,h3,span,li,button,figcaption,b,i,em,small,div,a),
+#s5-card :is(p,h2,h3,span,li,button,figcaption,b,i,em,small,div,a),
+#s4-card :is(p,h2,h3,span,li,button,figcaption,b,i,em,small,div,a),
+#qr-card :is(p,h2,h3,span,li,button,figcaption,b,i,em,small,div,a) { font-family:'Cormorant Garamond','Noto Serif TC Sub',Georgia,serif !important; font-variant-numeric:lining-nums proportional-nums; font-feature-settings:"lnum" 1; }
+:is(#flap,#arc,#ed-card,#et-card,#s5-card,#s4-card,#qr-card) :is(.kicker,#s5-card-k,.s5-key,.s4-key,.s5-step) {
+  font-size:12px !important; font-weight:600 !important; letter-spacing:.16em !important; color:#9A6F44 !important; text-transform:uppercase;
+}
+:is(#flap,#arc,#ed-card,#et-card,#s5-card,#s4-card) :is(.plate-sub,#s5-card-s2,#s4-card-s) { color:#85725F !important; }
+/* sticker art floats on the paper; photographs get a quiet edge */
+#flap-fig.is-sticker, #arc-fig.is-sticker, #arc-fig-a.is-sticker, #arc-fig-b.is-sticker, #ed-fig.is-sticker, #et-photo.is-sticker {
+  border:0 !important; border-radius:0 !important; background:transparent !important; padding:0 !important;
+  box-shadow:none !important; filter:drop-shadow(0 6px 14px rgba(45,30,18,.14)) !important;
+}
+#flap-fig.is-photo, #arc-fig.is-photo, #arc-fig-a.is-photo, #arc-fig-b.is-photo, #ed-fig.is-photo, #et-photo.is-photo {
+  border:1px solid rgba(45,33,24,.10) !important; border-radius:8px !important; background:none !important;
+  box-shadow:0 6px 18px rgba(40,28,16,.10) !important; filter:none !important;
+}
+/* single-column cards: art centred, text on one left line */
+#flap-scroll, #arc .arc-scroll, #ed-card .ed-scroll { text-align:left; }
+#flap-fig, #arc-fig, #ed-fig { margin-left:auto; margin-right:auto; }
+/* 永恆: flow layout, nothing over the quote */
+#et-card .et-text { display:flex; flex-direction:column; gap:14px; }
+#et-card .et-text > * { margin-top:0 !important; margin-bottom:0 !important; position:static !important; }
+#et-card .et-text > .rule { margin:0 !important; }
+#et-card #et-ar, #et-card #et-palm { align-self:flex-start; margin-top:6px !important; }
+#et-card #et-note { flex:none; }
+#et-badges { margin:0 0 6px !important; padding-top:16px; border-top:1px solid rgba(154,120,76,.18); gap:16px 18px; }
+#et-badges li, #et-badges li * { opacity:1 !important; }
+#et-badges .bg-n { font-size:26px !important; }
+#et-badges .bg-t { color:#5C4A3A !important; }
+#et-badges + #et-ar, #et-badges ~ #et-ar { margin-top:20px !important; }
+.et-scroll, #et-card .et-scroll { overflow-y:auto; }
+/* 啟蒙: the foot is in the flow, under the last line */
+#ed-card { display:flex; flex-direction:column; }
+#ed-card .ed-scroll { flex:1 1 auto; min-height:0; overflow-y:auto; }
+#ed-card .ed-foot { position:static !important; flex:none; margin-top:16px; }
+/* 尋蹤: station tag type, card clears the seal slip */
+#s5-say { font-family:'Cormorant Garamond','Noto Serif TC Sub',Georgia,serif !important; font-weight:600; font-size:16.5px; letter-spacing:.03em; color:#3E2A1B; font-variant-numeric:lining-nums; }
+#s5-card { max-height:calc(100vh - 150px) !important; margin-bottom:72px; }
+
+/* storybook4-pass: see tools/storybook4.py */
+#flap-fig, #arc-fig, #ed-fig, #et-photo, #arc-figwrap img, #ed-figwrap img,
+#arc-figwrap.cutout #arc-fig, #ed-figwrap.cutout #ed-fig,
+#arc-figwrap.cutout:hover #arc-fig, #ed-figwrap.cutout:hover #ed-fig {
+  animation:none !important; transition:none !important; transform:none !important; rotate:none; translate:none; scale:none;
+}
+#arc-figwrap, #ed-figwrap { animation:none !important; }
+/* forceps / field clinic card: air between photo, tabs and title */
+#arc-shots { display:flex; width:100%; margin:14px 0 0 !important; padding:0 0 28px !important; border-bottom:1px solid rgba(154,120,76,.18) !important; }
+#arc-shots[hidden] { display:none; }
+#arc-shots + .kicker, #arc-shots ~ #arc-kicker { margin-top:28px !important; }
+#arc-fig-cap { margin-bottom:0; }
+/* tomb stats: a museum plate */
+#et-badges {
+  background:#F3ECE0 !important; border:1px solid rgba(154,120,76,.18) !important; border-top:1px solid rgba(154,120,76,.18) !important;
+  border-radius:10px; padding:16px 20px !important; margin:0 0 6px !important;
+  display:grid; grid-template-columns:1fr 1fr; gap:16px 20px;
+}
+#et-card .et-side { align-self:center; display:flex; flex-direction:column; justify-content:center; }
+#et-polaroid { width:100%; margin:0; }
+#et-polaroid img, #et-polaroid.silver img { width:100%; max-height:54vh; object-fit:contain; }
+/* verse: one left axis with title and quote */
+#et-verse .vs, #et-verse .vs.en { text-align:left !important; text-indent:0 !important; padding-left:0; margin-left:0; }
+#et-verse .by { text-align:left; }
+
+/* storybook5-pass: see tools/storybook5.py */
+:is(#flap-fig,#arc-fig,#arc-fig-a,#arc-fig-b,#ed-fig,#et-photo).is-sticker {
+  filter:drop-shadow(0 8px 16px rgba(92,68,42,.10)) !important; border:0 !important; outline:0 !important;
+  box-shadow:none !important; background:transparent !important;
+}
+/* forceps card tab bar: a straight hairline, no pill */
+#arc-shots { background:none !important; border-radius:0 !important; box-shadow:none !important; padding:0 0 24px !important;
+  border:0 !important; border-bottom:1px solid rgba(154,120,76,.18) !important; margin:14px 0 24px !important; }
+#arc-shots + .kicker, #arc-shots ~ #arc-kicker { margin-top:0 !important; }
+/* clinic note stays quiet until the doors open */
+#portal-plate:not(.is-in) { opacity:0 !important; animation:none !important; visibility:hidden; }
+#portal-plate.is-in { visibility:visible; }
+/* shelves and buttons live in the flow */
+#arc, #ed-card { display:flex; flex-direction:column; overflow:hidden; }
+#arc .arc-scroll, #ed-card .ed-scroll { flex:1 1 auto; min-height:0; overflow-y:auto; padding-bottom:24px; }
+#arc .arc-foot, #ed-card .ed-foot { position:static !important; flex:0 0 auto; background:none; border:0; margin:0;
+  padding:18px 34px 24px; }
+#arc .arc-foot::before, #ed-card .ed-foot::before { content:none !important; }
+#arc-ar, #ed-ar { margin-top:0; }
+#flap-scroll, #s5-card-in, #et-card .et-scroll { padding-bottom:24px; }
+/* close button clears the photographs: one top inset on every card */
+#flap-scroll, #arc .arc-scroll, #ed-card .ed-scroll, #et-card .et-scroll, #s5-card-in { padding-top:52px; }
+#flap-close, #arc-close, #ed-card-x, #et-card-x, #s5-card-x, #qr-close, #s4-card-x { top:12px; right:12px; }
+/* a light spring on the way in */
+#flap, #arc, #ed-card, #et-card {
+  opacity:0; transform:translateY(14px) scale(.97); animation:none !important;
+  transition:opacity 280ms cubic-bezier(.22,1,.36,1), transform 280ms cubic-bezier(.22,1,.36,1) !important;
+}
+#flap-wrap.is-in #flap, #arc-wrap.is-in #arc, #ed-card-wrap.is-in #ed-card, #et-card-wrap.is-in #et-card {
+  opacity:1; transform:translateY(0) scale(1); animation:none !important;
+}
+
+/* storybook6-pass: see tools/storybook6.py */
+html[lang^="en"] #logo, html[lang^="en"] #logo span, html[lang^="en"] .brand-tag {
+  font-family:'Lato','Helvetica Neue',sans-serif; font-weight:700; letter-spacing:.03em;
+}
+.brand-tag { color:#E89B2D; font-family:'Lato',sans-serif; font-weight:700; }
+/* hidden means hidden for the tab bars */
+#ed-shots[hidden], #arc-shots[hidden], .et-tabs[hidden] { display:none !important; }
+/* 永恆 letter: tighter leaves that scroll a little, so the lily button stays on the card */
+#et-card .et-text { gap:12px; }
+#et-verse .et-leaf { max-height:30vh; overflow-y:auto; scrollbar-width:thin; scrollbar-color:rgba(166,130,86,.35) transparent; padding-right:6px; }
+#et-verse .et-leaf::-webkit-scrollbar { width:4px; }
+#et-verse .et-leaf::-webkit-scrollbar-thumb { background:rgba(166,130,86,.35); border-radius:4px; }
+#et-verse .vs, #et-verse .vs.en { line-height:1.75 !important; font-size:15px; }
+html[lang^="en"] #et-verse .vs, html[lang^="en"] #et-verse .vs.en { font-size:16.5px; line-height:1.6 !important; }
+#et-card #et-note { padding:10px 14px; line-height:1.7; }
+
+/* storybook7-pass: see tools/storybook7.py */
+/* 1. nothing at the foot of a card is cut or pressed by the button */
+#flap-scroll, #arc .arc-scroll, #ed-card .ed-scroll, #et-card .et-scroll, #s5-card-in {
+  height:auto !important; max-height:none; overflow-y:auto !important; overscroll-behavior:contain;
+  padding-bottom:20px !important;
+}
+#arc .arc-scroll, #ed-card .ed-scroll, #et-card .et-scroll, #flap-scroll, #s5-card-in { min-height:0; }
+#arc-tail, #ed-tail, #et-tail, #flap-body, #arc-body, #ed-body, #et-body, #portal-plate, #portal-plate-b,
+#s5-card-b, #s5-card .s5-q, #s5-card .s5-v, #s4-card-b, #et-note, #et-verse {
+  height:auto !important; overflow:visible !important;
+}
+#et-verse .et-leaf { max-height:none !important; overflow:visible !important; padding-right:0; }
+/* the button sits last in the flow, at least 20px under the last line */
+#arc .arc-foot, #ed-card .ed-foot { padding-top:20px !important; padding-bottom:22px !important; }
+#arc .arc-foot:not(:has(> button:not([hidden]))), #ed-card .ed-foot:not(:has(> button:not([hidden]))) { display:none !important; }
+#et-card .et-text > #et-ar, #et-card .et-text > #et-palm { margin-top:20px !important; }
+#et-card .et-text > #et-ar[hidden], #et-card .et-text > #et-palm[hidden] { display:none !important; }
+#et-card .et-text > #et-ar:not([hidden]) + #et-palm:not([hidden]) { margin-top:12px !important; }
+/* faint cream fade at the foot of every scroller, the "more below" hint.
+   It sticks to the bottom edge of the scroll box and lies over the last 20px,
+   which is padding once the reader reaches the end, so it vanishes there. */
+#flap-scroll::after, #arc .arc-scroll::after, #ed-card .ed-scroll::after, #et-card .et-scroll::after, #s5-card-in::after {
+  content:'' !important; display:block; position:sticky; bottom:0; z-index:3;
+  height:20px; margin-top:-20px; pointer-events:none;
+  background:linear-gradient(to top, rgba(250,245,236,.92), rgba(250,245,236,0));
+}
+/* the small bottom card in 永恆 may outgrow a short window too */
+#s4-card { max-height:calc(100dvh - 90px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:rgba(166,130,86,.35) transparent; }
+#s4-card::after { content:none; }
+/* 4. 尋蹤 eyebrow: main line vermilion, side line indigo */
+#s5-card #s5-card-k[data-line="main"], #s5-card .s5-key[data-line="main"] { color:#A8382B !important; }
+#s5-card #s5-card-k[data-line="side"], #s5-card .s5-key[data-line="side"] { color:#2B5B7A !important; }
+
+/* storybook8-pass: see tools/storybook8.py */
+/* the two pages of 《台灣遙寄》 (and the other 永恆 plates on the same frame) */
+#et-card-wrap.deep #et-stack { width:min(92vw,980px) !important; }
+#et-card-wrap #et-card .et-scroll { padding:0 !important; }
+#et-card-wrap #et-card .et-scroll .et-grid {
+  display:grid !important; grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr) !important;
+  gap:0 !important; align-items:stretch !important; padding:0 !important;
+}
+#et-card-wrap #et-card .et-grid > .et-text {
+  min-width:0; padding:46px 36px 28px 42px !important; gap:12px;
+  border-right:1px solid rgba(154,120,76,.16) !important;
+}
+#et-card-wrap #et-card .et-grid > .et-side {
+  min-width:0; position:static !important; align-self:stretch !important;
+  display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch;
+  padding:54px 40px 28px 34px !important;
+}
+#et-card-wrap #et-card .et-grid > .et-side[hidden] { display:none !important; }
+#et-card-wrap #et-card .et-side #et-polaroid { width:100%; margin:0 !important; }
+#et-card-wrap #et-card .et-side #et-polaroid img, #et-card-wrap #et-card .et-side #et-polaroid.silver img {
+  width:100%; max-height:min(38vh,330px); object-fit:contain;
+}
+#et-card-wrap #et-card .et-side > #et-note { margin:18px 0 0 !important; }
+#et-card-wrap #et-card .et-side > #et-palm { margin:20px 0 0 !important; align-self:flex-start; }
+#et-card-wrap #et-card .et-side > #et-palm[hidden], #et-card-wrap #et-card .et-side > #et-note[hidden] { display:none !important; }
+/* the verse has no inner scroll in either language and no cut line */
+#et-card #et-verse, #et-card #et-verse .et-leaf { max-height:none !important; overflow:visible !important; padding-right:0 !important; }
+#et-card #et-verse .et-tabs { margin:6px 0 10px !important; }
+@media (max-width:860px) {
+  #et-card-wrap.deep #et-stack { width:min(90vw,560px) !important; }
+  #et-card-wrap #et-card .et-scroll .et-grid { grid-template-columns:minmax(0,1fr) !important; }
+  #et-card-wrap #et-card .et-grid > .et-text { border-right:0 !important; border-bottom:1px solid rgba(154,120,76,.16) !important; padding:44px 26px 24px !important; }
+  #et-card-wrap #et-card .et-grid > .et-side { padding:24px 26px 28px !important; }
+}
+
+/* storybook9-pass: see tools/storybook9.py */
+.eth:not(.locked), .edh:not(.locked) { z-index:20 !important; pointer-events:auto !important; }
+#et-track .eth:not(.locked), #ed-track .edh:not(.locked) { visibility:visible; }
+.eth *, .edh *, .eth::before, .eth::after, .edh::before, .edh::after { pointer-events:none !important; }
+.eth.locked, .edh.locked { pointer-events:none !important; }
+#et-trail, #ed-trail, #et-trail *, #ed-trail * { pointer-events:none !important; }
+#et-trail, #ed-trail { z-index:1; }
+.eth.done .seal-img, .edh.done .seal-img { display:block !important; }
+.eth.done .stn-mark, .edh.done .stn-mark { display:none !important; }
+#et-card .et-shelf:empty { display:none !important; }
+
+/* storybook10-pass: see tools/storybook10.py */
+#et-verse .et-tabs { display:none !important; }
+/* Chinese: book-face Ming at 400 */
+#et-card #et-verse .vs { font-weight:400 !important; font-style:normal !important; }
+/* English: Cormorant Garamond 400 italic, the lightest face embedded */
+html[lang^="en"] #et-card #et-verse .vs, html[lang^="en"] #et-card #et-verse .vs.en {
+  font-family:'Cormorant Garamond',Georgia,serif !important;
+  font-weight:400 !important; font-style:italic !important;
+  font-size:16px !important; line-height:1.65 !important; letter-spacing:.005em !important;
+  color:#3A2D23 !important;
+}
+html[lang^="en"] #et-card #et-verse .by {
+  font-family:'Cormorant Garamond',Georgia,serif !important;
+  font-weight:400 !important; font-style:italic !important; font-size:14px !important; color:#8A7663 !important;
+}
+/* 20 to 24px between the head rule and the verse */
+#et-card .et-text > #et-verse { margin-top:10px !important; margin-bottom:0 !important; }
+#et-card #et-verse .by { margin:12px 0 0 !important; }
+</style>
   <script>
   /* =================== the hint line's separator =====================
      See tools/chrome2.py. The five chapters each write their guidance
@@ -8676,6 +9204,7 @@
     window.__hintLine = function (el, msg) {
       if (!el) return;
       var s = String(msg == null ? '' : msg);
+      el._raw = s;
       var at = s.indexOf(' \u00b7 ');
       if (at < 0) { el.textContent = s; return; }
       el.textContent = '';
@@ -10284,15 +10813,15 @@
         tones:  '播放台語八聲',
         stamp:  '已探',
         cards: {
-          canada: { k: 'OCTOBER 1871 · ONTARIO', t: '從安大略出發', s: 'DEPARTURE FROM ONTARIO',
+          canada: { k: '1871 年 10 月 · 安大略', t: '從安大略出發', s: 'DEPARTURE FROM ONTARIO',
             b: '1871 年 10 月，他離開安大略牛津郡的家，先橫越北美大陸，再從舊金山登船西行。他剛完成神學訓練，自願前往海外宣教。要去哪裡其實還沒定下來，只知道是中國的某個地方。' },
-          ship: { k: 'DECEMBER 1871 · THE PACIFIC', t: '海龍號與那條航線', s: 'THE CROSSING · THE HAI LOONG',
+          ship: { k: '1871 年 12 月 · 太平洋', t: '海龍號與那條航線', s: 'THE CROSSING · THE HAI LOONG',
             b: '從舊金山出發，橫越太平洋，經橫濱、香港，1871 年 12 月 29 日在打狗上岸。北上淡水的最後一段，他搭的是沿西海岸跑的汽船海龍號。地圖上那條虛線畫的就是這段路。' },
-          takow: { k: '1872 · TAKOW', t: '先學會說話', s: 'EIGHT TONES · LEARNING TO SPEAK FIRST',
+          takow: { k: '1872 · 打狗', t: '先學會說話', s: 'EIGHT TONES · LEARNING TO SPEAK FIRST',
             b: '他在南部待了兩個多月，沒有急著傳教，先學台語。方法很土：走到田邊跟人講話，聽到一個音就抄下來，自己整理出八個聲調的對照表。對他來說，學會這個語言是後面每一件事的前提。' },
-          suitcase: { k: 'DECEMBER 1871 · TAKOW', t: '一只皮箱的全部家當', s: 'ONE CASE · EVERYTHING HE OWNED',
+          suitcase: { k: '1871 年 12 月 · 打狗', t: '一只皮箱的全部家當', s: 'ONE CASE · EVERYTHING HE OWNED',
             b: '上岸那天，他的行李裡只有一本聖經、一把拔牙鉗，和一疊自己抄的台語八聲筆記。他沒有醫學學位，拔牙是在加拿大學來的實用技術，後來成了他和在地人建立信任最快的方式。' },
-          guanyin: { k: '9 MARCH 1872 · TAMSUI', t: '觀音山與落日誓言', s: 'GUANYIN MOUNTAIN · A VOW AT SUNSET',
+          guanyin: { k: '1872 年 3 月 9 日 · 淡水', t: '觀音山與落日誓言', s: 'GUANYIN MOUNTAIN · A VOW AT SUNSET',
             b: '1872 年 3 月 9 日下午，他在滬尾上岸，第一次看見淡水河對岸的觀音山。那年他還沒滿二十八歲，不會說北部的腔，也沒有人在這裡等他。他在日記裡寫下：「噢！值得讚美的上帝啊！這是我的宣教區。」往後二十九年，他再也沒有換過地方。' },
         },
       },
@@ -10874,8 +11403,13 @@
     });
 
     document.addEventListener('langchange', e => {
+      const prevLang = lang;
       lang = e.detail.lang;
-      const t = T[lang];
+      if (hint.classList.contains('is-in') && hint._raw) {
+        const k = Object.keys(T[prevLang]).find(k => T[prevLang][k] === hint._raw);
+        if (k) window.__hintLine(hint, T[lang][k]);
+      }
+const t = T[lang];
       btnLabel.textContent = t.btn;
       closeBtn.setAttribute('aria-label', t.closeAria);
       nextBtn.querySelector('.cta-t').textContent = t.next;
@@ -10982,14 +11516,14 @@
             b: '馬偕與學生傳道時，總是隨身攜帶裝滿奎寧水（金雞納霜）、拔牙鉗與簡易外傷藥品的醫療行囊。當時台灣瘧疾（俗稱「打擺子」）盛行，他們徒步翻山越嶺深入平地與原住民部落免費施藥、拔牙，以醫療敲開無數緊閉的心門！',
           },
           medicine: {
-            k: '1872 · TAMSUI',
+            k: '1872 · 淡水',
             t: '神奇白藥水',
             s: 'QUININE SULPHATE · WHITE MEDICINE',
             b: '「聽說淡水馬偕牧師有神奇特效藥，大家都稱那是馬偕的神奇白藥水。」那是金雞納霜，也就是奎寧。淡水一帶瘧疾盛行，發作起來忽冷忽熱，當地人原本只能等它自己過去。馬偕把這種白色苦粉用紙一份一份包好發出去，常常混著甘汞一起給，病人隔天就能下床走路。',
             tail: '藥是從加拿大和廈門運來的，數量永遠不夠。他在日記裡算過，一天發出去幾十包，一年下來看了超過一萬人次。',
           },
           teeth: {
-            k: '1872 · NORTHERN TAIWAN',
+            k: '1872 · 北台灣',
             t: '百顆拔牙傳奇',
             s: 'ONE HOUR, ONE HUNDRED TEETH',
             b: '那時候沒有麻醉藥。馬偕讓病人站著，自己也站著，用一把鉗子把壞掉的牙拔下來，最快的時候一小時連拔一百多顆。拔完他會把牙齒放回病人手上，讓圍觀的人看見那不是法術，只是一顆壞掉的牙。',
@@ -10998,7 +11532,7 @@
             tail: '拔牙不是傳教的手段，是他取得信任的方式。牙痛在當時沒有別的解法，一個外國人能在幾秒內把痛源拿掉，比任何話都有說服力。他一生估計拔了超過兩萬一千顆牙。',
           },
           clinic: {
-            k: '1873 · TAMSUI',
+            k: '1873 · 淡水',
             t: '滬尾偕醫館，與它的後來',
             s: 'THE HOBE MACKAY CLINIC · 1873 AND 2026',
             b: '1873 年，馬偕在租來的民房裡開始看診。1879 年，美國底特律的馬偕夫人（同姓，並非親屬）捐了三千美元，蓋起這間白牆拱窗的小醫館，是北台灣第一所西式醫院。',
@@ -11011,7 +11545,7 @@
         hint: 'Drag to look around the clinic · Unfold the journal below for three stories',
         journal: 'Unfold the Medical Journal',
         next: 'Next chapter · Enlightenment',
-        ar: 'View it in your room (AR)',
+        ar: 'View in your room (AR)',
         arOff: 'AR needs this page to be on the web, for example on GitHub Pages with the s2 folder uploaded alongside it. This copy is open from a local file, so there is no address to scan yet.',
         arNoDevice: 'This browser does not offer AR. Open the same address in Chrome on Android or Safari on iPhone.',
         arAgain: 'Model ready. Press once more to open the camera.',
@@ -11929,7 +12463,7 @@
        on a tab. */
     const SHOT_TABS = {
       zh: ['\u91ce\u5730\u7fa9\u8a3a\u8001\u7167\u7247',
-           '\u6de1\u6c5f\u5178\u85cf\u62d4\u7259\u92b3'],
+           '\u6de1\u6c5f\u5178\u85cf\u62d4\u7259\u9257'],
       en: ['Treating in the open', 'The forceps at Tamsui'],
     };
     const arcShotsEl = q('#arc-shots');
@@ -12923,7 +13457,15 @@
       }
     });
 
-    document.addEventListener('langchange', ev => { lang = ev.detail.lang; paint(); if (openId) openArc(openId); });
+    document.addEventListener('langchange', ev => {
+      const prevLang = lang;
+      lang = ev.detail.lang;
+      if (hint.classList.contains('is-in') && hint._raw) {
+        const k = Object.keys(T[prevLang]).find(k => T[prevLang][k] === hint._raw);
+        if (k) window.__hintLine(hint, T[lang][k]);
+      }
+paint(); if (openId) openArc(openId);
+    });
     paint();
 
     /* Warmed in the quiet after the loading plate lifts. */
@@ -13173,7 +13715,7 @@
    impression was taken in and is kept for anything else that asks
    for it; the cinnabar is warmer and lighter, so the two lines of
    play read apart on a map held at arm's length. */
-const INK = { blue: '#2B4C7E', red: '#A93628', chop: '#A8382B' };
+const INK = { blue: '#2B5B7A', red: '#A93628', chop: '#A8382B' };
 
 /* A small deterministic generator, so that 起航 is torn the same way
    every time the page is opened and 友善 is torn differently. */
@@ -13925,19 +14467,19 @@ function renderWatercolorStamp(text, tone, opts) {
         waiting: '書院正在升起…',
         fallenT: '這座校舍沒能傳過來',
         fallenB: '模型檔有 8 MB，連線慢的時候會等不到它。重新整理頁面可以再試一次；也可以用手機掃描 QR Code，直接在你的房間裡看它。',
-        veg: { k: 'ASIDE · AT THE TAMSUI TABLE', t: '西洋蔬果新世界', s: 'Introduction of Western Crops',
+        veg: { k: '餘談 · 淡水餐桌', t: '西洋蔬果新世界', s: 'Introduction of Western Crops',
                b: '馬偕引進番茄、高麗菜、花椰菜、紅白蘿蔔與西洋芹等西洋蔬果，翻轉昔日民間「臭柿子」的印象，豐富了台灣餐桌的營養！',
                tail: '一所學校教的不只是書本。馬偕帶來的種子，最後長進了這座小鎮的廚房。' },
         card: {
-          openair: { k: '1872 · TAMSUI', t: '露天教育', s: 'Open-Air Education',
+          openair: { k: '1872 · 淡水', t: '露天教育', s: 'Open-Air Education',
             b: '1872 年起，馬偕在淡水的馬廄與大榕樹下開課。沒有固定教室，大自然就是課堂：他帶著學生在戶外讀聖經，也讀天文、地理、自然科學與醫學。學生跟著他走遍北臺灣，一邊行醫一邊上課。',
             tail: '照片裡的學生多半是跟著他翻山越嶺的本地青年。其中一位叫陳榮輝，1872 年十月起隨馬偕讀書。',
             bub: '戴白色遮陽帽、留著長鬍鬚的正是馬偕牧師，他正與學生坐在戶外岩石上討論功課。' },
-          oxford: { k: '1882 · TAMSUI', t: '理學堂大書院', s: 'Oxford College',
+          oxford: { k: '1882 · 淡水', t: '理學堂大書院', s: 'Oxford College',
             b: '1882 年，馬偕用家鄉加拿大牛津郡鄉親募來的款項蓋起這所學校，由他親自設計，坐北朝南、均衡對稱。清水磚與閩南瓦全部從廈門運來，紅磚外層刷上油漆防風雨，磚身比本地磚扁而長。屋脊上立著八座小佛塔，用來代替十字架。',
             tail: '陳榮輝 1872 年七月聽馬偕講道，十月起隨他讀書，1885 年五月十七日由馬偕親自封立，與嚴清華同為全臺最早的兩位本地牧師。父親在榕樹下聽課，兒子從馬偕蓋的學校畢業：兩代人，同一所學校。',
             bub: '右邊穿和服的年輕人是陳清忠，1907 年進牛津學堂、1912 年畢業，後來成為作育英才的師長。當年在榕樹下跟著馬偕讀書的，是他的父親陳榮輝。' },
-          girls: { k: '1883 · TAMSUI', t: '淡水女學堂', s: "Tamsui Girls' School",
+          girls: { k: '1883 · 淡水', t: '淡水女學堂', s: "Tamsui Girls' School",
             b: '1883 年，馬偕創辦全臺第一所女子學堂，1884 年正式開學。首批三十四位學生多半來自宜蘭的平埔族。在「女子無才便是德」的年代，這所學校讓女性第一次坐進教室。',
             tail: '照片是淡水女學校第一回同窗會的合影。前排那一整排神情自若的面孔，是臺灣第一代受過教育的女性。' },
         },
@@ -13949,7 +14491,7 @@ function renderWatercolorStamp(text, tone, opts) {
       },
       en: {
         open: 'Unfold the Oxford Journal', seal: '啟蒙',
-        next: 'Next chapter · Eternity', ar: 'View it in your room (AR)',
+        next: 'Next chapter · Eternity', ar: 'View in your room (AR)',
         locked: 'Not reached yet', stamp: '已探',
         arHint: 'Drag to turn the schoolhouse. Press a gold compass to read the construction. On a phone, the button above puts it in your room.',
         arGo: 'Place it in your room',
@@ -14907,7 +15449,7 @@ function renderWatercolorStamp(text, tone, opts) {
     const T4 = {
       zh: {
         hint: '拖曳環顧暮色河畔 · 輕觸提燈、書卷或左下角的手札',
-        obelisk: { k: '2 JUNE 1901', t: '他留在了這裡',
+        obelisk: { k: '1901 年 6 月 2 日', t: '他留在了這裡',
                    b: '1901 年 6 月 2 日，他因喉癌病逝於淡水的住所。遺體葬在今天淡江中學的校園裡，妻子張聰明與子女後來也葬在他身旁。從 1872 年 3 月 9 日在滬尾上岸算起，他在這裡待了二十九年，中間只為述職短暫回過加拿大兩次。',
                    s: '' },
         next: '前往下一章 · 尋蹤',
@@ -15772,7 +16314,7 @@ function renderWatercolorStamp(text, tone, opts) {
           },
         },
         letter: {
-          k: 'FROM FAR FORMOSA · 1895',
+          k: '1895 · 遠寄福爾摩沙',
           t: '馬偕的深情告白 ·《台灣遙寄》',
           s: "Mackay's Love Letter to Taiwan",
           zh: '遙遠的福爾摩莎是我心所至愛，\n我在島上度過一生最好的歲月，\n生命的情趣與關注也都在那裡。\n我喜歡仰望她高聳天際的山尖，\n俯看她那張開大口的裂縫深淵，\n遠遠眺望著那波濤洶湧的海崖。\n我深愛那裡棕褐色皮膚的子民，\n不管是漢人、平埔族或高山族，\n我都向他們傳揚耶穌二十九年。\n為了福音的緣故全心服事他們，\n心甘情願為他們獻上我的生命，\n就算一千次、一萬次也不足惜。',
@@ -15787,7 +16329,7 @@ function renderWatercolorStamp(text, tone, opts) {
         stamp: 'Read', locked: 'Not reached yet', count: n => n + '/3',
         card: {
           tomb: {
-            k: '1901 · TAMKANG', t: "Mackay's Cemetery", s: '長眠淡江墓園',
+            k: '1901 · TAMSUI', t: "Mackay's Cemetery", s: '長眠淡江墓園',
             b: 'Mackay died of throat cancer at his house in Tamsui on 2 June 1901 and was buried in the graveyard on the grounds of what is now Tamkang High School. He had asked for a wall between his grave and the foreigners’ cemetery beside it, because he counted himself one of the Taiwanese. His wife Tiu Chhang-mia and their children were later laid beside him.',
             tail: 'He gave this island close to thirty years, founded a hospital, two schools and sixty churches, and pulled more than twenty-one thousand teeth.',
           },
@@ -15797,7 +16339,7 @@ function renderWatercolorStamp(text, tone, opts) {
             tail: 'The street, the hospital, the high school and the churches still carry his name, and a love that crossed a hundred years stayed on with them.',
           },
           landing: {
-            k: '1872 · HOBE', t: "Mackay's Landing Place", s: '上岸處與永恆精神',
+            k: '1872 · TAMSUI', t: "Mackay's Landing Place", s: '上岸處與永恆精神',
             b: 'Mackay stepped ashore at Hobe on the afternoon of 9 March 1872. A bronze of him kneeling in prayer stands at the landing place today, facing the river mouth, with a small boat and the bag he carried ashore beside it.',
             tail: '"Rather burn out than rust out." He gave the best years of his life to Formosa, and the gospel and the medicine he brought still catch the light on the Tamsui river bank.',
           },
@@ -15851,13 +16393,13 @@ function renderWatercolorStamp(text, tone, opts) {
         turn: '拖曳可 360° 轉動',
         gone: '這件 3D 文物沒能載入。請確認 assets/models 裡有對應的 .glb 檔。',
         goneFile: '瀏覽器不允許從本機檔案（file://）讀取外部的 .glb，所以 3D 在這裡開不起來。放到 GitHub Pages 或任何網頁伺服器上就會正常顯示；在本機可用 python3 -m http.server 開。',
-        ar: '在你的空間裡擺上這件文物',
-        palm: '召喚掌心台灣百合',
+        ar: '在現實中檢視 (AR)',
+        palm: '召喚掌心台灣百合 (AR)',
         card: {
           tomb: {
             b: '馬偕博士深愛淡水這塊土地，講得一口流利臺語，並與五股張聰明女士結為連理，育有兩女一男（兩個女兒後來皆嫁給台灣人）。1901 年 6 月 2 日馬偕因喉癌辭世，安葬於今淡江中學校園內，真正成為「永遠的台灣人」。',
             tail: '',
-            cap: '學生們親手為恩師立下的墓碑（Erected by His Students）',
+            cap: '學生們親手為恩師立下的墓碑',
             badges: [['hospital', '西式醫院', '1'], ['school', '現代學校', '2'],
                      ['church', '設立教會', '60'], ['tooth', '義診拔牙', '21,000+']],
           },
@@ -15893,8 +16435,8 @@ function renderWatercolorStamp(text, tone, opts) {
         turn: 'Drag to turn it',
         gone: 'This model did not load. Check that the .glb files are in assets/models.',
         goneFile: 'A browser will not read an external .glb from a local file (file://), so the 3D cannot open here. It works as soon as the page is served: GitHub Pages, or python3 -m http.server locally.',
-        ar: 'Place it in your own space',
-        palm: 'Summon the Formosa lily in your palm',
+        ar: 'View in your room (AR)',
+        palm: 'Summon the Formosa lily in your palm (AR)',
         card: {
           tomb: {
             b: 'Dr. Mackay deeply loved Tamsui, spoke fluent Taiwanese, and married local resident Chang Tsung-ming, raising two daughters and a son. Passing away from throat cancer on June 2, 1901, he was laid to rest on the campus of Tamkang High School, forever part of the island he called home.',
@@ -16377,8 +16919,16 @@ function renderWatercolorStamp(text, tone, opts) {
        carries the family photograph instead and the flower is offered
        under the verse. */
     function openCard(id) {
+      lang = (document.documentElement.lang || 'zh').slice(0, 2) === 'en' ? 'en' : 'zh';
       const t = T[lang];
       const letter = id === 'letter';
+      (function seat() {
+        var side = q('.et-side'), txt = q('.et-text');
+        var nt = q('#et-note'), ar0 = q('#et-ar'), pm = q('#et-palm');
+        if (!side || !txt || !nt || !pm) return;
+        if (letter) { side.appendChild(nt); side.appendChild(pm); }
+        else { txt.appendChild(nt); txt.appendChild(ar0); txt.appendChild(pm); }
+      })();
       /* Pressed before its turn: it says no by refusing to move, which
          is how 啟蒙 answers the same press. Nothing is written over the
          painting. */
@@ -16468,30 +17018,10 @@ function renderWatercolorStamp(text, tone, opts) {
           s.className = 'by'; s.textContent = by; d.appendChild(s);
           return d;
         };
-        const tabs = document.createElement('div');
-        tabs.className = 'et-tabs'; tabs.setAttribute('role', 'tablist');
-        const leaves = [
-          leaf('vs', zh.zh, zh.zhBy),
-          leaf('vs en', en.en, en.enBy)
-        ];
-        const names = lang === 'zh'
-          ? ['中文譯詩', '1895 英文原文']
-          : ['Chinese rendering', 'English, 1895'];
-        const show = at => {
-          leaves.forEach((l, i) => { l.hidden = i !== at; });
-          [...tabs.children].forEach((b, i) =>
-            b.setAttribute('aria-selected', String(i === at)));
-        };
-        names.forEach((n, i) => {
-          const b = document.createElement('button');
-          b.type = 'button'; b.textContent = n;
-          b.setAttribute('role', 'tab');
-          b.addEventListener('click', () => show(i));
-          tabs.appendChild(b);
-        });
-        verse.appendChild(tabs);
-        leaves.forEach(l => verse.appendChild(l));
-        show(lang === 'zh' ? 0 : 1);
+        /* One language at a time, the one the page is in. */
+        verse.appendChild(lang === 'zh'
+          ? leaf('vs', zh.zh, zh.zhBy)
+          : leaf('vs en', en.en, en.enBy));
         note.textContent = t.letter.note;
       }
 
@@ -17693,7 +18223,7 @@ function renderWatercolorStamp(text, tone, opts) {
          the keepsake the map downloads. The route keeps its own amber
          and 登陸's wax keeps its Prussian blue; neither is a seal of
          this walk. */
-      return 'chop';
+      return MAIN.indexOf(key) < 0 ? 'blue' : 'chop';
     }
 
     const T5 = {
@@ -19998,6 +20528,7 @@ function renderWatercolorStamp(text, tone, opts) {
       lang5 = e.detail.lang;
       paintProgress();
       paintSeals();
+      if (typeof pinned !== 'undefined' && pinned) pinStop();
       if (hintEl.classList.contains('is-in'))
         window.__hintLine(hintEl,
         whole ? T5[lang5].hint : T5[lang5].hintDrag);
@@ -20481,5 +21012,171 @@ function renderWatercolorStamp(text, tone, opts) {
     });
   })();
   </script>
+<script>
+/* storybook3: tell cut-out stickers from photographs by their corner pixel */
+(function () {
+  var IDS = ['flap-fig', 'arc-fig', 'arc-fig-a', 'arc-fig-b', 'ed-fig', 'et-photo'];
+  function judge(img) {
+    try {
+      if (!img.naturalWidth) return;
+      var c = document.createElement('canvas'); c.width = c.height = 16;
+      var g = c.getContext('2d'); g.drawImage(img, 0, 0, 16, 16);
+      var d = g.getImageData(0, 0, 16, 16).data, n = 0;
+      [0, 15, 240, 255].forEach(function (i) { if (d[i * 4 + 3] < 20) n++; });
+      img.classList.toggle('is-sticker', n >= 3);
+      img.classList.toggle('is-photo', n < 3);
+    } catch (e) { img.classList.add('is-photo'); }
+  }
+  IDS.forEach(function (id) {
+    var img = document.getElementById(id);
+    if (!img) return;
+    img.addEventListener('load', function () { judge(img); });
+    if (img.complete) judge(img);
+  });
+})();
+</script>
+<script>
+/* storybook4: the open verse card follows the language switch */
+document.addEventListener('langchange', function (e) {
+  var tabs = document.querySelectorAll('#et-verse .et-tabs button');
+  for (var i = 0; i < tabs.length; i++) { if (tabs[i].dataset.lang === e.detail.lang) { tabs[i].click(); break; } }
+});
+</script>
+<script>
+/* storybook6: 啟蒙 stops answer a press even if something sits over them, and the
+   corner label always matches the language */
+(function () {
+  var down = null;
+  document.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY }; }, true);
+  document.addEventListener('pointerup', function (e) {
+    if (!down) return;
+    var d = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y);
+    down = null;
+    if (d > 8 || (e.target.closest && e.target.closest('.edh'))) return;
+    var pane = document.getElementById('ed-pane');
+    if (!pane || !pane.contains(e.target)) return;
+    var hits = document.elementsFromPoint(e.clientX, e.clientY);
+    for (var i = 0; i < hits.length; i++) {
+      var b = hits[i].closest && hits[i].closest('.edh');
+      if (b && !b.classList.contains('locked')) { b.click(); return; }
+    }
+  }, true);
+  var TAG = { zh: '\u50b3\u8aaa\u4e2d\u7684\u300c\u81ed\u67ff\u4ed4\u300d', en: 'The "Stinking Persimmon"' };
+  function fixTag() {
+    var t = document.querySelector('#ed-stuck .cap .t');
+    if (!t) return;
+    var l = (document.documentElement.lang || 'zh').slice(0, 2) === 'en' ? 'en' : 'zh';
+    if (t.textContent !== TAG[l]) t.textContent = TAG[l];
+  }
+  new MutationObserver(fixTag).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  document.addEventListener('langchange', function () { setTimeout(fixTag, 0); });
+  document.addEventListener('scenechange', fixTag);
+  fixTag();
+})();
+</script>
+<script>
+/* storybook7: tint the 尋蹤 eyebrow by line (main seal / side visit) */
+(function () {
+  var k = document.getElementById('s5-card-k');
+  if (!k) return;
+  function tint() {
+    var t = k.textContent || '';
+    var line = /主線|main/i.test(t) ? 'main' : (/支線|side/i.test(t) ? 'side' : '');
+    if (line) k.setAttribute('data-line', line); else k.removeAttribute('data-line');
+  }
+  new MutationObserver(tint).observe(k, { childList: true, characterData: true, subtree: true });
+  window.addEventListener('langchange', tint);
+  tint();
+})();
+</script>
+<script>
+/* storybook9: a press on any journal dot always arrives */
+(function () {
+  var WRAPS = '#scroll-wrap, #jr-wrap, #ed-wrap, #et-wrap';
+  var DOTS  = '.stn, .stk, .edh, .eth';
+  var CARDS = '#flap-wrap, #arc-wrap, #ed-card-wrap, #et-card-wrap, #qr-wrap, #ed-3d-wrap';
+  var down = null, lastClick = 0;
+
+  function cardOpen() {
+    var n = document.querySelectorAll(CARDS);
+    for (var i = 0; i < n.length; i++) if (n[i].classList.contains('is-in')) return true;
+    return false;
+  }
+  function usable(d) {
+    if (d.classList.contains('locked') || d.classList.contains('is-locked') || d.disabled) return false;
+    if (d.classList.contains('stk') && !d.classList.contains('unlocked')) return false;
+    var cs = getComputedStyle(d);
+    return cs.visibility !== 'hidden' && cs.display !== 'none' && cs.opacity !== '0';
+  }
+  function dotAt(x, y, wrap) {
+    var list = wrap.querySelectorAll(DOTS), best = null, bd = 1e9;
+    for (var i = 0; i < list.length; i++) {
+      var d = list[i];
+      if (!usable(d)) continue;
+      var r = d.getBoundingClientRect();
+      if (x < r.left - 4 || x > r.right + 4 || y < r.top - 4 || y > r.bottom + 4) continue;
+      var dd = Math.abs(x - (r.left + r.width / 2)) + Math.abs(y - (r.top + r.height / 2));
+      if (dd < bd) { bd = dd; best = d; }
+    }
+    return best;
+  }
+
+  document.addEventListener('click', function () { lastClick = performance.now(); }, true);
+  document.addEventListener('pointerdown', function (e) {
+    down = { x: e.clientX, y: e.clientY, t: performance.now(), target: e.target };
+  }, true);
+  document.addEventListener('pointerup', function (e) {
+    var d0 = down; down = null;
+    if (!d0 || cardOpen()) return;
+    if (Math.abs(e.clientX - d0.x) + Math.abs(e.clientY - d0.y) > 8) return;
+    var wrap = e.target && e.target.closest && e.target.closest(WRAPS);
+    if (!wrap || !wrap.classList.contains('is-in')) return;
+    var hit = e.target.closest('button, a, [role="button"]');
+    if (hit && !hit.matches(DOTS)) return;           /* some other control took it */
+    var x = e.clientX, y = e.clientY;
+    setTimeout(function () {
+      if (lastClick >= d0.t) return;                   /* the browser delivered a click */
+      if (cardOpen()) return;
+      var dot = dotAt(x, y, wrap);
+      if (dot) dot.click();
+    }, 70);
+  }, true);
+
+  /* A plain layer lying over an unlocked dot is made transparent to the pointer. */
+  var healing = false;
+  function heal() {
+    if (healing) return; healing = true;
+    try {
+      var wraps = document.querySelectorAll(WRAPS);
+      for (var w = 0; w < wraps.length; w++) {
+        var wrap = wraps[w];
+        if (!wrap.classList.contains('is-in') || cardOpen()) continue;
+        var dots = wrap.querySelectorAll(DOTS);
+        for (var i = 0; i < dots.length; i++) {
+          var d = dots[i];
+          if (!usable(d)) continue;
+          var r = d.getBoundingClientRect();
+          if (!r.width) continue;
+          var stack = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          for (var k = 0; k < stack.length; k++) {
+            var el = stack[k];
+            if (el === d || d.contains(el)) break;
+            if (el.closest('button, a, input, select, textarea, [role="button"], [role="dialog"]') && !el.matches('svg, svg *')) break;
+            if (el === document.documentElement || el === document.body) break;
+            el.style.setProperty('pointer-events', 'none', 'important');
+          }
+        }
+      }
+    } catch (_) {}
+    healing = false;
+  }
+  var mo = new MutationObserver(function () { requestAnimationFrame(heal); });
+  Array.prototype.forEach.call(document.querySelectorAll(WRAPS), function (w) {
+    mo.observe(w, { attributes: true, attributeFilter: ['class'], subtree: true });
+  });
+  window.addEventListener('resize', function () { requestAnimationFrame(heal); });
+  document.addEventListener('scenechange', function () { setTimeout(heal, 400); });
+})();
+</script>
 </body>
 </html>
