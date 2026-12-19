@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Li Yng Kooi</title>
+
+  <!-- Must stay identical to index.html and research.html, or the tab icon
+       flickers or drops as you move between the three pages. -->
+  <link rel="icon" type="image/png" sizes="32x32" href="tab-icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="tab-icon-16.png">
+  <link rel="icon" type="image/svg+xml" href="tab-icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="tab-icon-180.png">
+  <link rel="preload" as="image" href="mackay-hero.jpg" fetchpriority="high">
+
+  <!-- Same blocking theme resolver, and the SAME localStorage key, so the
+       ivory/dark choice carries across all three pages without a flash. -->
+  <script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('anim-ready');
+    var t = null;
+    try { t = localStorage.getItem('site-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+            ? 'dark' : 'light';
+    }
+    d.setAttribute('data-theme', t);
+  })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN — pinned so it can't drift under you -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', '"EB Garamond"', 'Baskerville', 'Georgia', 'serif'],
+            serif: ['"EB Garamond"', 'Baskerville', 'Georgia', 'serif'],
+            sans:  ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       0. FONT STACKS — identical to index.html
+       ============================================================ */
+    :root {
+      --display: 'Cormorant Garamond', 'EB Garamond', 'Baskerville', 'Georgia', serif;
+      --serif: 'EB Garamond', 'Baskerville', 'Georgia', serif;
+      --sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* ============================================================
+       1. THEME TOKENS — identical to index.html
+       ============================================================ */
+    :root,
+    :root[data-theme="light"] {
+      --bg:     #FAFAF8;
+      --panel:  #EDEBE6;
+      --fg:     #1C1917;
+      --body:   #44403C;
+      --muted:  #78716C;
+      --line:   #E7E5E4;
+      --hair:   #D6D3D1;
+      --rule:   #1C1917;
+      --accent: #E8578F;   /* the confetti pink, deepened for a 1px rule on ivory */
+      --track:  #E7E5E4;
+      --header: rgba(250, 250, 248, 0.9);
+      --logo-filter: none;
+      --photo-shadow: 0 28px 56px -16px rgba(28, 25, 23, 0.32);
+      --ring-edge: rgba(28, 25, 23, 0.1);
+      --plate-shadow: 0 10px 20px -8px rgba(28, 25, 23, 0.16), 0 2px 6px -2px rgba(28, 25, 23, 0.08);
+
+      --nav-hover:  #000000;
+      --cur-border: rgba(28, 25, 23, 0.35);
+      --cur-spot:   rgba(0, 0, 0, 0.08);
+
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg:     #121212;
+      --panel:  #202020;
+      --fg:     #FAFAF8;
+      --body:   #C2BDB7;
+      --muted:  #A8A29E;
+      --line:   #262626;
+      --hair:   #3A3A3A;
+      --rule:   rgba(255, 255, 255, 0.8);
+      --accent: #FA7AA9;   /* the confetti pink as-is; it needs no help on black */
+      --track:  rgba(250, 250, 248, 0.14);
+      --header: rgba(18, 18, 18, 0.82);
+      --logo-filter: invert(1) brightness(1.08);
+      --photo-shadow: 0 28px 56px -16px rgba(0, 0, 0, 0.8);
+      --ring-edge: rgba(255, 255, 255, 0.1);
+      --plate-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.72), 0 2px 6px -2px rgba(0, 0, 0, 0.5);
+
+      --nav-hover:  #FFFFFF;
+      --cur-border: rgba(255, 255, 255, 0.35);
+      --cur-spot:   rgba(255, 255, 255, 0.2);
+
+      color-scheme: dark;
+    }
+    /* Fallback for when the blocking <head> script does not run: a content
+       blocker, an in-app browser with scripting restricted, or a parse error
+       in anything above it. Everything dark about this site hangs off that one
+       line setting data-theme, and with no attribute set the light tokens win
+       even on a dark phone — which is exactly the state where the mark's
+       --logo-filter stays `none` and a black logo lands on a dark background.
+       :not([data-theme="light"]) so an explicit light choice still wins. */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+
+        --bg:     #121212;
+        --panel:  #202020;
+        --fg:     #FAFAF8;
+        --body:   #C2BDB7;
+        --muted:  #A8A29E;
+        --line:   #262626;
+        --hair:   #3A3A3A;
+        --rule:   rgba(255, 255, 255, 0.8);
+        --accent: #FA7AA9;   /* the confetti pink as-is; it needs no help on black */
+        --track:  rgba(250, 250, 248, 0.14);
+        --header: rgba(18, 18, 18, 0.82);
+        --logo-filter: invert(1) brightness(1.08);
+        --photo-shadow: 0 28px 56px -16px rgba(0, 0, 0, 0.8);
+        --ring-edge: rgba(255, 255, 255, 0.1);
+        --plate-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.72), 0 2px 6px -2px rgba(0, 0, 0, 0.5);
+
+        --nav-hover:  #FFFFFF;
+        --cur-border: rgba(255, 255, 255, 0.35);
+        --cur-spot:   rgba(255, 255, 255, 0.2);
+
+        color-scheme: dark;
+      }
+    }
+
+
+    :root.theming * {
+      transition: background-color 0.45s ease,
+                  color 0.45s ease,
+                  border-color 0.45s ease,
+                  fill 0.45s ease,
+                  box-shadow 0.45s ease !important;
+    }
+
+    /* ============================================================
+       2. Global reset
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    *:focus, *:focus-visible {
+      outline: none !important;
+      box-shadow: none !important;
+    }
+
+    html, body { margin: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--body);
+      font-family: var(--sans);
+      overflow-x: clip;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+
+    /* ============================================================
+       3. CUSTOM CURSOR — two states, nothing in between
+       ============================================================ */
+    @media (hover: hover) and (pointer: fine) {
+      .anim-ready,
+      .anim-ready * { cursor: none !important; }
+    }
+
+    #custom-cursor {
+      position: fixed;
+      top: 0; left: 0;
+      width: 32px; height: 32px;
+      border: 1px solid var(--cur-border);
+      border-radius: 9999px;
+      background-color: transparent;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      filter: none !important;
+      pointer-events: none;
+      z-index: 99999;
+      opacity: 0;
+      transform: translate3d(-300px, -300px, 0) translate(-50%, -50%);
+      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.3s ease,
+                  border-color 0.3s ease,
+                  transform 0.15s ease-out,
+                  opacity 0.25s ease;
+      will-change: transform, width, height;
+    }
+
+    #custom-cursor.is-hot {
+      width: 64px; height: 64px;
+      border: none !important;
+      background-color: var(--cur-spot);
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      #custom-cursor { display: none !important; }
+    }
+
+    /* ============================================================
+       4. Typography
+       ============================================================ */
+    .font-academic { font-family: var(--serif) !important; }
+
+    .name {
+      /* Must stay identical to index.html and research.html — and the markup
+         classes must mirror these lines, since Tailwind's injected stylesheet
+         outranks this one on equal specificity. Weight and tracking are the
+         only things separating the wordmark from the nav; they move together. */
+      font-family: var(--sans);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.005em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--fg);
+      display: inline-block;
+      user-select: none;
+      text-decoration: none;
+      transition: color 0.45s ease;
+    }
+    @media (min-width: 768px) {
+      .name { font-size: 26px; }
+    }
+
+    .name, .nav-item, header nav a { transform: none !important; }
+
+    /* ============================================================
+       5. Header + theme switcher
+       ============================================================ */
+    #site-header {
+      background-color: var(--header);
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.45s ease,
+                  border-color 0.45s ease,
+                  transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    /* Scrolling down tucks the bar away; scrolling up brings it straight back.
+       The point is the page footer: with the bar pinned, the wordmark at the
+       top and the name at the bottom are on screen together, and the page
+       reads as if it repeated itself. Tucked, the footer closes the page on
+       its own. Driven from JS, which adds and removes .is-tucked. */
+    #site-header.is-tucked { transform: translateY(-100%); }
+
+    @media (prefers-reduced-motion: reduce) {
+      #site-header { transition: background-color 0.45s ease, border-color 0.45s ease; }
+      #site-header.is-tucked { transform: none; }
+    }
+
+    .nav-item {
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 0 2px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 400;   /* see .name — weight is what separates nav from wordmark */
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .nav-item:hover, .nav-item:focus-visible, .nav-item.is-active { color: var(--nav-hover); }
+
+    /* The site's one piece of colour outside the loader. */
+    .nav-item::after { content: ""; background-color: var(--accent); }
+
+    .nav-item.is-active::after {
+      --tw-scale-x: 1;
+      transform: scaleX(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nav-item::after { transition: none !important; }
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px; height: 34px;
+      border-radius: 9999px;
+      border: 1px solid var(--hair);
+      background: transparent;
+      color: var(--muted);
+      padding: 0;
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+    .theme-toggle:hover { color: var(--nav-hover); border-color: var(--fg); }
+    .theme-toggle svg { width: 16px; height: 16px; display: block; }
+
+    .theme-toggle .icon-sun  { display: none; }
+    .theme-toggle .icon-moon { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-sun  { display: block; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    #mobile-menu-btn {
+      border: 1px solid var(--hair);
+      transition: border-color 0.45s ease;
+    }
+    /* Three lines with a shorter middle one, which is the shape the reference
+       uses. The weight is NOT copied: that icon is drawn about 3px thick
+       because its whole type system is heavy, and at 3px here it would be the
+       densest object in a header built entirely out of 1px rules. 1.5px is
+       the same hairline as the nav underline and the figure borders. */
+    .burger-line {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: var(--fg);
+      border-radius: 1px;
+      transition: background-color 0.45s ease, width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .burger-line--short { width: 11px; }
+    /* The short line reaching out is the only feedback this button can give
+       on a touch screen, where there is no hover. */
+    #mobile-menu-btn:hover .burger-line--short,
+    #mobile-menu-btn:focus-visible .burger-line--short,
+    #mobile-menu-btn:active .burger-line--short { width: 18px; }
+
+    .anchor { scroll-margin-top: 6rem; }
+
+    /* ============================================================
+       6. HERO — the one place on the site that is dark in BOTH themes.
+          It carries a photograph, so its colours are fixed to the image
+          rather than to the theme tokens; everything below the fold
+          returns to the shared ivory/dark system.
+          Height is 100vh MINUS the 5rem sticky header: the header is in
+          flow, so a plain min-h-screen would push the hero 80px past the
+          fold and leave a sliver of the next section showing.
+       ============================================================ */
+    .vr-hero {
+      position: relative;
+      min-height: calc(100vh - 5rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      /* The gradient is not decoration — it is the fallback. If vr-hero.jpg
+         is missing or still loading, the hero is a deep night field rather
+         than a broken image, and the white type stays readable either way. */
+      background-color: #0B0D12;
+      background-image:
+        radial-gradient(120% 90% at 50% 0%, #1B2130 0%, #0B0D12 62%, #06070A 100%);
+    }
+    .vr-hero__photo {
+      position: absolute;
+      inset: 0;
+      background-image: url("vr-hero.jpg");
+      background-size: cover;
+      background-position: center 38%;
+      background-repeat: no-repeat;
+    }
+    /* Two overlays, not one: a flat wash for overall contrast, and a vertical
+       gradient that is heaviest where the type sits. A single flat overlay
+       dark enough for the title would have flattened the photograph. */
+    .vr-hero__veil {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(4,6,10,0.62) 0%, rgba(4,6,10,0.30) 42%, rgba(4,6,10,0.88) 100%),
+        rgba(4, 6, 10, 0.30);
+    }
+    .vr-hero__inner {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 72rem;
+      padding: 7rem 2rem 9rem;
+      text-align: center;
+      color: #F6F5F2;
+    }
+
+    .hero-tag {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(246, 245, 242, 0.62);
+      margin: 0 0 26px;
+    }
+
+    /* Byte-for-byte the homepage's .hero-title rule, recoloured for the photo.
+       Cormorant reads smaller at the same px value, hence 64/78 and -0.01em. */
+    .hero-title {
+      font-family: var(--display);
+      font-weight: 400;
+      color: #FFFFFF;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin: 0 0 22px;
+      text-wrap: balance;
+    }
+
+    .hero-line {
+      display: block;
+      width: 140px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.5);
+      margin: 0 auto 26px;
+      transform-origin: center;   /* centred hero, so it opens from the middle */
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      line-height: 1.8;
+      font-weight: 400;
+      color: rgba(246, 245, 242, 0.88);
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.45);
+      max-width: 40rem;
+      margin: 0 auto;
+      text-wrap: pretty;
+    }
+
+    /* ---- Circular scroll cue ------------------------------------------ */
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 42px;
+      transform: translateX(-50%);
+      z-index: 3;
+      width: 152px; height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      transition: color 0.3s ease;
+    }
+    .scroll-cue:hover { color: #FFFFFF; }
+
+    /* Three separate parts, which is the whole point of the reference:
+         · a STATIC thin circle
+         · the mouse, static, inside it
+         · one "SCROLL DOWN" revolving OUTSIDE the circle
+       Setting the type on the circle itself — one ring doing both jobs —
+       produces a different object: the line appears to be made of words and
+       the stillness at the centre is lost. */
+    /* Proportions measured off the reference: the circle is much larger than
+       the mouse inside it (mouse width ≈ 1/4 of the circle, not 1/3), and the
+       type orbits outside the circle rather than hugging it. Getting this
+       ratio wrong is what made the earlier version feel cramped. */
+    .cue-disc {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 98px; height: 98px;
+      margin: -49px 0 0 -49px;
+      border: 1px solid currentColor;
+      border-radius: 9999px;
+      opacity: 0.5;
+    }
+
+    /* NOT an infinite animation. In the reference, a frame-by-frame diff of a
+       still page shows zero change in this element — it only turns while the
+       page is actually scrolling, so the angle is driven from scrollY in JS.
+       A timed spin reads as a loading indicator; this reads as a response. */
+    .cue-type {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      will-change: transform;
+    }
+    .cue-type text {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      fill: currentColor;
+    }
+
+    /* The wheel dot is static too. Nothing in the reference moves on its own —
+       the same diff that caught the ring would have caught a bouncing dot. */
+    .cue-mouse { width: 26px; height: 40px; display: block; position: relative; }
+    .cue-mouse rect { stroke: currentColor; }
+    /* A short vertical stroke, not a round dot — that is what the reference
+       draws, and at this size a circle reads as a smudge. */
+    .cue-dot { stroke: currentColor; }
+
+    /* ============================================================
+       7. CASE STUDY
+       ============================================================ */
+    .cv-head {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      color: var(--fg);
+      margin: 0 0 32px;
+      position: relative;
+      padding-bottom: 8px;
+      transition: color 0.45s ease;
+    }
+    .cv-head::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1px;
+      background: var(--line);
+      transition: background-color 0.45s ease;
+    }
+    @media (max-width: 640px) { .cv-head { font-size: 22px; } }
+
+    /* Short rule above each section label — the same hairline vocabulary the
+       hero, the veil and the CV already speak in. Left-aligned, because this
+       page's sections are; the reference centres it because its are. */
+    .sect-rule {
+      display: block;
+      width: 46px;
+      height: 1px;
+      background: var(--hair);
+      margin: 0 0 22px;
+      transition: background-color 0.45s ease;
+    }
+
+    .eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    /* ---- Case study shell ----
+       A centred 72rem container, nothing escaping it. Sections are a 12-column
+       grid: the number and title occupy 4, the argument and its evidence the
+       other 8. The heading column keeps every section's identity in the same
+       place down the page, and the body column keeps one measure for text and
+       images alike, so the two never disagree about where the left edge is. */
+    .case-sect { border-bottom: 1px solid var(--line); transition: border-color 0.45s ease; }
+    .case-sect:last-of-type { border-bottom: 0; }
+
+    .sect-num {
+      display: block;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .sect-title {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.005em;
+      color: var(--fg);
+      margin: 18px 0 0;
+      text-wrap: pretty;
+      transition: color 0.45s ease;
+    }
+    @media (min-width: 768px) { .sect-title { font-size: 30px; } }
+
+    /* ---- Body copy ---- */
+    /* 400, not 300. index.html's CV body and research.html's abstracts both
+       inherit the default 400; this page was the only one set to Light, which
+       at 15.5px reads as a different typeface rather than a lighter one. */
+    .prose {
+      font-size: 15.5px;
+      line-height: 1.8;
+      font-weight: 400;
+      color: var(--body);
+      text-wrap: pretty;
+      margin: 0;
+    }
+
+    .point-list {
+      list-style: none;
+      margin: 26px 0 0;
+      padding: 0;
+    }
+    .point-list li {
+      position: relative;
+      padding-left: 30px;
+      font-size: 15.5px;
+      line-height: 1.8;
+      font-weight: 400;
+      color: var(--body);
+      text-wrap: pretty;
+    }
+    .point-list li + li { margin-top: 20px; }
+    /* A hairline ring, the shape this site already uses for the loader, the
+       page transition and the cursor. Not a dash, which the copy rules ban,
+       and not a numeral, which would collide with the section numbers. */
+    .point-list li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 11px;
+      width: 7px;
+      height: 7px;
+      border: 1px solid var(--muted);
+      border-radius: 9999px;
+    }
+    /* 500 against 400 body — the same pair index.html uses for its CV lead-ins
+       (.cv-points strong). Against the old 300 body this looked heavier than
+       it does on the other pages. */
+    .point-list strong {
+      font-weight: 500;
+      color: var(--fg);
+      transition: color 0.45s ease;
+    }
+
+    .inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      letter-spacing: 0;
+      color: var(--fg);
+      transition: color 0.45s ease;
+    }
+
+    /* ---- Metadata grid ---- */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line);
+      transition: border-color 0.45s ease;
+    }
+    .meta-cell { padding: 22px 0; border-bottom: 1px solid var(--line); transition: border-color 0.45s ease; }
+    @media (min-width: 768px) {
+      .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+    }
+    @media (min-width: 1100px) {
+      .meta-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; }
+      .meta-cell { padding: 26px 24px 26px 0; }
+      .meta-cell + .meta-cell { padding-left: 24px; border-left: 1px solid var(--line); }
+    }
+    .meta-label {
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .meta-value {
+      font-family: var(--serif);
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--fg);
+      margin: 0;
+      text-wrap: pretty;
+      transition: color 0.45s ease;
+    }
+
+    /* ---- Primary action ---- */
+
+    /* ---- Figures ----
+       Rounded, bordered, lifted. Colour comes from the theme tokens rather
+       than a fixed grey, or every plate would keep a light-mode border and a
+       light-mode shadow after the theme is switched to dark. */
+    .fig { margin: 0; }
+    .fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      box-shadow: var(--plate-shadow);
+      background-color: var(--panel);
+      transition: border-color 0.45s ease, box-shadow 0.45s ease, background-color 0.45s ease;
+    }
+    /* The screenshots keep their own proportions: their edges carry
+       information and a crop would remove it.
+       The three testing photographs are the exception, because a strict
+       single row needs one shared height, which needs one shared ratio.
+       Portrait, not landscape: a person wearing a headset with their arms
+       raised is a tall subject, and 4:3 was trimming the controllers out of
+       the bottom of the frame. 3:4 keeps head and hands in the same picture,
+       and the crop can then sit centred. */
+    .photo-grid, .photo-row { align-items: start; }
+    .photo-row img {
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Section 06's pair is the same problem as the testing row: a press
+       photograph at 3:2 beside a classroom photograph at 7:6 puts one card a
+       third taller than the other, and the two captions stop sharing a
+       baseline. 4:3 sits between the two source ratios, so neither frame
+       loses more than a sliver, and both are landscape to begin with. */
+    .media-row img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .fig figcaption {
+      font-size: 13px;
+      line-height: 1.7;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 14px;
+      max-width: 44rem;
+      text-wrap: pretty;
+    }
+    .cap-label {
+      display: block;
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--fg);
+      margin-bottom: 6px;
+      transition: color 0.45s ease;
+    }
+    .photo-grid .fig figcaption,
+    .photo-row .fig figcaption { margin-top: 12px; font-size: 12.5px; }
+
+    /* ---- Credits ----
+       Name first on its own line, role beneath. The previous two-column shape
+       put an uppercase role label in a fixed 210px gutter, which could not
+       hold "Clarissa Dyan Widjaja & Dinh Huu Nghiem" and which buried the one
+       thing a credit list is read for. */
+    .credits {
+      background-color: var(--panel);
+      border: 1px solid var(--line);
+      padding: 30px 26px;
+      transition: background-color 0.45s ease, border-color 0.45s ease;
+    }
+    @media (min-width: 768px) { .credits { padding: 38px 42px; } }
+
+    .credit-row { padding: 20px 0; }
+    .credit-row:first-child { padding-top: 0; }
+    .credit-row:last-child { padding-bottom: 0; }
+    .credit-row + .credit-row { border-top: 1px solid var(--line); transition: border-color 0.45s ease; }
+
+    .credit-name {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--fg);
+      margin: 0;
+      text-wrap: pretty;
+      transition: color 0.45s ease;
+    }
+    .credit-task {
+      font-family: var(--sans);
+      font-size: 13px;
+      line-height: 1.65;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--body);
+      margin: 6px 0 0;
+      text-wrap: pretty;
+    }
+
+    /* ---- Outbound citations ----
+       The footer's hairline-underlined link, borrowed upward: the same
+       1px rule that goes accent on hover, so an external reference behaves
+       here exactly as the email address does at the bottom of every page.
+       Stacked rather than inline, because two publication names on one line
+       read as a sentence rather than as two separate sources. */
+    .link-list { margin: 14px 0 0; padding: 0; list-style: none; }
+    .link-list li + li { margin-top: 10px; }
+    .link-list a {
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      font-weight: 400;
+      color: var(--fg);
+      text-decoration: none;
+      border-bottom: 1px solid var(--hair);
+      padding-bottom: 2px;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+    .link-list a:hover,
+    .link-list a:focus-visible { border-color: var(--accent); color: var(--nav-hover); }
+
+
+    /* ---- Section hero ----
+       The site's fourth big title, after About, Research and Curriculum
+       Vitae — every nav destination gets one, or this page reads as a
+       stray. Centred with the rule ABOVE, because THIS page's hero is
+       centred; the other three sit left because theirs are. Same type,
+       same gesture, mirrored to the page it lives on. */
+    .sec-hero {
+      text-align: center;
+      padding-top: 5.5rem;
+    }
+    @media (min-width: 768px) { .sec-hero { padding-top: 7.5rem; } }
+
+    .sec-hero__rule {
+      display: block;
+      width: 92px;
+      height: 1px;
+      background: var(--rule);
+      margin: 0 auto 26px;
+      transform-origin: center;
+      transition: background-color 0.45s ease;
+    }
+    .sec-hero__title {
+      font-family: var(--display);
+      font-weight: 400;
+      color: var(--fg);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin: 0;
+      transition: color 0.45s ease;
+    }
+
+
+    /* ============================================================
+       SITE FOOTER
+       ============================================================ */
+    /* The panel token rather than a fixed stone-50: this band has to separate
+       itself from the page in both themes, and a hard grey would be darker
+       than the page in light mode and lighter than it in dark mode by
+       accident rather than by design. */
+    #site-footer {
+      background-color: var(--panel);
+      border-top: 1px solid var(--line);
+      transition: background-color 0.45s ease, border-color 0.45s ease;
+    }
+    .foot-copy {
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      margin: 0;
+    }
+    /* Inter uppercase, letterspaced: the label treatment already used by the
+       nav, the CV contents and the portfolio metadata. The footer appears on
+       every page, so it has to speak the language all of them share. */
+    .foot-label {
+      display: block;
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+    .foot-value {
+      font-size: 15.5px;
+      line-height: 1.6;
+      font-weight: 400;
+      color: var(--fg);
+      margin: 0;
+      transition: color 0.45s ease;
+    }
+    .foot-value a {
+      color: var(--fg);
+      text-decoration: none;
+      border-bottom: 1px solid var(--hair);
+      padding-bottom: 2px;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+    .foot-value a:hover { border-color: var(--accent); color: var(--nav-hover); }
+
+    /* ============================================================
+       8. Entrance choreography
+          Hero parts are staged; everything below the fold reveals on scroll
+          so the page is not already spent by the time you get there.
+       ============================================================ */
+    .anim-ready .hero-tag,
+    .anim-ready .hero-sub {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .anim-ready .hero-tag { transition-delay: 0.1s; }
+    .anim-ready .hero-sub { transition-delay: 0.45s; }
+    .anim-ready .hero-title {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+    }
+    .anim-ready .hero-line {
+      transform: scaleX(0);
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+    }
+    .anim-ready .scroll-cue {
+      opacity: 0;
+      transition: opacity 0.8s ease 0.9s, color 0.3s ease;
+    }
+
+    .anim-ready #page-body.is-revealed .hero-tag,
+    .anim-ready #page-body.is-revealed .hero-title,
+    .anim-ready #page-body.is-revealed .hero-sub {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .anim-ready #page-body.is-revealed .hero-line { transform: scaleX(1); }
+    .anim-ready #page-body.is-revealed .scroll-cue { opacity: 1; }
+
+    .anim-ready .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .anim-ready .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+    /* The section hero animates in two parts rather than as one block, so it
+       lands exactly like the homepage's: the rule opens from its centre a
+       beat after the title settles. Timings copied from index.html —
+       title 700ms, rule 800ms at +0.2s. */
+    .anim-ready .sec-hero__title {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  color 0.45s ease;
+    }
+    .anim-ready .sec-hero__rule {
+      transform: scaleX(0);
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s,
+                  background-color 0.45s ease;
+    }
+    .anim-ready .sec-hero.in-view .sec-hero__title { opacity: 1; transform: translateY(0); }
+    .anim-ready .sec-hero.in-view .sec-hero__rule  { transform: scaleX(1); }
+
+    /* --- PAGE TRANSITION VEIL --- */
+    #page-body.is-leaving {
+      opacity: 0;
+      transform: translateY(-6px);
+      filter: blur(5px);
+      transition: opacity 0.3s ease,
+                  transform 0.3s ease,
+                  filter 0.3s ease;
+    }
+    #veil {
+      position: fixed;
+      inset: 0;
+      z-index: 9997;
+      background-color: var(--bg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.34s ease, background-color 0.45s ease;
+    }
+    #veil.is-on { opacity: 1; pointer-events: auto; }
+    /* The transition mark is a MINIATURE of the arrival ring, not a different
+       object: same track-plus-arc construction, same -90deg start, shrunk to
+       48px and stripped of the logo and the counter. One gesture at two
+       scales — arrival introduces, movement only acknowledges.
+       The draw must finish inside LEAVE_MS (520ms) or the navigation cuts it
+       off mid-arc, which is why it is 0.4s after a 0.06s delay, not 0.55s. */
+    .veil-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 48px; height: 48px;
+      margin: -24px 0 0 -24px;
+      transform: rotate(-90deg);     /* 12 o'clock start, like the loader */
+      opacity: 0;
+      transition: opacity 0.18s ease 0.04s;
+    }
+    #veil.is-on .veil-ring { opacity: 1; }
+
+    .veil-track {
+      fill: none;
+      stroke: var(--track);
+      stroke-width: 1;
+      transition: stroke 0.45s ease;
+    }
+    /* 2 * pi * 20 = 125.66 — the dash is the full circumference, so animating
+       the offset to 0 draws exactly one revolution. */
+    .veil-bar {
+      fill: none;
+      stroke: var(--rule);
+      stroke-width: 1.5;
+      stroke-linecap: butt;
+      stroke-dasharray: 125.66;
+      stroke-dashoffset: 125.66;
+      transition: stroke-dashoffset 0.4s cubic-bezier(0.16, 1, 0.3, 1) 0.06s,
+                  stroke 0.45s ease;
+    }
+    #veil.is-on .veil-bar { stroke-dashoffset: 0; }
+
+    /* ============================================================
+       9. Fallbacks if the Tailwind CDN is unreachable
+       ============================================================ */
+    @media (max-width: 767px) { .nav-desktop { display: none; } #custom-cursor { display: none; } }
+    @media (min-width: 768px) { #mobile-menu-btn { display: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+      .anim-ready .hero-tag,
+      .anim-ready .hero-title,
+      .anim-ready .hero-sub,
+      .anim-ready .scroll-cue,
+      .anim-ready .reveal,
+      .anim-ready .sec-hero__title { opacity: 1 !important; transform: none !important; }
+      .anim-ready .sec-hero__rule { transform: scaleX(1) !important; }
+      .anim-ready .hero-line { transform: scaleX(1) !important; }
+      .anim-ready, .anim-ready * { cursor: auto !important; }
+      #custom-cursor { display: none !important; }
+      #page-body.is-leaving { opacity: 1 !important; filter: none !important; transform: none !important; }
+      #veil { display: none !important; }
+    }
+    /* ============================================================
+       MOBILE OVERLAY MENU
+       ============================================================ */
+    #mobile-menu { position: fixed; inset: 0; z-index: 60; }
+    #mobile-menu[hidden] { display: none; }
+
+    /* Measured off the reference clip, stepped frame by frame at 30fps: the
+       panel's leading edge breaks the bottom of the screen at frame 121 and
+       is flat by frame 126, so the rise there takes about 170ms. It is a
+       wide, shallow dome that flattens as it lands, which is a border-radius
+       animating to 0 at the same time as the translate, not a plain slide.
+       380ms here rather than 170ms, so it sits with the 520ms page veil this
+       site already uses instead of snapping next to it. */
+    .mm-sheet {
+      position: absolute;
+      inset: 0;
+      background-color: var(--bg);
+      transform: translateY(101%);
+      /* 50%+50% across the top is exactly the width, so the browser does not
+         clamp it and the two quarter-ellipses meet dead centre. The vertical
+         radius is in vw, not %, so the dome keeps its proportion on a short
+         screen instead of flattening with the viewport.
+         24vw comes off the clip: the arc's height is 0.22 to 0.26 of the
+         screen width in the three frames where it is still curved. */
+      border-radius: 50% 50% 0 0 / 24vw 24vw 0 0;
+      transition: transform 0.38s cubic-bezier(0.32, 0, 0.18, 1),
+                  border-radius 0.38s cubic-bezier(0.32, 0, 0.18, 1),
+                  background-color 0.45s ease;
+    }
+    #mobile-menu.is-open .mm-sheet { transform: translateY(0); border-radius: 0; }
+
+    /* A sibling of the panel, not a child of it, so the labels can fade in
+       while the panel is still moving underneath them. */
+    .mm-content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    /* An SVG, not a &times; glyph. The glyph's weight comes from whatever font
+       renders it, so it never matched the 1.5px lines of the button that
+       opened the menu. Drawn, the two icons are the same object. */
+    .mm-close {
+      position: absolute;
+      top: 1.5rem; right: 1.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px; height: 40px;
+      color: var(--fg);
+      background: none;
+      border: 0;
+      padding: 0;
+      opacity: 0;
+      transition: opacity 0.3s ease 0.2s;
+    }
+    #mobile-menu.is-open .mm-close { opacity: 1; }
+
+    .mm-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+    /* Muted, like the desktop nav. Every item used to be at full strength,
+       which left no way to show which page you are on and nowhere for a tap
+       to brighten TO — the reference's tap highlight only reads because its
+       items start grey. This is the desktop nav's own rule, not an import. */
+    .mm-item {
+      position: relative;
+      color: var(--muted);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.34s ease,
+                  transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.25s ease;
+    }
+    .mm-item.is-current { color: var(--fg); }
+    /* Same accent hairline the desktop nav puts under the current page. The
+       accent still appears in only one KIND of place: under a nav item. */
+    .mm-item.is-current::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -9px;
+      height: 1px;
+      background-color: var(--accent);
+    }
+    /* :active alone is not enough on a touch screen: it is cleared the moment
+       the finger lifts, which is the same moment the navigation starts, so
+       the highlight would never be seen. The class is added on the click that
+       triggers the navigation and simply leaves with the page. */
+    .mm-item:active,
+    .mm-item.is-tapped { color: var(--fg); }
+    #mobile-menu.is-open .mm-item { opacity: 1; transform: none; }
+
+    /* Bottom item first. In the reference the lowest label is legible about
+       ten frames (330ms) before the top one, so the list lights from the
+       bottom upward. Read as a top-down stagger it is a different gesture. */
+    /* Three delays, not one. A bare `transition-delay` applies to EVERY
+       transitioned property, so the entrance stagger was also delaying the
+       colour change: a tapped item took up to 0.45s to even start moving and
+       the highlight was gone with the page before it arrived. The values map
+       to the properties in the order they are declared on .mm-item —
+       opacity, transform, colour — and the colour never waits. */
+    #mobile-menu.is-open .mm-nav .mm-item:nth-child(4) { transition-delay: 0.24s, 0.24s, 0s; }
+    #mobile-menu.is-open .mm-nav .mm-item:nth-child(3) { transition-delay: 0.31s, 0.31s, 0s; }
+    #mobile-menu.is-open .mm-nav .mm-item:nth-child(2) { transition-delay: 0.38s, 0.38s, 0s; }
+    #mobile-menu.is-open .mm-nav .mm-item:nth-child(1) { transition-delay: 0.45s, 0.45s, 0s; }
+    /* The theme switch sits below the list, so a strict bottom-up order would
+       light it first. It is a control rather than a destination, so it comes
+       last instead. */
+    #mobile-menu.is-open .mm-toggle { transition-delay: 0.52s, 0.52s, 0s; }
+
+    /* Closing: the list drops and fades as ONE block, no stagger, and the
+       panel follows it down. In the reference the whole list moves together
+       on the way out, which is what makes the exit read as quick while the
+       entrance reads as deliberate. */
+    #mobile-menu.is-closing .mm-item,
+    #mobile-menu.is-closing .mm-close {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      transition-delay: 0s;
+    }
+    #mobile-menu.is-closing .mm-sheet {
+      transform: translateY(101%);
+      border-radius: 50% 50% 0 0 / 24vw 24vw 0 0;
+      transition-duration: 0.32s;
+      transition-delay: 0.1s;
+    }
+
+    /* The global reduced-motion block below zeroes durations but not delays,
+       and a half-second delay on a zero-length transition is just a stall. */
+    @media (prefers-reduced-motion: reduce) {
+      .mm-sheet, .mm-item, .mm-close { transition-delay: 0s !important; }
+    }
+
+    /* ---- Phone: the hero title wraps to three lines and the subtitle to
+       four, while the hero itself shrinks with the viewport, so the fixed
+       152px cue parked at the bottom ends up sitting under the subtitle.
+       Reproduced and measured: 44px of overlap at 390x664 and 29px at
+       360x740, clear at 393x852 and 414x896, which is why it only shows up
+       in a phone browser with both toolbars on screen.
+       The cue shrinks and the hero block reserves the room it needs. ---- */
+    @media (max-width: 767px) {
+      .vr-hero__inner { padding: 4.5rem 1.5rem 10.5rem; }
+      .scroll-cue { width: 120px; height: 120px; bottom: 24px; }
+      .cue-disc { width: 78px; height: 78px; margin: -39px 0 0 -39px; }
+      .cue-mouse { width: 21px; height: 32px; }
+      .cue-type text { font-size: 11.5px; letter-spacing: 0.14em; }
+    }
+    /* Below this there is no arrangement that fits: landscape, or a small
+       phone with both browser bars showing. The cue is an affordance, not
+       content, so it goes rather than crowding the title. */
+    @media (max-height: 560px) {
+      .scroll-cue { display: none; }
+    }
+
+    /* ============================================================
+       BUTTONS — one component, two weights
+       ============================================================ */
+    /* There were three of these before, one per page, and they disagreed on
+       typeface (mono vs Inter), radius (4px vs 2px), tracking (0.12 / 0.14 /
+       0.16em) and size (11 / 11.5 / 12px). A visitor compares a button to the
+       other buttons, not to the chips next to it, so the shared parts live
+       here and the only thing a tier changes is which colours are filled in.
+
+       Which tier a link gets is a claim about importance, so there is exactly
+       one solid button on the whole site: the live WebXR prototype, which is
+       the one thing a reviewer can actually open and use. The two PDFs are
+       documents, so they share the outline weight. */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 26px;
+      border: 1px solid;
+      border-radius: 2px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    .btn--solid {
+      color: var(--bg);
+      background-color: var(--fg);
+      border-color: var(--fg);
+    }
+    .btn--solid:hover {
+      background-color: transparent;
+      color: var(--fg);
+      border-color: var(--accent);
+    }
+    .btn--line {
+      color: var(--fg);
+      background-color: transparent;
+      border-color: var(--hair);
+    }
+    .btn--line:hover { border-color: var(--accent); color: var(--nav-hover); }
+    .btn .arrow { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .btn:hover .arrow { transform: translate(3px, -3px); }
+
+    @media (max-width: 480px) {
+      .btn { padding: 13px 20px; font-size: 11px; letter-spacing: 0.13em; }
+    }
+    /* "Launch Live WebXR Prototype" is 27 characters of letterspaced caps and
+       it has to stay on one line. At 320px it ran 15px past its column, so
+       this step buys the width back from the padding and the tracking rather
+       than letting the longest label wrap under its own arrow. */
+    @media (max-width: 360px) {
+      .btn { padding: 12px 14px; letter-spacing: 0.1em; gap: 9px; }
+    }
+
+
+    /* ============================================================
+       TWO PROJECTS — hero switcher, panels, next-case-study link
+       ============================================================ */
+
+    /* ---- Hero switcher: top edge of the hero, plain type, white rule.
+       White, not --accent: the pink stays with the header nav, and on the
+       golden Tamsui sunset it would clash. ---- */
+    .hero-switch {
+      position: absolute;
+      top: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      width: max-content;
+      max-width: calc(100% - 3rem);
+    }
+    .hero-switch__btn {
+      position: relative;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(246, 245, 242, 0.72);
+      background: none;
+      border: 0;
+      padding: 4px 0 7px;
+      transition: color 0.3s ease;
+    }
+    .hero-switch__btn::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0.2em; bottom: 0;   /* 0.2em: the trailing letter-space */
+      height: 1px;
+      background-color: #FFFFFF;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-switch__btn:hover { color: rgba(255, 255, 255, 0.94); }
+    .hero-switch__btn.is-active { color: #FFFFFF; }
+    .hero-switch__btn.is-active::after { transform: scaleX(1); }
+    .hero-switch__div {
+      display: block;
+      width: 1px;
+      height: 12px;
+      background: rgba(246, 245, 242, 0.3);
+    }
+    /* Phone: the two labels do not fit on one line at 0.2em tracking, so
+       they stack, and the hero copy is pushed down to clear them. */
+    @media (max-width: 767px) {
+      .hero-switch { top: 26px; }
+      .vr-hero__inner { padding-top: 7.5rem; }
+    }
+    @media (max-width: 560px) {
+      .hero-switch { flex-direction: column; gap: 6px; }
+      .hero-switch__div { display: none; }
+    }
+
+    .anim-ready .hero-switch {
+      opacity: 0;
+      transition: opacity 0.7s ease 0.05s;
+    }
+    .anim-ready #page-body.is-revealed .hero-switch { opacity: 1; }
+
+    /* ---- Two photo layers and two veils, cross-faded ----
+       The original .vr-hero__photo / .vr-hero__veil stay exactly as they were
+       and belong to Wangye; MacKay gets its own layer of each above them. */
+    .vr-hero__photo,
+    .vr-hero__veil { transition: opacity 0.7s ease; }
+    .vr-hero__photo--mackay {
+      background-image: url("mackay-hero.jpg");
+      background-position: center 45%;
+      opacity: 0;
+    }
+    .vr-hero__veil--mackay {
+      background:
+        linear-gradient(180deg, rgba(8,6,4,0.62) 0%, rgba(8,6,4,0.48) 46%, rgba(8,6,4,0.88) 100%),
+        rgba(8, 6, 4, 0.28);
+      opacity: 0;
+    }
+    .vr-hero[data-active="mackay"] .vr-hero__photo--mackay,
+    .vr-hero[data-active="mackay"] .vr-hero__veil--mackay { opacity: 1; }
+    .vr-hero[data-active="mackay"] .vr-hero__photo:not(.vr-hero__photo--mackay),
+    .vr-hero[data-active="mackay"] .vr-hero__veil:not(.vr-hero__veil--mackay) { opacity: 0; }
+
+    /* ---- Hero copy cross-fade ---- */
+    .hero-copy { transition: opacity 0.28s ease; }
+    .hero-copy.is-out { opacity: 0; }
+    .hero-copy.is-entering { animation: heroCopyIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes heroCopyIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .project-panel[hidden] { display: none !important; }
+
+    /* ---- Next / previous case study ---- */
+    .proj-next__inner {
+      border-top: 1px solid var(--line);
+      padding: 4rem 0;
+      transition: border-color 0.45s ease;
+    }
+    @media (min-width: 768px) { .proj-next__inner { padding: 5rem 0; } }
+    .proj-next__label {
+      display: block;
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .proj-next__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+      transition: color 0.3s ease;
+    }
+    @media (min-width: 768px) { .proj-next__btn { font-size: 34px; } }
+    .proj-next__title {
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: border-color 0.3s ease;
+    }
+    .proj-next__btn .arrow {
+      display: block;
+      flex-shrink: 0;
+      transform: translateY(1px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .proj-next__btn:hover { color: var(--nav-hover); }
+    .proj-next__btn:hover .proj-next__title { border-color: var(--accent); }
+    .proj-next__btn:hover .arrow { transform: translate(6px, 1px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-ready .hero-switch { opacity: 1 !important; }
+      .hero-copy.is-entering { animation: none !important; }
+    }
+
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- ============ HEADER ============ -->
+<header id="site-header" class="sticky top-0 z-50 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-8 md:px-12 h-20 flex items-center justify-between">
+
+    <!-- On a sub-page the wordmark becomes the way home, so here it IS a link. -->
+    <a href="index.html" class="name font-sans font-extrabold text-[22px] md:text-[26px] tracking-[-0.005em] uppercase select-none">Li Yng Kooi</a>
+
+    <div class="flex items-center gap-6">
+      <nav class="nav-desktop hidden md:flex items-center space-x-8">
+        <a href="index.html#about" data-nav
+           class="nav-item relative after:absolute after:bottom-[6px] after:left-0 after:w-full after:h-[1px] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300">About</a>
+
+        <a href="research.html" data-nav
+           class="nav-item relative after:absolute after:bottom-[6px] after:left-0 after:w-full after:h-[1px] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300">Research</a>
+
+        <a href="portfolio.html" data-nav
+           class="nav-item is-active relative after:absolute after:bottom-[6px] after:left-0 after:w-full after:h-[1px] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300">Portfolio</a>
+
+        <a href="index.html#cv" data-nav
+           class="nav-item relative after:absolute after:bottom-[6px] after:left-0 after:w-full after:h-[1px] after:origin-left after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300">CV</a>
+      </nav>
+
+      <button class="theme-toggle js-theme" type="button" aria-label="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a6.9 6.9 0 0 0 10.8 10.8Z"/>
+        </svg>
+      </button>
+
+      <button id="mobile-menu-btn"
+              class="md:hidden w-10 h-10 rounded-full flex flex-col items-center justify-center gap-[5px]"
+              aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="burger-line"></span>
+        <span class="burger-line burger-line--short"></span>
+        <span class="burger-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE OVERLAY MENU ============ -->
+<div id="mobile-menu" class="fixed inset-0 z-[60]"
+     role="dialog" aria-modal="true" aria-label="Menu" hidden>
+
+  <div class="mm-sheet" aria-hidden="true"></div>
+
+  <div class="mm-content">
+    <button id="mobile-close-btn" class="mm-close" type="button" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+           stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M5 5l14 14M19 5L5 19"/>
+      </svg>
+    </button>
+
+    <nav class="mm-nav">
+      <a href="index.html#about" class="mm-item font-academic text-3xl no-underline mobile-nav-link">About</a>
+      <a href="research.html" class="mm-item font-academic text-3xl no-underline mobile-nav-link">Research</a>
+      <a aria-current="page" href="portfolio.html" class="mm-item font-academic text-3xl no-underline mobile-nav-link is-current">Portfolio</a>
+      <a href="index.html#cv" class="mm-item font-academic text-3xl no-underline mobile-nav-link">CV</a>
+    </nav>
+
+    <button class="theme-toggle js-theme mm-item mm-toggle" type="button" aria-label="Switch theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+           stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.2"/>
+        <path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 14.3A8.6 8.6 0 1 1 9.7 3.5a6.9 6.9 0 0 0 10.8 10.8Z"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- ============ PAGE BODY ============ -->
+<div id="page-body">
+
+  <!-- ============ HERO ============ -->
+  <section class="vr-hero" data-active="mackay">
+    <!-- Set before first paint, so #wangye never flashes the MacKay photo. -->
+    <script>if (location.hash === "#wangye") document.currentScript.parentNode.setAttribute("data-active", "wangye");</script>
+    <div class="vr-hero__photo" aria-hidden="true"></div>
+    <div class="vr-hero__veil" aria-hidden="true"></div>
+    <div class="vr-hero__photo vr-hero__photo--mackay" aria-hidden="true"></div>
+    <div class="vr-hero__veil vr-hero__veil--mackay" aria-hidden="true"></div>
+
+    <!-- Project switcher, anchored to the top edge of the hero. -->
+    <div class="hero-switch" role="group" aria-label="Choose a project">
+      <button type="button" class="hero-switch__btn js-proj-tab" data-project-target="mackay">01 &middot; Magical MacKay AR</button>
+      <span class="hero-switch__div" aria-hidden="true"></span>
+      <button type="button" class="hero-switch__btn js-proj-tab" data-project-target="wangye">02 &middot; Kaohsiung Wangye VR</button>
+    </div>
+
+    <div class="vr-hero__inner">
+      <!-- MacKay hero copy -->
+      <div class="hero-copy" data-project="mackay">
+        <p class="hero-tag">WebAR &amp; Bilingual Storytelling</p>
+
+        <h1 class="hero-title font-display font-normal text-[44px] sm:text-[56px] md:text-[78px] tracking-[-0.01em]">Magical MacKay AR</h1>
+
+        <div class="hero-line" aria-hidden="true"></div>
+
+        <p class="hero-sub">
+          Turning a picture book about Dr. George Leslie MacKay&rsquo;s 1872 arrival in Tamsui into a browser-based AR story for students and everyday readers.
+        </p>
+      </div>
+
+      <!-- Wangye hero copy (original, unchanged) -->
+      <div class="hero-copy" data-project="wangye" hidden>
+        <p class="hero-tag">Spatial Computing &amp; Interaction Architecture</p>
+
+        <h1 class="hero-title font-display font-normal text-[44px] sm:text-[56px] md:text-[78px] tracking-[-0.01em]">Kaohsiung Wangye Faith Journey</h1>
+
+        <div class="hero-line" aria-hidden="true"></div>
+
+        <p class="hero-sub">
+          Designing an observation-based WebXR environment for intangible maritime heritage:
+          balancing spatial immersion with ritual ethics.
+        </p>
+      </div>
+    </div>
+
+    <!-- A button, not an anchor: an in-page hash would be caught by the veil
+         handler below and fade the whole document out to travel 900px. -->
+    <button id="scroll-cue" class="scroll-cue action-link" type="button"
+            aria-label="Scroll down to the case study">
+      <svg class="cue-type" viewBox="0 0 152 152" aria-hidden="true">
+        <defs>
+          <path id="cueCircle" d="M76,76 m-63,0 a63,63 0 1,1 126,0 a63,63 0 1,1 -126,0"/>
+        </defs>
+        <text><textPath href="#cueCircle" startOffset="0.5%">· Scroll Down · View Case Study ·</textPath></text>
+      </svg>
+
+      <span class="cue-disc" aria-hidden="true"></span>
+
+      <svg class="cue-mouse" viewBox="0 0 26 40" fill="none" aria-hidden="true">
+        <rect x="0.7" y="0.7" width="24.6" height="38.6" rx="12.3" stroke-width="1.4"/>
+        <line class="cue-dot" x1="13" y1="9.5" x2="13" y2="15.5" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </section>
+
+  <!-- ============ CASE STUDY ============ -->
+  <main id="case-study" class="anchor">
+
+    <!-- ---- Section hero ---- -->
+    <section class="max-w-6xl mx-auto px-6 md:px-12">
+      <div class="sec-hero">
+        <span class="sec-hero__rule" aria-hidden="true"></span>
+        <h2 class="sec-hero__title font-display font-normal text-[56px] md:text-[78px] tracking-[-0.01em]">Portfolio</h2>
+      </div>
+    </section>
+
+    <!-- ================= PROJECT 01 · MAGICAL MACKAY AR ================= -->
+    <div class="project-panel" data-project="mackay" id="project-mackay">
+
+    <!-- ---- Project metadata ---- -->
+    <section class="case-sect reveal max-w-6xl mx-auto px-6 md:px-12 py-16 md:py-20">
+      <div class="meta-grid">
+        <div class="meta-cell">
+          <p class="meta-label">Role</p>
+          <p class="meta-value">Solo Designer &amp; Developer (LX Design, UI/UX, WebAR)</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Context</p>
+          <p class="meta-value">Independent Project, 2026&nbsp;&middot; Inspired by <em>Magical MacKay on the Tamsui River</em></p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Format</p>
+          <p class="meta-value">Browser-based WebAR&nbsp;&middot; Traditional Chinese &amp; English&nbsp;&middot; Mobile, Tablet &amp; Desktop</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Stack &amp; Architecture</p>
+          <p class="meta-value">Three.js (WebGL)&nbsp;&middot; MediaPipe Hand &amp; Face Tracking&nbsp;&middot; model-viewer&nbsp;&middot; HTML5 Canvas</p>
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <a href="https://liyngkooi.github.io/mackay-tamsui/"
+           target="_blank" rel="noopener noreferrer"
+           class="btn btn--solid action-link">
+          Launch Live WebAR Experience
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ---- 01 ---- -->
+    <section class="case-sect reveal max-w-6xl mx-auto px-6 md:px-12 py-20 md:py-24">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+
+        <div class="md:col-span-4">
+          <span class="sect-num">01</span>
+          <h2 class="sect-title">From Picture Book to Browser Chapters</h2>
+        </div>
+
+        <div class="md:col-span-8">
+          <p class="prose">
+            I built this project so students and everyday readers could explore
+            Dr. George Leslie MacKay&rsquo;s years in Tamsui directly in a web browser,
+            without downloading an app. Inspired by the picture book
+            <em>Magical MacKay on the Tamsui River</em>, the experience is organized
+            into six chapters: Prologue, Landing, Healing, Enlightenment, Eternity,
+            and Traces.
+          </p>
+
+          <ul class="point-list">
+            <li><strong>No App Required:</strong> Everything runs in a standard mobile, tablet, or desktop browser, making it easy to open in class or share with one link.</li>
+            <li><strong>Bilingual Reading:</strong> Readers can switch between Traditional Chinese and English at any time from the top bar while keeping the same illustrated scenes.</li>
+            <li><strong>Illustrated Scrolls &amp; Stamps:</strong> Inside the chapters, users open horizontal hand-drawn scrolls, follow each stop in order, and collect red &ldquo;SEEN&rdquo; stamps as they go.</li>
+          </ul>
+
+          <figure class="fig mt-12">
+            <img src="mackay-scroll-landing.jpg" alt="The horizontal Landing chapter scroll tracing MacKay's route from Ontario to Tamsui with red SEEN stamps." loading="lazy">
+            <figcaption><span class="cap-label">Chapter 1 &middot; Landing</span>The horizontal journey scroll from Ontario to Tamsui, with red &ldquo;SEEN&rdquo; stamps marking completed stops.</figcaption>
+          </figure>
+
+          <figure class="fig mt-12">
+            <img src="mackay-scroll-healing.jpg" alt="The Healing chapter scroll showing quinine water, tooth-pulling, the Hobe Mackay Clinic, and MacKay's clickable medical bag." loading="lazy">
+            <figcaption><span class="cap-label">Chapter 2 &middot; Healing</span>The medical story scroll covering quinine water, tooth-pulling, and the Hobe Mackay Clinic, with a clickable medical bag in the corner.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2B: MACKAY SECTIONS 02-04 INSERT HERE -->
+
+    <div class="proj-next max-w-6xl mx-auto px-6 md:px-12">
+      <div class="proj-next__inner">
+        <span class="proj-next__label">Next Case Study &middot; 02 / VR</span>
+        <button type="button" class="proj-next__btn action-link" data-project-target="wangye" data-scroll-top>
+          <span class="proj-next__title">Kaohsiung Wangye Faith Journey</span><svg class="arrow" viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0.75 6H26.5M21.5 1.25L26.75 6L21.5 10.75"/></svg>
+        </button>
+      </div>
+    </div>
+
+    </div><!-- /project-panel mackay -->
+
+    <!-- ================= PROJECT 02 · KAOHSIUNG WANGYE FAITH JOURNEY ================= -->
+    <div class="project-panel" data-project="wangye" id="project-wangye" hidden>
+
+    <!-- ---- Project metadata ---- -->
+    <section class="case-sect reveal max-w-6xl mx-auto px-6 md:px-12 py-16 md:py-20">
+      <div class="meta-grid">
+        <div class="meta-cell">
+          <p class="meta-label">Role</p>
+          <p class="meta-value">Project Lead, Learning Experience (LX) Designer &amp; Interaction Architect</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Context</p>
+          <p class="meta-value">TEEP Fellowship, National Kaohsiung Normal University (NKNU), 2026</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Team</p>
+          <p class="meta-value">6-person multidisciplinary cohort: development/UX, 3D assets, UI support, cultural specialist, VR QA</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Stack &amp; Architecture</p>
+          <p class="meta-value">WebXR Architecture&nbsp;&middot; Rapid Prototyping&nbsp;&middot; GLTF Asset Pipeline&nbsp;&middot; Meta Quest&nbsp;3</p>
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <a href="https://liyng-wangye.netlify.app/"
+           target="_blank" rel="noopener noreferrer"
+           class="btn btn--solid action-link">
+          Launch Live WebXR Prototype
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ---- 01 ---- -->
+    <section class="case-sect reveal max-w-6xl mx-auto px-6 md:px-12 py-20 md:py-24">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+
+        <div class="md:col-span-4">
+          <span class="sect-num">01</span>
+          <h2 class="sect-title">Problem Formulation &amp; Cultural Ethics</h2>
+        </div>
+
+        <div class="md:col-span-8">
+          <p class="prose">
+            The core challenge was to design a spatial experience for an active religious
+            community without turning their sacred rituals into a game. I established a
+            "Cultural Observer" framework to solve this. Before entering the environment,
+            users must agree to specific ethical boundaries:
+          </p>
+
+          <ul class="point-list">
+            <li><strong>Deities as Context, Not NPCs:</strong> Deity statues function only as spatial anchors. They do not give tasks and users cannot interact with them.</li>
+            <li><strong>Zero Ritual Simulation:</strong> I removed mechanics like virtual incense offering or boat burning to prevent religious misrepresentation.</li>
+            <li><strong>Focus on Craftsmanship:</strong> The system directs user attention toward architecture, woodworking, and social organization.</li>
+          </ul>
+
+        <figure class="fig mt-12">
+          <img src="vr-onboarding.jpg" alt="The onboarding sequence stating the Cultural Observer boundaries in English and Traditional Chinese." loading="lazy">
+          <figcaption><span class="cap-label">Onboarding</span>Pre-immersion ethical boundaries, presented in both languages.</figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- 02 ---- -->
+    <section class="case-sect reveal max-w-6xl mx-auto px-6 md:px-12 py-20 md:py-24">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+
+        <div class="md:col-span-4">
+          <span class="sect-num">02</span>
+          <h2 class="sect-title">Dual-Layer Spatial Architecture</h2>
+        </div>
+
+        <div class="md:col-span-8">
+          <p class="prose">
+            Loading multiple high-polygon 3D models simultaneously would crash mobile
+            browsers. To optimize WebGL memory and ensure cross-platform performance, I
+            engineered a dual-layer architecture:
+          </p>
+
+          <ul class="point-list">
+            <li><strong>Macro Navigation:</strong> I used 360-degree panoramas for the Temple Grounds. This provides spatial context with minimal performance cost. Hotspots route the users logically through the space.</li>
+            <li><strong>Micro 3D Inspection:</strong> High-polygon artifacts, such as the bronze Incense Burner and the wooden boat blueprints, are isolated in dedicated interactive modals. I implemented real-time <code class="inline-code">OrbitControls</code> so users can rotate and zoom into these specific models without overloading the main scene.</li>
+          </ul>
+
+        <figure class="fig mt-12">
+          <img src="vr-scene1.jpg" alt="The Temple Grounds panorama with routed hotspots." loading="lazy">
+          <figcaption><span class="cap-label">Macro layer</span>The Temple Grounds, entered as a 360-degree panorama.</figcaption>
+        </figure>
+
+        <figure class="fig mt-12">
+          <img src="vr-scene2-hotspot.jpg" alt="An artifact isolated under real-time OrbitControls inside its inspection modal." loading="lazy">
+          <figcaption><span class="cap-label">Micro layer</span>An artifact isolated under real-time OrbitControls.</figcaption>
+        </figure>
+
+        <figure class="fig mt-12">
+          <img src="vr-scene2-craft-pano.jpg" alt="The 360-degree shipyard environment where the wooden Wangye boat is built." loading="lazy">
+          <figcaption><span class="cap-label">Macro layer</span>The shipyard where the wooden Wangye boat is built.</figcaption>
+        </figure>
+
+          <div class="photo-grid grid grid-cols-1 sm:grid-cols-2 gap-6 mt-12">
+          <figure class="fig">
+            <img src="vr-scene2-craft-blueprint.jpg" alt="Structural blueprints of the Wangye boat hull." loading="lazy">
+            <figcaption><span class="cap-label">Micro layer</span>Structural blueprints of the hull.</figcaption>
+          </figure>
+          <figure class="fig">
+            <img src="vr-scene2-craft-tools.jpg" alt="Traditional woodworking tools used in the boat's construction." loading="lazy">
+            <figcaption><span class="cap-label">Micro layer</span>The traditional woodworking tools.</figcaption>
+          </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- 03 ---- -->
+    <section class="case-sect reveal max-w-6xl mx-auto px-6 md:px-12 py-20 md:py-24">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+
+        <div class="md:col-span-4">
+          <span class="sect-num">03</span>
+          <h2 class="sect-title">Empirical Usability Testing</h2>
+        </div>
+
+        <div class="md:col-span-8">
+          <p class="prose">
+            Validating the spatial system with real users was critical. As the Project Lead, I
+            organized testing sessions in both controlled laboratories and actual classrooms
+            to evaluate the interaction design.
+          </p>
+
+          <ul class="point-list">
+            <li><strong>Mitigating Cybersickness:</strong> During early laboratory tests, participants reported dizziness when rotating their view freely. I solved this by adding rotational damping to the controller grips and replacing continuous locomotion with discrete scene transitions.</li>
+            <li><strong>Classroom Field Deployment:</strong> In educational settings, I configured the system to cast the Meta Quest 3 viewport synchronously to a smart-board. This allowed one student to navigate while the rest of the class observed the same frame, proving the system's viability for group learning.</li>
+          </ul>
+
+          <div class="photo-row grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12">
+            <figure class="fig">
+              <img src="vr-testing-onboarding.jpg" alt="A participant being introduced to the controller during an onboarding session." loading="lazy">
+              <figcaption><span class="cap-label">Laboratory</span>Controller onboarding.</figcaption>
+            </figure>
+            <figure class="fig">
+              <img src="vr-testing-interaction.jpg" alt="A participant pointing a controller to select an object in the scene." loading="lazy">
+              <figcaption><span class="cap-label">Laboratory</span>Spatial raycasting and object selection.</figcaption>
+            </figure>
+            <figure class="fig">
+              <img src="vr-testing-classroom.jpg" alt="A classroom session with the Meta Quest 3 viewport cast to a smart-board." loading="lazy">
+              <figcaption><span class="cap-label">Field</span>The viewport cast to a classroom smart-board.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- 04 ---- -->
+    <section class="case-sect reveal max-w-6xl mx-auto px-6 md:px-12 py-20 md:py-24">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+
+        <div class="md:col-span-4">
+          <span class="sect-num">04</span>
+          <h2 class="sect-title">Pedagogical Scaffolding &amp; Emotional Keepsakes</h2>
+        </div>
+
+        <div class="md:col-span-8">
+          <p class="prose">
+            A spatial tour is incomplete if users leave without active reflection. I designed
+            two final tasks to close the learning loop:
+          </p>
+
+          <ul class="point-list">
+            <li><strong>Bilingual Culture Guide Card:</strong> I built a production task based on CEFR B1 to C1 language standards. Users select a cultural topic and a difficulty level to generate their own bilingual summary card. The system provides structured sentence frames to support different proficiency levels.</li>
+            <li><strong>Digital Peace Sachet:</strong> I translated the traditional maritime prayer for safe passage into a downloadable digital wallpaper. This provides users with a cultural keepsake without simulating a religious blessing rite.</li>
+          </ul>
+
+        <figure class="fig mt-12">
+          <img src="vr-card-system.jpg" alt="The Culture Guide Card builder: topic selection above three graded difficulty levels." loading="lazy">
+          <figcaption><span class="cap-label">Output task</span>Topic selection and three graded difficulty levels.</figcaption>
+        </figure>
+
+        <figure class="fig mt-12">
+          <img src="vr-card-export.jpg" alt="A generated bilingual Culture Guide Card ready for export." loading="lazy">
+          <figcaption><span class="cap-label">Output task</span>A generated bilingual card, ready for export.</figcaption>
+        </figure>
+
+
+          <figure class="fig mt-12 max-w-md mx-auto">
+            <img src="vr-amulet.jpg" alt="The Digital Peace Sachet wallpaper, carrying the prayer for safe passage out to sea." loading="lazy">
+            <figcaption><span class="cap-label">Keepsake</span>The Digital Peace Sachet, offered as a downloadable wallpaper.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ---- 05 ---- -->
+    <section class="case-sect reveal max-w-6xl mx-auto px-6 md:px-12 py-20 md:py-24 pb-20 md:pb-24">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+
+        <div class="md:col-span-4">
+          <span class="sect-num">05</span>
+          <h2 class="sect-title">Team &amp; Funding</h2>
+        </div>
+
+        <div class="md:col-span-8">
+          <p class="prose">
+            Six contributors, convened under the TEEP Fellowship at National Kaohsiung Normal
+            University. I led the project and owned the interaction architecture, the Cultural
+            Observer framework, and the rapid WebXR prototyping workflow. The work below was carried out
+            by the people named beside it.
+          </p>
+
+          <div class="credits mt-10">
+            <div class="credit-row">
+              <p class="credit-name">Kooi Li Yng</p>
+              <p class="credit-task">Project Lead, Learning Experience (LX) Designer &amp; Interaction Architect</p>
+            </div>
+            <div class="credit-row">
+              <p class="credit-name">Sofia Maulidia</p>
+              <p class="credit-task">3D Asset Creator</p>
+            </div>
+            <div class="credit-row">
+              <p class="credit-name">Bunga Rufaida Adya</p>
+              <p class="credit-task">UI &amp; Web Support</p>
+            </div>
+            <div class="credit-row">
+              <p class="credit-name">Le Thao Linh</p>
+              <p class="credit-task">Cultural Content Specialist</p>
+            </div>
+            <div class="credit-row">
+              <p class="credit-name">Clarissa Dyan Widjaja &amp; Dinh Huu Nghiem</p>
+              <p class="credit-task">VR QA &amp; Testing</p>
+            </div>
+            <div class="credit-row">
+              <p class="credit-name">Taiwan Experience Education Program (TEEP)</p>
+              <p class="credit-task">Ministry of Education, hosted by National Kaohsiung Normal University (NKNU) &middot; 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- 06 ---- -->
+    <section class="case-sect reveal max-w-6xl mx-auto px-6 md:px-12 py-20 md:py-24 pb-20 md:pb-24">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+
+        <div class="md:col-span-4">
+          <span class="sect-num">06</span>
+          <h2 class="sect-title">Media Coverage &amp; Academic Recognition</h2>
+        </div>
+
+        <div class="md:col-span-8">
+          <p class="prose">
+            In October 2026, our team&rsquo;s work on Kaohsiung Wangye cultural heritage was
+            featured in Liberty Times (&#33258;&#30001;&#26178;&#22577;) and Southern Loudest Voice
+            (&#21335;&#37096;&#26368;&#22823;&#32882;). Developed during a cross-cultural workshop organized by the
+            Bilingual Education Center at National Kaohsiung Normal University (NKNU) under
+            the TEEP program, the cohort&rsquo;s AR and VR projects adapted local Taiwanese
+            traditions, including Wangye beliefs and Mazu processions, into interactive
+            English-learning experiences. The prototypes were later presented at the
+            Innovative Teaching Materials Exhibition during the Ministry of Education&rsquo;s
+            14th International Conference on Teacher Education. At the exhibition,
+            Prof. Victor R. Lee of Stanford University and Prof. Niels Pinkwart of Humboldt
+            University of Berlin tested the applications firsthand and praised their creative
+            design, cultural depth, and ease of use.
+          </p>
+
+          <div class="photo-grid media-row grid grid-cols-1 sm:grid-cols-2 gap-6 mt-12">
+            <figure class="fig">
+              <img src="media-liberty-times.jpg" alt="The project team photographed with the Wangye Boats WebXR interface displayed behind them." loading="lazy">
+              <figcaption><span class="cap-label">National press &middot; Liberty Times</span>Project team featured in Liberty Times alongside the Wangye Boats WebXR interface (Li Yng Kooi, Project Lead &amp; LX Designer).</figcaption>
+            </figure>
+            <figure class="fig">
+              <img src="media-workshop.jpg" alt="International students gathered around laptops during the bilingual AR/VR training workshop." loading="lazy">
+              <figcaption><span class="cap-label">Field workshop &middot; NKNU</span>Bilingual AR/VR training and usability showcase with international students and visiting scholars.</figcaption>
+            </figure>
+          </div>
+
+          <div class="mt-12">
+            <span class="cap-label">Original coverage</span>
+            <ul class="link-list">
+              <li>
+                <a href="https://news.ltn.com.tw/news/life/breakingnews/5613261"
+                   target="_blank" rel="noopener noreferrer">Liberty Times (&#33258;&#30001;&#26178;&#22577;) &#8599;</a>
+              </li>
+              <li>
+                <a href="https://share.google/UvxIbyvV5CQNh1ShB"
+                   target="_blank" rel="noopener noreferrer">Southern Loudest Voice (&#21335;&#37096;&#26368;&#22823;&#32882;) &#8599;</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="proj-next max-w-6xl mx-auto px-6 md:px-12">
+      <div class="proj-next__inner">
+        <span class="proj-next__label">Next Case Study &middot; 01 / AR</span>
+        <button type="button" class="proj-next__btn action-link" data-project-target="mackay" data-scroll-top>
+          <span class="proj-next__title">Magical MacKay AR</span><svg class="arrow" viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0.75 6H26.5M21.5 1.25L26.75 6L21.5 10.75"/></svg>
+        </button>
+      </div>
+    </div>
+
+    </div><!-- /project-panel wangye -->
+
+  </main>
+
+<!-- ============ FOOTER / CONTACT ============ -->
+<footer id="site-footer" class="py-12 md:py-14">
+  <div class="max-w-6xl mx-auto px-6 md:px-12">
+
+    <!-- Three anchors spread across the SAME container every section above
+         uses. The reference this follows hugs the viewport edge instead,
+         which would make the footer the only block on the site that does not
+         line up with the content above it.
+         The location sits in the middle slot, where that reference puts its
+         social links. Stacked under the email instead, the left column goes
+         two rows tall while the right stays one line, and two thirds of the
+         band empties out again. -->
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
+      <div>
+        <span class="foot-label">Email</span>
+        <p class="foot-value">
+          <a href="mailto:k_liyng@yahoo.com" class="action-link">k_liyng@yahoo.com</a>
+        </p>
+      </div>
+
+      <div>
+        <span class="foot-label">Current Location</span>
+        <p class="foot-value">Kaohsiung, Taiwan</p>
+      </div>
+
+      <!-- items-end, not items-start. The reference puts its copyright level
+           with the labels; with shorter rows than it has, this sits on the
+           value line so it is not hanging off a 10.5px label. -->
+      <p class="foot-copy">&copy; 2026 Li Yng Kooi. All rights reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+</div><!-- /#page-body -->
+
+<!-- ============ PAGE TRANSITION VEIL ============ -->
+<div id="veil" aria-hidden="true">
+  <svg class="veil-ring" viewBox="0 0 48 48">
+    <circle class="veil-track" cx="24" cy="24" r="20"/>
+    <circle class="veil-bar"   cx="24" cy="24" r="20"/>
+  </svg>
+</div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div id="custom-cursor" class="hidden md:block" aria-hidden="true"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const root = document.documentElement;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 1. Theme switcher — same key as index.html ---------- */
+  const STORE_KEY = "site-theme";
+  let themeTimer = null;
+
+  function labelToggles(theme) {
+    const next = theme === "dark" ? "ivory" : "dark";
+    document.querySelectorAll(".js-theme").forEach(btn => {
+      btn.setAttribute("aria-label", "Switch to " + next + " theme");
+      btn.removeAttribute("title");
+    });
+  }
+
+  function setTheme(theme, animate) {
+    if (animate && !reduced) {
+      root.classList.add("theming");
+      clearTimeout(themeTimer);
+      themeTimer = setTimeout(() => root.classList.remove("theming"), 520);
+    }
+    root.setAttribute("data-theme", theme);
+    labelToggles(theme);
+    try { localStorage.setItem(STORE_KEY, theme); } catch (e) { /* private mode */ }
+  }
+
+  labelToggles(root.getAttribute("data-theme") || "light");
+
+  document.querySelectorAll(".js-theme").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      setTheme(next, true);
+      btn.blur();
+    });
+  });
+
+  document.querySelectorAll("[title]").forEach(el => el.removeAttribute("title"));
+
+  /* ---------- 2. Custom cursor ---------- */
+  const cursor = document.getElementById("custom-cursor");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (cursor && finePointer && !reduced) {
+    let x = -300, y = -300, awake = false, queued = false;
+
+    function paint() {
+      queued = false;
+      cursor.style.transform =
+        "translate3d(" + x + "px," + y + "px,0) translate(-50%,-50%)";
+    }
+    function schedule() {
+      if (!queued) { queued = true; requestAnimationFrame(paint); }
+    }
+
+    window.addEventListener("mousemove", (e) => {
+      x = e.clientX; y = e.clientY;
+      if (!awake) { awake = true; cursor.style.opacity = "1"; }
+      schedule();
+    }, { passive: true });
+
+    function sleep() {
+      awake = false;
+      cursor.classList.remove("is-hot");
+      cursor.style.opacity = "0";
+    }
+    window.addEventListener("mouseleave", sleep);
+    window.addEventListener("blur", sleep);
+    window.addEventListener("touchstart", sleep, { passive: true });
+
+    document.querySelectorAll("nav a, button, .action-link, .name").forEach(el => {
+      el.addEventListener("mouseenter", () => cursor.classList.add("is-hot"));
+      el.addEventListener("mouseleave", () => cursor.classList.remove("is-hot"));
+    });
+  }
+
+  /* ---------- 3. Hero entrance ----------
+     The double requestAnimationFrame guarantees the browser has painted the
+     resting state first; with a single frame the transition is sometimes
+     coalesced away and the title simply appears. 1.2s failsafe. */
+  const pageBody = document.getElementById("page-body");
+  function reveal() { pageBody.classList.add("is-revealed"); }
+  requestAnimationFrame(() => requestAnimationFrame(reveal));
+  setTimeout(reveal, 1200);
+
+  /* ---------- 4. Scroll reveals for the case study ----------
+     A case study is long; revealing it all at load would waste the gesture.
+     Falls back to showing everything if IntersectionObserver is missing. */
+  const blocks = document.querySelectorAll(".reveal, .sec-hero");
+  let io = null;
+
+  if (reduced || !("IntersectionObserver" in window)) {
+    blocks.forEach(b => b.classList.add("in-view"));
+  } else {
+    io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          io.unobserve(entry.target);     // reveal once, never re-hide
+        }
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+
+    blocks.forEach(b => io.observe(b));
+  }
+
+  /* ---------- 4b. Project switcher (#mackay / #wangye) ----------
+     The hero photo and veil cross-fade on [data-active]; the copy fades out,
+     swaps, and fades in; the case-study panels toggle with [hidden]. The
+     scroll cue is shared and is not touched. */
+  const PROJECTS   = ["mackay", "wangye"];
+  const hero       = document.querySelector(".vr-hero");
+  const heroCopies = document.querySelectorAll(".hero-copy");
+  const panels     = document.querySelectorAll(".project-panel");
+  const projTabs   = document.querySelectorAll(".js-proj-tab");
+  let currentProject = null;
+  let copyTimer = 0;
+
+  function projectFromHash() {
+    return location.hash === "#wangye" ? "wangye" : "mackay";
+  }
+
+  /* A panel that was [hidden] never intersected, so its blocks are still at
+     opacity 0: show what is on screen now, leave the rest to the observer. */
+  function revealPanel(panel) {
+    const items = panel.querySelectorAll(".reveal");
+    if (!io) { items.forEach(el => el.classList.add("in-view")); return; }
+    requestAnimationFrame(() => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      items.forEach(el => {
+        if (el.classList.contains("in-view")) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) el.classList.add("in-view");
+        else io.observe(el);
+      });
+    });
+  }
+
+  function showProject(id, opts) {
+    opts = opts || {};
+    if (PROJECTS.indexOf(id) === -1) id = "mackay";
+    const first = currentProject === null;
+
+    if (id !== currentProject) {
+      currentProject = id;
+      if (hero) hero.setAttribute("data-active", id);
+
+      const swapCopy = () => {
+        heroCopies.forEach(c => {
+          const on = c.getAttribute("data-project") === id;
+          c.classList.remove("is-out", "is-entering");
+          c.hidden = !on;
+          if (on && !first && !reduced) { void c.offsetWidth; c.classList.add("is-entering"); }
+        });
+      };
+      clearTimeout(copyTimer);
+      if (first || reduced) {
+        swapCopy();
+      } else {
+        heroCopies.forEach(c => { if (!c.hidden) c.classList.add("is-out"); });
+        copyTimer = setTimeout(swapCopy, 280);
+      }
+
+      panels.forEach(p => { p.hidden = p.getAttribute("data-project") !== id; });
+
+      projTabs.forEach(b => {
+        const on = b.getAttribute("data-project-target") === id;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+
+      const panel = document.querySelector('.project-panel[data-project="' + id + '"]');
+      if (panel) revealPanel(panel);
+
+      if (!first) {
+        try { history.replaceState(null, "", "#" + id); } catch (e) { /* file:// */ }
+      }
+    }
+
+    if (opts.scrollTop) {
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    }
+  }
+
+  document.querySelectorAll("[data-project-target]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      showProject(btn.getAttribute("data-project-target"),
+                  { scrollTop: btn.hasAttribute("data-scroll-top") });
+      btn.blur();
+      if (cursor && btn.hasAttribute("data-scroll-top")) cursor.classList.remove("is-hot");
+    });
+  });
+
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#mackay" || location.hash === "#wangye") showProject(projectFromHash());
+  });
+
+  showProject(projectFromHash());
+
+  /* ---------- 5. Scroll cue ---------- */
+  const cue = document.getElementById("scroll-cue");
+  const caseStudy = document.getElementById("case-study");
+
+  cue?.addEventListener("click", () => {
+    if (!caseStudy) return;
+    caseStudy.scrollIntoView({
+      behavior: reduced ? "auto" : "smooth",
+      block: "start"
+    });
+    cue.blur();
+  });
+
+  /* ---------- 6. Scroll-driven cue rotation ----------
+     Measured from the reference: while the page is still, the element does
+     not move at all; it turns only as scrollY changes. 0.14deg per pixel
+     means roughly a half-turn across one viewport of scrolling. */
+  const cueType = document.querySelector(".cue-type");
+  let cueQueued = false;
+
+  function turnCue() {
+    cueQueued = false;
+    cueType.style.transform = "rotate(" + (window.scrollY * 0.14).toFixed(2) + "deg)";
+  }
+
+  if (cueType) {
+    turnCue();   // a reload part-way down the page must not start at 0deg
+    window.addEventListener("scroll", () => {
+      if (!cueQueued) { cueQueued = true; requestAnimationFrame(turnCue); }
+    }, { passive: true });
+  }
+
+  /* ---------- 7. Leaving this page, veiled ----------
+     The content blurs away, the veil closes in the shared background colour,
+     and only then does the browser navigate — so the two documents join
+     without a white flash. */
+  const veil     = document.getElementById("veil");
+  const LEAVE_MS = 520;
+  let navigating = false;
+
+  document.querySelectorAll("[data-nav], .mobile-nav-link").forEach(link => {
+    link.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+
+      let url;
+      try { url = new URL(link.href, location.href); } catch (err) { return; }
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname && !url.hash) return;  // already here
+      if (reduced || navigating) return;
+
+      e.preventDefault();
+      navigating = true;
+      pageBody.classList.add("is-leaving");
+      veil && veil.classList.add("is-on");
+      setTimeout(() => { location.href = url.href; }, LEAVE_MS);
+      link.blur();
+    });
+  });
+
+  /* Back button can restore this page from the bfcache mid-transition. */
+  window.addEventListener("pageshow", () => {
+    navigating = false;
+    veil && veil.classList.remove("is-on");
+    pageBody.classList.remove("is-leaving");
+  });
+
+  /* ---------- 8. Mobile menu ---------- */
+  const menuBtn    = document.getElementById("mobile-menu-btn");
+  const closeBtn   = document.getElementById("mobile-close-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  let menuTimer = 0;
+
+  function toggleMenu(open) {
+    if (open) {
+      clearTimeout(menuTimer);
+      mobileMenu.classList.remove("is-closing");
+      mobileMenu.hidden = false;
+      /* Two frames, not one. The first commits the un-hidden element with the
+         panel still below the fold; the second starts the transition. Done in
+         a single frame the browser is free to collapse both into one style
+         pass, and the panel is simply there with no rise at all. */
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        mobileMenu.classList.add("is-open");
+      }));
+      document.body.style.overflow = "hidden";
+      menuBtn.setAttribute("aria-expanded", "true");
+    } else {
+      mobileMenu.classList.remove("is-open");
+      mobileMenu.classList.add("is-closing");
+      clearTimeout(menuTimer);
+      /* 460ms covers the 180ms label drop plus the panel's 100ms delay and
+         320ms fall. Hiding earlier cuts the panel off mid-descent. */
+      menuTimer = setTimeout(() => {
+        mobileMenu.hidden = true;
+        mobileMenu.classList.remove("is-closing");
+      }, 460);
+      document.body.style.overflow = "";
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.blur();
+    }
+  }
+
+  menuBtn?.addEventListener("click", () => toggleMenu(true));
+  closeBtn?.addEventListener("click", () => toggleMenu(false));
+  document.querySelectorAll(".mobile-nav-link").forEach(l => l.addEventListener("click", () => {
+    /* Mark the tapped item before the menu starts closing, so the colour
+       change is on screen during the panel's fall and the page transition
+       rather than after them. */
+    l.classList.add("is-tapped");
+    toggleMenu(false);
+  }));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !mobileMenu.hidden) toggleMenu(false);
+  });
+  matchMedia("(min-width: 768px)").addEventListener("change", (e) => {
+    if (e.matches && !mobileMenu.hidden) toggleMenu(false);
+  });
+
+  /* NOTE: index.html's click-driven `.is-active` handler is deliberately NOT
+     here. On a multi-page site the active link is decided by which page you
+     are on, so it is set in the markup and must not move on click. */
+})();
+</script>
+<!-- ============ HEADER TUCK ON SCROLL ============ -->
+<script>
+(function () {
+  var header = document.getElementById("site-header");
+  if (!header) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var FLOOR    = 160;  /* never tuck this close to the top of the page   */
+  var DOWN_MIN = 6;    /* px of downward travel before it hides          */
+  var UP_MIN   = 10;   /* px of upward travel before it comes back       */
+
+  var lastY   = window.scrollY;
+  var ticking = false;
+  var holdUntil = 0;   /* in-page jumps keep the bar on screen           */
+
+  function update() {
+    ticking = false;
+    var y = window.scrollY;
+    var delta = y - lastY;
+
+    if (Date.now() < holdUntil) { lastY = y; return; }
+
+    if (y < FLOOR) {
+      header.classList.remove("is-tucked");
+      lastY = y;
+      return;
+    }
+    /* Below the threshold the move is trackpad noise, so lastY is NOT
+       updated: small movements accumulate until one of them counts. */
+    if (delta > DOWN_MIN) {
+      header.classList.add("is-tucked");
+      lastY = y;
+    } else if (delta < -UP_MIN) {
+      header.classList.remove("is-tucked");
+      lastY = y;
+    }
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+
+  /* A click on a same-page anchor (the CV contents list) scrolls down on
+     purpose, and hiding the bar mid-jump looks like a glitch. */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    holdUntil = Date.now() + 900;
+    header.classList.remove("is-tucked");
+  }, true);
+})();
+</script>
+</body>
+</html>
